@@ -17,161 +17,161 @@ export const CAL_DIAGNOSTIC_URL =
 export const NICHES: Record<string, NicheConfig> = {
   "crm-ia": {
     slug: "crm-ia",
-    shortName: "CRM Conversacional + IA",
-    badge: "Factor 1 · CRM + Agente IA 24/7",
+    shortName: "CRM Conversacional + IA (DeskcommCRM)",
+    badge: "Producto 1 · Ventas por WhatsApp y API Oficial",
     headline:
-      "Convierte cada mensaje de WhatsApp e Instagram en citas calificadas 24/7 sin contratar más personal",
+      "Convierte cada mensaje de WhatsApp en citas calificadas 24/7 sin pagar cuotas mensuales por usuario",
     subheadline:
-      "Instalamos tu CRM conversacional con agente de IA entrenado en tu negocio que responde en segundos, filtra prospectos y agenda directo en tu calendario.",
+      "Sistema operacional de ventas con agentes de IA que atienden, califican, etiquetan, mueven tu embudo y dan seguimiento automático antes de que se enfríe el lead.",
     painPoints: [
-      "Prospectos que escriben fuera de horario y se enfrían antes de recibir respuesta.",
-      "Vendedores saturados contestando preguntas repetitivas en lugar de cerrar.",
-      "Seguimiento manual en chats sueltos sin embudo ni métricas de conversión.",
+      "Prospectos que escriben fuera de horario y se pierden por tardar en responder.",
+      "Vendedores saturados contestando preguntas repetitivas sin visibilidad de embudo.",
+      "Rentas mensuales por asiento o volumen de contactos que castigan tu crecimiento.",
     ],
     deliverables: [
       {
-        title: "Agente Calificador IA 24/7",
-        detail: "Atiende WhatsApp oficial e Instagram, detecta dolor operativo y filtra presupuesto.",
+        title: "Agentes de IA Operativos 24/7",
+        detail: "Atienden con base de conocimiento propia, califican y agendan directo en tu calendario.",
       },
       {
-        title: "Embudo Visual y Asignación",
-        detail: "Crea el lead automático, etiqueta por interés y escala a humano solo cuando está listo.",
+        title: "Follow-up Adaptativo y Radar de Riesgo",
+        detail: "Retoma conversaciones enfriadas y alerta oportunidades abiertas antes de perderlas.",
       },
       {
-        title: "Agendamiento Directo",
-        detail: "Envía tu enlace de disponibilidad y confirma reuniones sin ida y vuelta.",
+        title: "Inbox Unificado en 3 Paneles",
+        detail: "Chat de WhatsApp, intervención de IA y contexto 360 del cliente en una sola pantalla.",
       },
     ],
     pilotOffer:
-      "Piloto Caso de Estudio: 3 lugares este mes con tarifa preferencial de implementación.",
+      "Programa Caso de Estudio: 3 lugares este mes con implementación llave en mano.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de CRM con IA y quiero información sobre el piloto.",
   },
   restaurantes: {
     slug: "restaurantes",
-    shortName: "Pedidos QR y Cocina para Restaurantes",
-    badge: "Factor 2 · Operación Gastronómica sin Comisiones",
+    shortName: "Pedidos QR, POS y Cocina para Restaurantes",
+    badge: "Producto 2 · Operación Gastronómica Omnicanal",
     headline:
-      "Aumenta tu ticket promedio y acelera la rotación de mesas con pedidos QR y pantalla de cocina en tiempo real",
+      "Acelera la rotación de mesas y aumenta tu ticket con pedidos QR colaborativos y comandas directas a cocina",
     subheadline:
-      "Tus comensales escanean, ordenan y pagan desde su mesa sin esperar mesero, mientras tu cocina recibe comandas al instante y tu WhatsApp fideliza clientes.",
+      "Unifica pedidos en mesa (QR), mostrador (POS), para llevar y domicilio en un solo tablero con impresión térmica automática y programa de lealtad.",
     painPoints: [
-      "Meseros saturados en horas pico que retrasan comandas y cobranza.",
+      "Meseros saturados en horas pico que retrasan comandas y el cierre de cuenta.",
       "Errores de captura entre salón y cocina que generan mermas y quejas.",
-      "Cero base de datos de clientes recurrentes para llenar días flojos.",
+      "Falta de un sistema de puntos o monedero para hacer regresar a tus clientes.",
     ],
     deliverables: [
       {
-        title: "Menú Digital y Pedido por Mesa QR",
-        detail: "Interfaz rápida en celular con modificadores, fotos y envío directo a cocina.",
+        title: "Pedido Colaborativo por QR en Mesa",
+        detail: "Varios comensales agregan platillos al mismo carrito desde su celular sin esperar mesero.",
       },
       {
-        title: "Monitor de Cocina (KDS) y Cobro",
-        detail: "Control de tiempos por platillo y cierre de cuenta sin fricciones.",
+        title: "POS e Impresión Térmica en Cocina",
+        detail: "Comandas automáticas a cocina o barra con variantes (tamaño, extras, temperatura).",
       },
       {
-        title: "Asistente WhatsApp 24/7",
-        detail: "Responde horarios, ubicación, reservas y promociones en automático.",
+        title: "Cupones, Puntos y Multi-Sucursal",
+        detail: "Programa de lealtad propio y control independiente de precios e inventarios por sucursal.",
       },
     ],
     pilotOffer:
-      "Piloto Caso de Estudio: 3 restaurantes este mes con configuración llave en mano.",
+      "Programa Caso de Estudio: 3 restaurantes piloto este mes con configuración completa.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página para Restaurantes y me interesa conocer el piloto.",
   },
-  "calidad-iatf": {
-    slug: "calidad-iatf",
-    shortName: "IA Local para Calidad Automotriz (8D / PFMEA)",
-    badge: "Factor 3 · Manufactura Tier 1 / Tier 2 Air-Gapped",
+  construccion: {
+    slug: "construccion",
+    shortName: "Presupuestos de Obra, BIM y Costos con IA",
+    badge: "Producto 3 · Ingeniería de Costos 4D / 5D",
     headline:
-      "Reduce en 80% el tiempo de respuesta en reportes 8D, PFMEA y Control Plan sin que tus datos salgan de la planta",
+      "Genera catálogos de conceptos y cuantificaciones desde planos PDF, CAD y BIM en minutos, no en semanas",
     subheadline:
-      "Appliance de IA 100% local (on-premise) entrenado en taxonomías VW, Audi, Ford y GM para auditorías IATF 16949 y análisis de causa raíz.",
+      "Centraliza cuantificación (takeoff) desde Revit, AutoCAD y PDF, armado de presupuestos con precios unitarios, programación 4D y control financiero de obra en 5D.",
     painPoints: [
-      "Ingenieros de calidad saturados redactando 8Ds y cruzando PFMEA contra Control Plan a mano.",
-      "Bloqueos de TI y corporativo por subir planos o reclamos de cliente a nubes públicas.",
-      "No conformidades recurrentes por falta de trazabilidad entre hallazgos y planes de control.",
+      "Semanas invertidas cuantificando volúmenes y áreas a mano desde planos PDF o DWG.",
+      "Presupuestos con partidas duplicadas, precios en cero o sobrecostos detectados tarde.",
+      "Licencias anuales costosas por cada ingeniero de costos o residente de obra.",
     ],
     deliverables: [
       {
-        title: "Generador y Auditor 8D / CAPA",
-        detail: "Estructura causa raíz, verificación de acciones y formato listo para portal OEM.",
+        title: "Takeoff Asistido por IA (BIM, CAD y PDF)",
+        detail: "Extrae áreas, longitudes y volúmenes desde RVT, IFC, DWG y planos PDF con escala.",
       },
       {
-        title: "Cruce Automático PFMEA vs. Control Plan",
-        detail: "Detecta inconsistencias en características especiales y controles antes de auditoría.",
+        title: "Catálogo de Conceptos y Precios Unitarios",
+        detail: "Recetas de insumos, cálculo de indirectos/utilidad y auditoría normativa tipo semáforo.",
       },
       {
-        title: "Despliegue 100% On-Premise",
-        detail: "Corre en servidor local de planta sin conexión externa ni fuga de propiedad intelectual.",
+        title: "Control de Obra 4D / 5D y Licitaciones",
+        detail: "Avance físico-financiero, estimaciones, bitácora diaria y simulador de escenarios.",
       },
     ],
     pilotOffer:
-      "Piloto Industrial: Diagnóstico de flujo de calidad y prueba de concepto en planta.",
+      "Piloto Constructoras: Diagnóstico de flujo de presupuestos e implementación inicial.",
     whatsappPrefill:
-      "Hola Sofía, vengo de la página de Calidad IATF y quiero agendar un diagnóstico para nuestra planta.",
+      "Hola Sofía, vengo de la página de Construcción y Costos y quiero agendar un diagnóstico.",
   },
   "gps-flotas": {
     slug: "gps-flotas",
-    shortName: "Plataforma White-Label de Rastreo GPS",
-    badge: "Factor 4 · Monitoreo Satelital y Telemetría",
+    shortName: "Plataforma de Rastreo GPS y Telemetría",
+    badge: "Producto 4 · Monitoreo Satelital y Flotas",
     headline:
-      "Lanza o migra tu propia plataforma de rastreo GPS marca blanca sin pagar rentas abusivas por unidad",
+      "Opera tu propia plataforma de rastreo GPS marca blanca sin pagar regalías mensuales por vehículo",
     subheadline:
-      "Infraestructura multi-tenant de alta disponibilidad con alertas instantáneas por WhatsApp, geocercas, corte de motor y portal personalizado para tus clientes.",
+      "Monitoreo en tiempo real compatible con más de 2,000 modelos GPS, corte de motor remoto, geocercas inteligentes, reproducción de rutas y alertas por WhatsApp.",
     painPoints: [
-      "Costos por unidad que se comen tu margen cada vez que sumas un cliente flotillero.",
-      "Plataformas genéricas lentas con interfaz obsoleta que tus clientes quieren abandonar.",
-      "Falta de alertas automáticas por WhatsApp ante desvíos de ruta o exceso de velocidad.",
+      "Cuotas mensuales por unidad que reducen tu margen cada vez que sumas un cliente flotillero.",
+      "Dependencia de un solo fabricante de hardware o plataformas lentas y obsoletas.",
+      "Falta de alertas instantáneas por WhatsApp ante desvíos de ruta, SOS o desconexión.",
     ],
     deliverables: [
       {
-        title: "Portal Web y App Marca Blanca",
-        detail: "Tu propio logotipo, dominio y subcuentas ilimitadas para clientes finales.",
+        title: "Compatible con +2,000 Equipos GPS",
+        detail: "Conecta Teltonika, Queclink, Coban, Concox, Suntech y más en un mismo servidor.",
       },
       {
-        title: "Alertas Críticas por WhatsApp",
-        detail: "Notificaciones en tiempo real de geocercas, ignición, batería y eventos.",
+        title: "Geocercas, Telemetría y Corte Remoto",
+        detail: "Control de combustible, sensores OBD-II, paro de motor y reproducción histórica.",
       },
       {
-        title: "Compatibilidad Multi-Protocolo",
-        detail: "Soporte nativo para Teltonika, Queclink, Coban, Concox y cientos de equipos.",
+        title: "Portal y App Móvil Marca Blanca",
+        detail: "Tu propio logotipo, dominio, subcuentas de clientes y alertas automáticas.",
       },
     ],
     pilotOffer:
-      "Piloto Flotas: Migración inicial de unidades de prueba sin costo de setup.",
+      "Piloto Flotas: Migración de unidades de prueba sin costo de configuración inicial.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de Rastreo GPS y quiero información sobre la plataforma.",
   },
   residenciales: {
     slug: "residenciales",
-    shortName: "Control de Acceso y Gestión para Fraccionamientos",
-    badge: "Factor 5 · Comunidades y Clústeres Residenciales",
+    shortName: "Gestión Integral de Fraccionamientos y Condominios",
+    badge: "Producto 5 · Control de Acceso, Cobranza y App Residentes",
     headline:
-      "Elimina filas en caseta y automatiza cuotas y visitas con pases QR y avisos por WhatsApp",
+      "Automatiza cuotas de mantenimiento, accesos QR y vigilancia en tu fraccionamiento desde una sola app",
     subheadline:
-      "Plataforma integral para administradores y mesas directivas: control de accesos peatonal/vehicular, cobranza transparente y comunicación automatizada con residentes.",
+      "Conecta a administradores, guardias de caseta y residentes: pases QR para visitas, lectura de placas, estados de cuenta transparentes y órdenes de mantenimiento.",
     painPoints: [
-      "Filas de visitantes en caseta por llamadas manuales del guardia al residente.",
-      "Alta morosidad en cuotas de mantenimiento por falta de recordatorios y estados claros.",
-      "Administradores saturados respondiendo mensajes individuales en grupos de WhatsApp.",
+      "Filas de visitantes en caseta por llamadas manuales del guardia a cada casa.",
+      "Alta morosidad en cuotas por falta de recordatorios automáticos y pagos en línea.",
+      "Reportes de fallas y rondines de vigilancia sin evidencia ni seguimiento real.",
     ],
     deliverables: [
       {
-        title: "Pases QR de Visitas y Proveedores",
-        detail: "El residente genera el acceso desde su celular y caseta valida en 2 segundos.",
+        title: "App de Residentes y Pases QR",
+        detail: "Generación de invitaciones QR, consulta de estado de cuenta y pago desde el celular.",
       },
       {
-        title: "Notificaciones Automáticas por WhatsApp",
-        detail: "Aviso al residente cuando entra su visita, paquetería o vence su cuota.",
+        title: "App Operativa para Caseta y Vigilancia",
+        detail: "Validación rápida de visitas, control de placas/vehículos y rondines con foto.",
       },
       {
-        title: "Panel de Cobranza y Amenidades",
-        detail: "Control de pagos, reservas de casa club y bitácora auditada de caseta.",
+        title: "Cobranza Automática y Mantenimiento",
+        detail: "Cálculo de cuotas ordinarias/extraordinarias, recargos y tickets con tiempo límite.",
       },
     ],
     pilotOffer:
-      "Piloto Residencial: Implementación inicial para 1 clúster o fraccionamiento.",
+      "Piloto Residencial: Implementación inicial para 1 fraccionamiento o clúster.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de Fraccionamientos y me interesa una demo.",
   },
