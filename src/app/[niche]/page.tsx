@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   CAL_DIAGNOSTIC_URL,
+  IMPLEMENTATION_STEPS,
   NICHES,
   PILOT_SETUP_FEE,
   WHATSAPP_NUMBER,
@@ -10,10 +11,7 @@ import {
   type NicheConfig,
 } from "@/config/niches";
 import { SITE_NAME } from "@/config/site";
-import {
-  ProductMockup,
-  ProductMockupCompact,
-} from "@/components/product-mockup";
+import { ProductMockupCompact } from "@/components/product-mockup";
 import { TrackedLink } from "@/components/TrackedLink";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
 import { MobileStickyCta } from "@/components/MobileStickyCta";
@@ -28,6 +26,7 @@ import {
   ChevronLeftIcon,
   PlusIcon,
   ShieldIcon,
+  XIcon,
 } from "@/components/icons";
 
 export function generateStaticParams() {
@@ -287,17 +286,67 @@ export default async function NicheLandingPage({
             </div>
           </section>
 
-          {/* 3 · Producto en operación (mockup interactivo) */}
+          {/* 3 · Producto: antes vs después */}
           <section aria-labelledby="demo" className={sectionClass}>
             <Eyebrow index="02">Producto</Eyebrow>
             <h2 id="demo" className={h2Class}>
               {data.shortName}
             </h2>
-            <div className="mt-10">
-              <ProductMockup
-                niche={data.slug}
-                tabs={data.deliverables.map((d) => d.title)}
-              />
+
+            {/* Contenedor reservado para video demo (se activa con demoVideoUrl) */}
+            {data.demoVideoUrl ? (
+              <div className="mt-10 aspect-video overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900">
+                <video
+                  src={data.demoVideoUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="size-full object-cover"
+                />
+              </div>
+            ) : null}
+
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-2">
+              <div className="bg-zinc-950 p-6 md:p-7">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                  Antes
+                </p>
+                <h3 className="mt-2 text-base font-semibold text-zinc-300">
+                  Operación manual actual
+                </h3>
+                <ul className="mt-6 space-y-4">
+                  {data.beforeAfter.before.map((point) => (
+                    <li key={point} className="flex gap-3 text-[15px] leading-relaxed text-zinc-400">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border border-rose-500/20 bg-rose-500/10 text-rose-400">
+                        <XIcon className="size-3" />
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="relative bg-zinc-900/60 p-6 md:p-7">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                />
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-400">
+                  Después
+                </p>
+                <h3 className="mt-2 text-base font-semibold text-white">
+                  Con Digital Force Lab
+                </h3>
+                <ul className="mt-6 space-y-4">
+                  {data.beforeAfter.after.map((point) => (
+                    <li key={point} className="flex gap-3 text-[15px] leading-relaxed text-zinc-200">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border border-white/15 bg-white/[0.06] text-zinc-100">
+                        <CheckIcon className="size-3" />
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
 
@@ -332,9 +381,40 @@ export default async function NicheLandingPage({
             </div>
           </section>
 
-          {/* 5 · Prueba transferida + respaldo Master Black Belt */}
+          {/* 5 · Implementación en 3 pasos */}
+          <section aria-labelledby="steps" className={sectionClass}>
+            <Eyebrow index="04">Implementación</Eyebrow>
+            <h2 id="steps" className={h2Class}>
+              Cómo arranca tu piloto en 7 días
+            </h2>
+            <ol className="mt-10 grid gap-3 md:grid-cols-3">
+              {IMPLEMENTATION_STEPS.map((step, i) => (
+                <li
+                  key={step.when}
+                  className="relative rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-sm font-semibold tabular-nums text-zinc-100">
+                      {i + 1}
+                    </span>
+                    <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-xs tabular-nums text-zinc-300">
+                      {step.when}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-base font-semibold tracking-[-0.01em] text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                    {step.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 6 · Prueba transferida + respaldo Master Black Belt */}
           <section aria-labelledby="proof" className={sectionClass}>
-            <Eyebrow index="04">Respaldo</Eyebrow>
+            <Eyebrow index="05">Respaldo</Eyebrow>
             <h2 id="proof" className={h2Class}>
               Método de ingeniería operativa, aplicado a tu operación
             </h2>
@@ -371,7 +451,7 @@ export default async function NicheLandingPage({
 
           {/* 6 · Precio post-piloto + garantía */}
           <section aria-labelledby="pricing" className={sectionClass}>
-            <Eyebrow index="05">Inversión</Eyebrow>
+            <Eyebrow index="06">Inversión</Eyebrow>
             <h2 id="pricing" className={h2Class}>
               Precio transparente, desde el primer día
             </h2>
@@ -411,7 +491,12 @@ export default async function NicheLandingPage({
                       className={`${primaryCta} w-full`}
                     >
                       <ChatIcon className="size-4 shrink-0" />
-                      Hablar con Sofía por WhatsApp
+                      <span className="flex flex-col items-start text-left leading-tight">
+                        <span>Hablar con Sofía por WhatsApp</span>
+                        <span className="mt-0.5 text-[11px] font-medium text-zinc-900/75">
+                          Agente IA en vivo · responde en &lt; 60 seg
+                        </span>
+                      </span>
                     </TrackedLink>
                   ) : (
                     <TrackedLink
@@ -448,7 +533,7 @@ export default async function NicheLandingPage({
 
           {/* 7 · FAQ */}
           <section aria-labelledby="faq" className={sectionClass}>
-            <Eyebrow index="06">Preguntas frecuentes</Eyebrow>
+            <Eyebrow index="07">Preguntas frecuentes</Eyebrow>
             <h2 id="faq" className={h2Class}>
               Antes de agendar
             </h2>

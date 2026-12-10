@@ -26,7 +26,30 @@ export interface NicheConfig {
   painCost: { amount: string; basis: string };
   /** Gancho numérico corto para la tarjeta del home. */
   cardHook: string;
+  /** Contraste operativo: 3 puntos antes vs 3 puntos después. */
+  beforeAfter: { before: string[]; after: string[] };
+  /** URL opcional de un video demo (MP4/WebM). Si existe, se muestra en la sección Producto. */
+  demoVideoUrl?: string;
 }
+
+/** Pasos de arranque del piloto (comunes a todas las verticales). */
+export const IMPLEMENTATION_STEPS = [
+  {
+    when: "Día 1",
+    title: "Diagnóstico operativo (15 min) y mapeo de reglas",
+    detail: "Revisamos tu operación actual, definimos la línea base y las reglas que el sistema debe seguir.",
+  },
+  {
+    when: "Días 2–3",
+    title: "Despliegue en servidor dedicado y carga de tus datos",
+    detail: "Configuramos tu instancia, integramos tus canales y cargamos catálogos, clientes o unidades.",
+  },
+  {
+    when: "Día 7",
+    title: "Operación en vivo con acompañamiento de ingeniería",
+    detail: "Tu equipo opera con datos reales mientras medimos contra la línea base y ajustamos.",
+  },
+] as const;
 
 export const WHATSAPP_NUMBER = "5212215827082";
 export const CAL_DIAGNOSTIC_URL =
@@ -118,6 +141,18 @@ export const NICHES: Record<string, NicheConfig> = {
       basis: "si se enfrían 10 leads al mes con ticket promedio de $6,000",
     },
     cardHook: "< 60 seg de respuesta, 24/7",
+    beforeAfter: {
+      before: [
+        "Los leads que escriben fuera de horario esperan hasta el día siguiente.",
+        "Los vendedores responden a mano las mismas preguntas todos los días.",
+        "El seguimiento depende de la memoria de cada vendedor.",
+      ],
+      after: [
+        "Respuesta automática 24/7 con tu propia base de conocimiento.",
+        "La IA califica y agenda; tu equipo atiende solo leads listos para cerrar.",
+        "Follow-up automático y radar de oportunidades en riesgo.",
+      ],
+    },
   },
   restaurantes: {
     slug: "restaurantes",
@@ -178,6 +213,18 @@ export const NICHES: Record<string, NicheConfig> = {
       basis: "si vendes $200,000 al mes por apps de delivery con 25% de comisión",
     },
     cardHook: "25–35% de tu venta recuperada de comisiones de apps",
+    beforeAfter: {
+      before: [
+        "Los pedidos a domicilio dependen de apps que cobran comisión.",
+        "El mesero toma la orden y la lleva a cocina a mano.",
+        "No hay registro de clientes frecuentes ni programa de lealtad.",
+      ],
+      after: [
+        "Pedidos QR, mostrador y domicilio en tu propio canal.",
+        "La comanda se imprime en cocina o barra al confirmar el pedido.",
+        "Puntos, monedero y cupones propios por sucursal.",
+      ],
+    },
   },
   construccion: {
     slug: "construccion",
@@ -238,6 +285,18 @@ export const NICHES: Record<string, NicheConfig> = {
       basis: "con 80 horas de ingeniero de costos a $450/hora",
     },
     cardHook: "80 horas de cuantificación manual convertidas en minutos",
+    beforeAfter: {
+      before: [
+        "Cuantificación manual desde PDF o DWG durante semanas.",
+        "Catálogos en hojas de cálculo con partidas duplicadas y precios en cero.",
+        "Avance físico y financiero en reportes separados.",
+      ],
+      after: [
+        "Takeoff asistido desde RVT, IFC, DWG y PDF con escala.",
+        "Catálogo con precios unitarios y auditoría tipo semáforo.",
+        "Control 4D/5D, estimaciones y bitácora en un solo lugar.",
+      ],
+    },
   },
   "gps-flotas": {
     slug: "gps-flotas",
@@ -298,6 +357,18 @@ export const NICHES: Record<string, NicheConfig> = {
       basis: "en una flotilla de 20 unidades",
     },
     cardHook: "1 minuto: alerta de ordeña de combustible o desvío de ruta",
+    beforeAfter: {
+      before: [
+        "Los desvíos y paradas no autorizadas se descubren días después.",
+        "El consumo de combustible no tiene dato por unidad.",
+        "Los reportes de operación se arman a mano.",
+      ],
+      after: [
+        "Alerta por WhatsApp al salir de una geocerca o detenerse fuera de ruta.",
+        "Telemetría OBD-II y nivel de combustible por unidad.",
+        "Reportes automáticos de kilómetros, paradas y horas de motor.",
+      ],
+    },
   },
   "distribuidores-gps": {
     slug: "distribuidores-gps",
@@ -358,6 +429,18 @@ export const NICHES: Record<string, NicheConfig> = {
       basis: "con 300 unidades a $80 por unidad al mes",
     },
     cardHook: "+2,000 modelos GPS compatibles, $0 de regalía por vehículo",
+    beforeAfter: {
+      before: [
+        "Pagas regalía mensual por cada vehículo que das de alta.",
+        "Dependes de un solo fabricante o de una plataforma lenta.",
+        "Tus clientes ven la marca de otro proveedor.",
+      ],
+      after: [
+        "$0 de regalía por vehículo en tu propia plataforma.",
+        "Más de 2,000 modelos de GPS en un mismo servidor.",
+        "Portal y app con tu logotipo, dominio y subcuentas de clientes.",
+      ],
+    },
   },
   residenciales: {
     slug: "residenciales",
@@ -418,5 +501,17 @@ export const NICHES: Record<string, NicheConfig> = {
       basis: "en 100 casas con cuota de $1,000 al mes y 15% de morosidad",
     },
     cardHook: "Hasta 50% menos morosidad en cuotas de mantenimiento",
+    beforeAfter: {
+      before: [
+        "El guardia llama a cada casa para autorizar cada visita.",
+        "La cobranza depende de recordatorios manuales y pagos en efectivo.",
+        "Las fallas y los rondines no dejan evidencia ni seguimiento.",
+      ],
+      after: [
+        "El residente genera un pase QR y la caseta lo valida desde la app.",
+        "Cuotas, recargos y recordatorios automáticos con pago en línea.",
+        "Tickets con tiempo límite y rondines con foto.",
+      ],
+    },
   },
 };

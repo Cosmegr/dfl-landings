@@ -91,8 +91,8 @@ export default function HomePage() {
                   href={`/${item.slug}`}
                   className="group flex h-full cursor-pointer flex-col p-6 transition-colors duration-200 hover:bg-zinc-900/70 focus-visible:bg-zinc-900/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/50 md:p-7"
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="truncate text-xs font-medium text-zinc-500">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-xs font-medium text-zinc-500">
                       {item.badge}
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
@@ -108,7 +108,7 @@ export default function HomePage() {
                     <span>{item.shortName}</span>
                     <ArrowRightIcon className="mt-1 size-4 shrink-0 text-zinc-500 transition duration-200 group-hover:translate-x-1 group-hover:text-white" />
                   </h2>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
                     <strong className="font-semibold tabular-nums text-zinc-100">
                       {item.cardHook}.
                     </strong>{" "}
