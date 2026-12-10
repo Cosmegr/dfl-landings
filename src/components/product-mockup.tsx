@@ -466,3 +466,73 @@ export function ProductMockup({
     </div>
   );
 }
+
+/** Tarjeta compacta "sistema en vivo" para el hero (sin estado, primer panel). */
+export function ProductMockupCompact({ niche }: { niche: string }) {
+  const screen = SCREENS[niche];
+  if (!screen) return null;
+  const panel = screen.panels[0];
+
+  return (
+    <div className="relative">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-6 -z-10 bg-[radial-gradient(50%_50%_at_50%_40%,rgba(255,255,255,0.07),transparent_70%)]"
+      />
+      <div
+        role="img"
+        aria-label={`Vista ilustrativa de ${screen.app} en operación`}
+        className="overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900/70 shadow-[0_0_0_1px_rgba(0,0,0,0.4),0_24px_64px_-24px_rgba(0,0,0,0.9)] backdrop-blur-sm"
+      >
+        <div className="flex items-center gap-2.5 border-b border-white/[0.06] bg-white/[0.02] px-4 py-2.5">
+          <div className="flex gap-1.5" aria-hidden>
+            <span className="size-2 rounded-full bg-white/10" />
+            <span className="size-2 rounded-full bg-white/10" />
+            <span className="size-2 rounded-full bg-white/10" />
+          </div>
+          <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-zinc-400">
+            {screen.app}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
+            <span className="relative flex size-1.5">
+              <span className="absolute inline-flex size-full rounded-full bg-sky-400 opacity-60 motion-safe:animate-ping" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-sky-400" />
+            </span>
+            En vivo
+          </span>
+        </div>
+        <div className="p-3.5">
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/[0.06] bg-white/[0.06]">
+            {panel.stats.map((stat) => (
+              <div key={stat.label} className="bg-zinc-900 px-2.5 py-2">
+                <p className="truncate text-[10px] text-zinc-500">{stat.label}</p>
+                <p className="mt-0.5 truncate text-sm font-semibold tabular-nums text-white">
+                  {stat.value}
+                </p>
+              </div>
+            ))}
+          </div>
+          <ul className="mt-3 divide-y divide-white/[0.05] overflow-hidden rounded-lg border border-white/[0.06]">
+            {panel.rows.slice(0, 3).map((row, i) => (
+              <li
+                key={row.primary}
+                className="flex items-center gap-2.5 px-3 py-2.5 motion-safe:animate-fade-up"
+                style={{ animationDelay: `${200 + i * 80}ms` }}
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[12px] font-medium text-zinc-100">{row.primary}</p>
+                  <p className="truncate text-[11px] text-zinc-500">{row.secondary}</p>
+                </div>
+                <span
+                  className={`shrink-0 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${TONE_STYLES[row.tone]}`}
+                >
+                  {row.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

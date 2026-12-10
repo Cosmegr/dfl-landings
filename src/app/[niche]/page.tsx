@@ -7,13 +7,18 @@ import {
   PILOT_SETUP_FEE,
   WHATSAPP_NUMBER,
   formatMxn,
+  type NicheConfig,
 } from "@/config/niches";
 import { SITE_NAME } from "@/config/site";
-import { ProductMockup } from "@/components/product-mockup";
+import {
+  ProductMockup,
+  ProductMockupCompact,
+} from "@/components/product-mockup";
 import { TrackedLink } from "@/components/TrackedLink";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
 import { MobileStickyCta } from "@/components/MobileStickyCta";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TrustChips } from "@/components/TrustChips";
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -53,12 +58,12 @@ export async function generateMetadata({
 
 /* Esmeralda reservado exclusivamente a CTAs primarios. */
 const primaryCta =
-  "group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-[15px] font-semibold text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_-8px_rgba(16,185,129,0.55)] transition duration-200 hover:bg-emerald-400 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300";
+  "group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-6 py-2 text-[15px] font-semibold text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_-8px_rgba(16,185,129,0.55)] transition duration-200 hover:bg-emerald-400 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300";
 
 const secondaryCta =
   "group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-2 text-[15px] font-medium text-zinc-100 transition duration-200 hover:border-white/20 hover:bg-white/[0.06] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60";
 
-const sectionClass = "border-t border-white/[0.06] py-20 md:py-24";
+const sectionClass = "border-t border-white/[0.06] py-16 md:py-20";
 const h2Class =
   "mt-4 max-w-2xl text-balance text-2xl font-semibold tracking-[-0.02em] text-white md:text-3xl";
 
@@ -72,15 +77,69 @@ function Eyebrow({ index, children }: { index: string; children: string }) {
   );
 }
 
-function SofiaLabel({ label }: { label: string }) {
-  return (
-    <span className="flex flex-col items-start text-left leading-tight">
-      <span>{label}</span>
-      <span className="mt-0.5 text-[11px] font-normal text-zinc-500 group-hover:text-zinc-400">
-        Agente IA en vivo · responde en &lt; 60 seg
-      </span>
-    </span>
+/**
+ * Par de CTAs ordenado según data.primaryCta: el primario va en esmeralda
+ * y primero; el otro queda como secundario hairline.
+ */
+function CtaPair({
+  data,
+  whatsappUrl,
+  location,
+  calLabel,
+  whatsappLabel,
+}: {
+  data: NicheConfig;
+  whatsappUrl: string;
+  location: string;
+  calLabel: string;
+  whatsappLabel: string;
+}) {
+  const whatsappPrimary = data.primaryCta === "whatsapp";
+
+  const cal = (
+    <TrackedLink
+      key="cal"
+      href={CAL_DIAGNOSTIC_URL}
+      event="cal_click"
+      niche={data.slug}
+      location={location}
+      className={whatsappPrimary ? secondaryCta : primaryCta}
+    >
+      {calLabel}
+      <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+    </TrackedLink>
   );
+
+  const whatsapp = (
+    <TrackedLink
+      key="whatsapp"
+      href={whatsappUrl}
+      event="whatsapp_click"
+      niche={data.slug}
+      location={location}
+      className={whatsappPrimary ? primaryCta : secondaryCta}
+    >
+      <ChatIcon
+        className={`size-4 shrink-0 transition-colors ${
+          whatsappPrimary ? "" : "text-zinc-400 group-hover:text-zinc-200"
+        }`}
+      />
+      <span className="flex flex-col items-start text-left leading-tight">
+        <span>{whatsappLabel}</span>
+        <span
+          className={`mt-0.5 text-[11px] font-medium ${
+            whatsappPrimary
+              ? "text-zinc-900/75"
+              : "font-normal text-zinc-500 group-hover:text-zinc-400"
+          }`}
+        >
+          Agente IA en vivo · responde en &lt; 60 seg
+        </span>
+      </span>
+    </TrackedLink>
+  );
+
+  return <>{whatsappPrimary ? [whatsapp, cal] : [cal, whatsapp]}</>;
 }
 
 export default async function NicheLandingPage({
@@ -97,6 +156,8 @@ export default async function NicheLandingPage({
     data.whatsappPrefill
   )}`;
 
+  const postPilot = `${formatMxn(data.postPilotPrice)} MXN/mes + IVA`;
+
   return (
     <>
       <main className="relative isolate min-h-dvh overflow-x-clip bg-zinc-950 text-zinc-100 selection:bg-white/15 selection:text-white">
@@ -110,58 +171,73 @@ export default async function NicheLandingPage({
           className="pointer-events-none absolute left-1/2 top-[-280px] -z-10 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.08),transparent)]"
         />
 
-        <div className="mx-auto max-w-5xl px-5 sm:px-6">
-          <nav className="flex h-16 items-center">
+        {/* Header persistente */}
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-zinc-950/75 backdrop-blur-md">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
             <Link
               href="/"
-              className="-ml-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm text-zinc-400 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-white/60"
+              className="-ml-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-zinc-300 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-white/60"
             >
               <ChevronLeftIcon className="size-4" />
               Digital Force Lab
             </Link>
-          </nav>
+            {/* En móvil lo cubre MobileStickyCta */}
+            <TrackedLink
+              href={whatsappUrl}
+              event="whatsapp_click"
+              niche={data.slug}
+              location="header"
+              className="group hidden min-h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 text-[13px] font-semibold text-zinc-950 transition duration-200 hover:bg-emerald-400 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 md:inline-flex"
+            >
+              Hablar con Sofía (IA 24/7)
+              <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </TrackedLink>
+          </div>
+        </header>
 
-          {/* 1 · Hero */}
-          <header className="pb-20 pt-10 md:pb-28 md:pt-16">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex min-h-7 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300">
-                <span aria-hidden className="size-1.5 rounded-full bg-zinc-400" />
-                {data.badge}
-              </span>
-              <UrgencyBadge />
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          {/* 1 · Hero a 2 columnas */}
+          <section
+            aria-labelledby="hero-title"
+            className="grid items-center gap-10 pb-14 pt-10 md:pb-16 md:pt-14 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex min-h-7 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300">
+                  <span aria-hidden className="size-1.5 rounded-full bg-zinc-400" />
+                  {data.badge}
+                </span>
+                <UrgencyBadge />
+              </div>
+
+              <h1
+                id="hero-title"
+                className="mt-6 text-balance bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-[2.125rem] font-semibold leading-[1.08] tracking-[-0.035em] text-transparent sm:text-5xl lg:text-[3.25rem]"
+              >
+                {data.headline}
+              </h1>
+
+              <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-zinc-200">
+                {data.subheadline}
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <CtaPair
+                  data={data}
+                  whatsappUrl={whatsappUrl}
+                  location="hero"
+                  calLabel="Agendar diagnóstico de 15 min"
+                  whatsappLabel="Hablar con Sofía por WhatsApp"
+                />
+              </div>
+
+              <TrustChips className="mt-6" />
             </div>
 
-            <h1 className="mt-7 max-w-4xl text-balance bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.035em] text-transparent sm:text-5xl md:text-[3.5rem]">
-              {data.headline}
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-zinc-400 md:text-xl md:leading-relaxed">
-              {data.subheadline}
-            </p>
-
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <TrackedLink
-                href={CAL_DIAGNOSTIC_URL}
-                event="cal_click"
-                niche={data.slug}
-                location="hero"
-                className={primaryCta}
-              >
-                Agendar diagnóstico de 15 min
-                <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </TrackedLink>
-              <TrackedLink
-                href={whatsappUrl}
-                event="whatsapp_click"
-                niche={data.slug}
-                location="hero"
-                className={secondaryCta}
-              >
-                <ChatIcon className="size-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-200" />
-                <SofiaLabel label="Hablar con Sofía por WhatsApp" />
-              </TrackedLink>
+            <div className="lg:col-span-5">
+              <ProductMockupCompact niche={data.slug} />
             </div>
-          </header>
+          </section>
 
           {/* 2 · Cuellos de botella (rojo/ámbar exclusivo) */}
           <section aria-labelledby="pains" className={sectionClass}>
@@ -194,6 +270,14 @@ export default async function NicheLandingPage({
                 </li>
               ))}
             </ul>
+
+            {/* Magnitud económica del problema */}
+            <div className="mt-3 flex flex-col gap-1 rounded-2xl border border-rose-500/20 bg-gradient-to-r from-rose-500/[0.08] to-amber-400/[0.04] px-6 py-4 sm:flex-row sm:items-baseline sm:gap-3">
+              <p className="text-base font-semibold tabular-nums text-rose-300">
+                {data.painCost.amount}
+              </p>
+              <p className="text-sm text-amber-200/70">{data.painCost.basis}</p>
+            </div>
           </section>
 
           {/* 3 · Producto en operación (mockup interactivo) */}
@@ -311,16 +395,29 @@ export default async function NicheLandingPage({
                   Precios en MXN + IVA · Factura CFDI 4.0
                 </p>
                 <div className="mt-auto pt-6">
-                  <TrackedLink
-                    href={CAL_DIAGNOSTIC_URL}
-                    event="cal_click"
-                    niche={data.slug}
-                    location="pricing"
-                    className={`${primaryCta} w-full`}
-                  >
-                    Agendar diagnóstico de 15 min
-                    <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </TrackedLink>
+                  {data.primaryCta === "whatsapp" ? (
+                    <TrackedLink
+                      href={whatsappUrl}
+                      event="whatsapp_click"
+                      niche={data.slug}
+                      location="pricing"
+                      className={`${primaryCta} w-full`}
+                    >
+                      <ChatIcon className="size-4 shrink-0" />
+                      Hablar con Sofía por WhatsApp
+                    </TrackedLink>
+                  ) : (
+                    <TrackedLink
+                      href={CAL_DIAGNOSTIC_URL}
+                      event="cal_click"
+                      niche={data.slug}
+                      location="pricing"
+                      className={`${primaryCta} w-full`}
+                    >
+                      Agendar diagnóstico de 15 min
+                      <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </TrackedLink>
+                  )}
                 </div>
               </div>
 
@@ -366,9 +463,9 @@ export default async function NicheLandingPage({
             </div>
           </section>
 
-          {/* 8 · Oferta piloto + cierre */}
+          {/* 8 · Oferta piloto + precio + cierre */}
           <section aria-label="Oferta piloto" className="pb-24 pt-4 md:pb-28">
-            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900/50 px-6 py-14 text-center sm:px-10 md:py-16">
+            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900/50 px-6 py-12 text-center sm:px-10 md:py-14">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
@@ -383,27 +480,33 @@ export default async function NicheLandingPage({
               <p className="relative mx-auto mt-6 max-w-xl text-balance text-lg font-medium leading-snug tracking-[-0.01em] text-white md:text-xl">
                 {data.pilotOffer}
               </p>
+
+              <dl className="relative mx-auto mt-6 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] text-left">
+                <div className="bg-zinc-900 px-4 py-3">
+                  <dt className="text-[11px] text-zinc-500">Piloto</dt>
+                  <dd className="mt-0.5 text-base font-semibold tabular-nums text-white">
+                    Setup {formatMxn(PILOT_SETUP_FEE)}
+                  </dd>
+                </div>
+                <div className="bg-zinc-900 px-4 py-3">
+                  <dt className="text-[11px] text-zinc-500">Después del piloto</dt>
+                  <dd className="mt-0.5 text-base font-semibold tabular-nums text-white">
+                    {postPilot}
+                  </dd>
+                </div>
+              </dl>
+              <p className="relative mx-auto mt-3 max-w-md text-xs leading-relaxed text-zinc-500">
+                {data.postPilotDetail}
+              </p>
+
               <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                <TrackedLink
-                  href={CAL_DIAGNOSTIC_URL}
-                  event="cal_click"
-                  niche={data.slug}
+                <CtaPair
+                  data={data}
+                  whatsappUrl={whatsappUrl}
                   location="final"
-                  className={primaryCta}
-                >
-                  Reservar lugar piloto ahora
-                  <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </TrackedLink>
-                <TrackedLink
-                  href={whatsappUrl}
-                  event="whatsapp_click"
-                  niche={data.slug}
-                  location="final"
-                  className={secondaryCta}
-                >
-                  <ChatIcon className="size-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-200" />
-                  <SofiaLabel label="Consultar por WhatsApp" />
-                </TrackedLink>
+                  calLabel="Reservar lugar piloto ahora"
+                  whatsappLabel="Consultar por WhatsApp"
+                />
               </div>
             </div>
           </section>

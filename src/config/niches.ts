@@ -20,6 +20,12 @@ export interface NicheConfig {
   guaranteeText: string;
   transferredProof: string;
   faqs: NicheFaq[];
+  /** CTA primario (esmeralda) de la vertical. */
+  primaryCta: "whatsapp" | "cal";
+  /** Magnitud económica estimada del cuello de botella, con su supuesto. */
+  painCost: { amount: string; basis: string };
+  /** Gancho numérico corto para la tarjeta del home. */
+  cardHook: string;
 }
 
 export const WHATSAPP_NUMBER = "5212215827082";
@@ -58,7 +64,7 @@ export const NICHES: Record<string, NicheConfig> = {
     shortName: "CRM Conversacional + IA (DeskcommCRM)",
     badge: "Para empresas B2B y agencias · Ventas por WhatsApp y API Oficial",
     headline:
-      "Convierte cada mensaje de WhatsApp en citas calificadas 24/7 sin pagar cuotas mensuales por usuario",
+      "Responde, califica y agenda cada lead de WhatsApp en menos de 60 segundos, 24/7 — sin pagar cuotas por usuario",
     subheadline:
       "Sistema operacional de ventas con agentes de IA que atienden, califican, etiquetan, mueven tu embudo y dan seguimiento automático antes de que se enfríe el lead.",
     painPoints: [
@@ -106,13 +112,19 @@ export const NICHES: Record<string, NicheConfig> = {
           "La IA responde solo con tu base de conocimiento y escala a un humano cuando la pregunta sale de ese alcance. Desde el inbox ves cada intervención y puedes tomar la conversación en cualquier momento.",
       },
     ],
+    primaryCta: "cal",
+    painCost: {
+      amount: "≈ $60,000 MXN/mes en ventas perdidas",
+      basis: "si se enfrían 10 leads al mes con ticket promedio de $6,000",
+    },
+    cardHook: "< 60 seg de respuesta, 24/7",
   },
   restaurantes: {
     slug: "restaurantes",
     shortName: "Pedidos QR, POS y Cocina para Restaurantes",
     badge: "Para restaurantes y cafeterías · Operación Gastronómica Omnicanal",
     headline:
-      "Acelera la rotación de mesas y aumenta tu ticket con pedidos QR colaborativos y comandas directas a cocina",
+      "Recupera el 25–35% de tu venta que hoy se va en comisiones de apps: pedidos QR en mesa, POS y domicilio sin intermediarios",
     subheadline:
       "Unifica pedidos en mesa (QR), mostrador (POS), para llevar y domicilio en un solo tablero con impresión térmica automática y programa de lealtad.",
     painPoints: [
@@ -160,6 +172,12 @@ export const NICHES: Record<string, NicheConfig> = {
           "No. Escanean el QR de la mesa y piden desde el navegador de su celular. Varios comensales pueden agregar platillos al mismo pedido.",
       },
     ],
+    primaryCta: "whatsapp",
+    painCost: {
+      amount: "≈ $50,000 MXN/mes perdidos en comisiones",
+      basis: "si vendes $200,000 al mes por apps de delivery con 25% de comisión",
+    },
+    cardHook: "25–35% de tu venta recuperada de comisiones de apps",
   },
   construccion: {
     slug: "construccion",
@@ -214,13 +232,19 @@ export const NICHES: Record<string, NicheConfig> = {
           "Sí. Durante el piloto importamos tu catálogo de conceptos e insumos existente para que no empieces desde cero.",
       },
     ],
+    primaryCta: "cal",
+    painCost: {
+      amount: "≈ $36,000 MXN por presupuesto en horas de cuantificación",
+      basis: "con 80 horas de ingeniero de costos a $450/hora",
+    },
+    cardHook: "80 horas de cuantificación manual convertidas en minutos",
   },
   "gps-flotas": {
     slug: "gps-flotas",
     shortName: "Rastreo GPS y Telemetría para Flotillas",
     badge: "Para flotillas de 15+ unidades · Control de Flotilla Propia",
     headline:
-      "Controla rutas, combustible y paro de motor de toda tu flotilla desde un solo tablero con alertas por WhatsApp",
+      "Detecta ordeña de combustible y desvíos de ruta al minuto — sin pagar regalías mensuales por vehículo",
     subheadline:
       "Monitoreo en tiempo real de tus unidades, geocercas inteligentes, telemetría OBD-II, reproducción de rutas y reportes automáticos para tu equipo de operaciones.",
     painPoints: [
@@ -268,6 +292,12 @@ export const NICHES: Record<string, NicheConfig> = {
           "Las personas que definas: operaciones, supervisión o dueños. Cada alerta llega por WhatsApp con la unidad, el evento y la ubicación.",
       },
     ],
+    primaryCta: "whatsapp",
+    painCost: {
+      amount: "≈ $30,000 MXN/mes en diésel no contabilizado",
+      basis: "en una flotilla de 20 unidades",
+    },
+    cardHook: "1 minuto: alerta de ordeña de combustible o desvío de ruta",
   },
   "distribuidores-gps": {
     slug: "distribuidores-gps",
@@ -322,13 +352,19 @@ export const NICHES: Record<string, NicheConfig> = {
           "Sí. La migración se hace por lotes empezando con unidades de prueba, y cada lote se valida antes de mover el siguiente.",
       },
     ],
+    primaryCta: "cal",
+    painCost: {
+      amount: "≈ $24,000 MXN/mes en regalías de plataforma",
+      basis: "con 300 unidades a $80 por unidad al mes",
+    },
+    cardHook: "+2,000 modelos GPS compatibles, $0 de regalía por vehículo",
   },
   residenciales: {
     slug: "residenciales",
     shortName: "Gestión Integral de Fraccionamientos y Condominios",
     badge: "Para fraccionamientos y condominios · Control de Acceso, Cobranza y App Residentes",
     headline:
-      "Automatiza cuotas de mantenimiento, accesos QR y vigilancia en tu fraccionamiento desde una sola app",
+      "Reduce hasta 50% la morosidad de tu fraccionamiento: cobro automático, pases QR y rondines con evidencia en una sola app",
     subheadline:
       "Conecta a administradores, guardias de caseta y residentes: pases QR para visitas, lectura de placas, estados de cuenta transparentes y órdenes de mantenimiento.",
     painPoints: [
@@ -376,5 +412,11 @@ export const NICHES: Record<string, NicheConfig> = {
           "Los residentes pagan en línea desde la app y la administración ve el estado de cuenta de cada casa actualizado, con recargos calculados según el reglamento que configures.",
       },
     ],
+    primaryCta: "whatsapp",
+    painCost: {
+      amount: "≈ $180,000 MXN/año en cartera vencida",
+      basis: "en 100 casas con cuota de $1,000 al mes y 15% de morosidad",
+    },
+    cardHook: "Hasta 50% menos morosidad en cuotas de mantenimiento",
   },
 };
