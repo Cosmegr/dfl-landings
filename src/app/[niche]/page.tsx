@@ -1,19 +1,91 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   CAL_DIAGNOSTIC_URL,
   NICHES,
+  PILOT_SETUP_FEE,
   WHATSAPP_NUMBER,
+  formatMxn,
 } from "@/config/niches";
+import { SITE_NAME } from "@/config/site";
+import { ProductMockup } from "@/components/product-mockup";
+import { TrackedLink } from "@/components/TrackedLink";
+import { UrgencyBadge } from "@/components/UrgencyBadge";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
+import { SiteFooter } from "@/components/SiteFooter";
+import {
+  AlertIcon,
+  ArrowRightIcon,
+  AwardIcon,
+  ChatIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  PlusIcon,
+  ShieldIcon,
+} from "@/components/icons";
 
 export function generateStaticParams() {
   return Object.keys(NICHES).map((niche) => ({ niche }));
 }
 
+export async function generateMetadata({
+  params,
+}: PageProps<"/[niche]">): Promise<Metadata> {
+  const { niche } = await params;
+  const data = NICHES[niche];
+  if (!data) return {};
+
+  return {
+    title: data.shortName,
+    description: data.subheadline,
+    alternates: { canonical: `/${data.slug}` },
+    openGraph: {
+      title: `${data.shortName} · ${SITE_NAME}`,
+      description: data.subheadline,
+      url: `/${data.slug}`,
+      siteName: SITE_NAME,
+      locale: "es_MX",
+      type: "website",
+    },
+  };
+}
+
+/* Esmeralda reservado exclusivamente a CTAs primarios. */
+const primaryCta =
+  "group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 text-[15px] font-semibold text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_-8px_rgba(16,185,129,0.55)] transition duration-200 hover:bg-emerald-400 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300";
+
+const secondaryCta =
+  "group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-2 text-[15px] font-medium text-zinc-100 transition duration-200 hover:border-white/20 hover:bg-white/[0.06] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60";
+
+const sectionClass = "border-t border-white/[0.06] py-20 md:py-24";
+const h2Class =
+  "mt-4 max-w-2xl text-balance text-2xl font-semibold tracking-[-0.02em] text-white md:text-3xl";
+
+function Eyebrow({ index, children }: { index: string; children: string }) {
+  return (
+    <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+      <span className="text-zinc-600">{index}</span>
+      <span aria-hidden className="h-px w-6 bg-white/10" />
+      {children}
+    </p>
+  );
+}
+
+function SofiaLabel({ label }: { label: string }) {
+  return (
+    <span className="flex flex-col items-start text-left leading-tight">
+      <span>{label}</span>
+      <span className="mt-0.5 text-[11px] font-normal text-zinc-500 group-hover:text-zinc-400">
+        Agente IA en vivo · responde en &lt; 60 seg
+      </span>
+    </span>
+  );
+}
+
 export default async function NicheLandingPage({
   params,
-}: {
-  params: Promise<{ niche: string }>;
-}) {
+}: PageProps<"/[niche]">) {
   const { niche } = await params;
   const data = NICHES[niche];
 
@@ -26,89 +98,322 @@ export default async function NicheLandingPage({
   )}`;
 
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-emerald-500 selection:text-zinc-950">
-      <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
-        <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-400">
-          {data.badge}
-        </span>
+    <>
+      <main className="relative isolate min-h-dvh overflow-x-clip bg-zinc-950 text-zinc-100 selection:bg-white/15 selection:text-white">
+        {/* Fondo: retícula hairline + halo superior neutro */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-[-280px] -z-10 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.08),transparent)]"
+        />
 
-        <h1 className="mt-6 text-3xl font-bold tracking-tight text-white md:text-5xl md:leading-tight">
-          {data.headline}
-        </h1>
-
-        <p className="mt-6 text-lg text-zinc-400 md:text-xl">
-          {data.subheadline}
-        </p>
-
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <a
-            href={CAL_DIAGNOSTIC_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-emerald-500 px-6 py-4 text-base font-semibold text-zinc-950 transition hover:bg-emerald-400"
-          >
-            Agendar diagnóstico de 15 min
-          </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 px-6 py-4 text-base font-semibold text-white transition hover:border-zinc-500 hover:bg-zinc-800"
-          >
-            Hablar con Sofía por WhatsApp
-          </a>
-        </div>
-
-        <section className="mt-16 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8">
-          <h2 className="text-xl font-semibold text-white">
-            ¿Te pasa alguno de estos cuellos de botella?
-          </h2>
-          <ul className="mt-4 space-y-3 text-zinc-300">
-            {data.painPoints.map((pain) => (
-              <li key={pain} className="flex items-start gap-3">
-                <span className="mt-1 text-emerald-400">✕</span>
-                <span>{pain}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-12 grid gap-6 md:grid-cols-3">
-          {data.deliverables.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6"
+        <div className="mx-auto max-w-5xl px-5 sm:px-6">
+          <nav className="flex h-16 items-center">
+            <Link
+              href="/"
+              className="-ml-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm text-zinc-400 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-white/60"
             >
-              <h3 className="font-semibold text-white">{item.title}</h3>
-              <p className="mt-2 text-sm text-zinc-400">{item.detail}</p>
+              <ChevronLeftIcon className="size-4" />
+              Digital Force Lab
+            </Link>
+          </nav>
+
+          {/* 1 · Hero */}
+          <header className="pb-20 pt-10 md:pb-28 md:pt-16">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex min-h-7 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300">
+                <span aria-hidden className="size-1.5 rounded-full bg-zinc-400" />
+                {data.badge}
+              </span>
+              <UrgencyBadge />
             </div>
-          ))}
-        </section>
 
-        <footer className="mt-16 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-8 text-center">
-          <p className="text-sm font-medium text-emerald-400">
-            {data.pilotOffer}
-          </p>
-          <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
-            <a
-              href={CAL_DIAGNOSTIC_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
-            >
-              Reservar lugar piloto ahora
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-zinc-700 px-6 py-3 text-sm font-semibold text-white hover:bg-zinc-800"
-            >
-              Consultar por WhatsApp
-            </a>
-          </div>
-        </footer>
+            <h1 className="mt-7 max-w-4xl text-balance bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.035em] text-transparent sm:text-5xl md:text-[3.5rem]">
+              {data.headline}
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-zinc-400 md:text-xl md:leading-relaxed">
+              {data.subheadline}
+            </p>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <TrackedLink
+                href={CAL_DIAGNOSTIC_URL}
+                event="cal_click"
+                niche={data.slug}
+                location="hero"
+                className={primaryCta}
+              >
+                Agendar diagnóstico de 15 min
+                <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </TrackedLink>
+              <TrackedLink
+                href={whatsappUrl}
+                event="whatsapp_click"
+                niche={data.slug}
+                location="hero"
+                className={secondaryCta}
+              >
+                <ChatIcon className="size-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-200" />
+                <SofiaLabel label="Hablar con Sofía por WhatsApp" />
+              </TrackedLink>
+            </div>
+          </header>
+
+          {/* 2 · Cuellos de botella (rojo/ámbar exclusivo) */}
+          <section aria-labelledby="pains" className={sectionClass}>
+            <Eyebrow index="01">Diagnóstico</Eyebrow>
+            <h2 id="pains" className={h2Class}>
+              ¿Te pasa alguno de estos cuellos de botella?
+            </h2>
+
+            <ul className="mt-10 grid gap-3 lg:grid-cols-3">
+              {data.painPoints.map((pain, i) => (
+                <li
+                  key={pain}
+                  className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 transition-colors duration-200 hover:border-rose-500/25"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-500/50 to-amber-400/40"
+                  />
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-9 place-items-center rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-400">
+                      <AlertIcon className="size-4" />
+                    </span>
+                    <span className="font-mono text-xs tabular-nums text-amber-400/70">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <p className="mt-5 text-[15px] leading-relaxed text-zinc-300">
+                    {pain}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 3 · Producto en operación (mockup interactivo) */}
+          <section aria-labelledby="demo" className={sectionClass}>
+            <Eyebrow index="02">Producto</Eyebrow>
+            <h2 id="demo" className={h2Class}>
+              {data.shortName}
+            </h2>
+            <div className="mt-10">
+              <ProductMockup
+                niche={data.slug}
+                tabs={data.deliverables.map((d) => d.title)}
+              />
+            </div>
+          </section>
+
+          {/* 4 · Entregables */}
+          <section aria-labelledby="deliverables" className={sectionClass}>
+            <Eyebrow index="03">Qué incluye</Eyebrow>
+            <h2 id="deliverables" className="sr-only">
+              Entregables
+            </h2>
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-3">
+              {data.deliverables.map((item, i) => (
+                <article
+                  key={item.title}
+                  className="group relative bg-zinc-950 p-6 transition-colors duration-200 hover:bg-zinc-900/70 md:p-7"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200 transition-colors duration-200 group-hover:border-white/20">
+                      <CheckIcon className="size-4" />
+                    </span>
+                    <span className="font-mono text-xs tabular-nums text-zinc-600">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-base font-semibold tracking-[-0.01em] text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                    {item.detail}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* 5 · Prueba transferida + respaldo Master Black Belt */}
+          <section aria-labelledby="proof" className={sectionClass}>
+            <Eyebrow index="04">Respaldo</Eyebrow>
+            <h2 id="proof" className={h2Class}>
+              Método de ingeniería operativa, aplicado a tu operación
+            </h2>
+            <div className="mt-10 grid gap-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+              <div className="rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
+                <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-200">
+                  <AwardIcon className="size-4" />
+                </span>
+                <p className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-white tabular-nums">
+                  15+ años
+                </p>
+                <p className="mt-1 text-sm font-medium text-zinc-300">
+                  Respaldo Master Black Belt
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-500">
+                  Mejora de procesos con Lean Six Sigma: línea base, causa raíz
+                  y control, antes de automatizar.
+                </p>
+              </div>
+              <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                />
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                  Prueba transferida
+                </p>
+                <p className="mt-4 text-pretty text-[15px] leading-relaxed text-zinc-300 md:text-base">
+                  {data.transferredProof}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 6 · Precio post-piloto + garantía */}
+          <section aria-labelledby="pricing" className={sectionClass}>
+            <Eyebrow index="05">Inversión</Eyebrow>
+            <h2 id="pricing" className={h2Class}>
+              Precio transparente, desde el primer día
+            </h2>
+            <div className="mt-10 grid gap-3 md:grid-cols-2">
+              <div className="flex flex-col rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
+                <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06]">
+                  <div className="bg-zinc-900 p-4">
+                    <dt className="text-xs text-zinc-500">Durante el piloto</dt>
+                    <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
+                      Setup {formatMxn(PILOT_SETUP_FEE)}
+                    </dd>
+                  </div>
+                  <div className="bg-zinc-900 p-4">
+                    <dt className="text-xs text-zinc-500">Después del piloto</dt>
+                    <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
+                      {formatMxn(data.postPilotPrice)}
+                      <span className="text-sm font-normal text-zinc-500">
+                        {" "}
+                        MXN/mes
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-5 text-sm leading-relaxed text-zinc-400">
+                  {data.postPilotDetail}
+                </p>
+                <p className="mt-2 text-xs text-zinc-600">
+                  Precios en MXN + IVA · Factura CFDI 4.0
+                </p>
+                <div className="mt-auto pt-6">
+                  <TrackedLink
+                    href={CAL_DIAGNOSTIC_URL}
+                    event="cal_click"
+                    niche={data.slug}
+                    location="pricing"
+                    className={`${primaryCta} w-full`}
+                  >
+                    Agendar diagnóstico de 15 min
+                    <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </TrackedLink>
+                </div>
+              </div>
+
+              <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                />
+                <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-100">
+                  <ShieldIcon className="size-4" />
+                </span>
+                <h3 className="mt-6 text-lg font-semibold tracking-[-0.015em] text-white">
+                  {data.guaranteeName}
+                </h3>
+                <p className="mt-3 text-pretty text-[15px] leading-relaxed text-zinc-300">
+                  {data.guaranteeText}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 7 · FAQ */}
+          <section aria-labelledby="faq" className={sectionClass}>
+            <Eyebrow index="06">Preguntas frecuentes</Eyebrow>
+            <h2 id="faq" className={h2Class}>
+              Antes de agendar
+            </h2>
+            <div className="mt-10 divide-y divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.07]">
+              {data.faqs.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group bg-zinc-900/30 transition-colors duration-200 open:bg-zinc-900/60"
+                >
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium text-zinc-100 transition-colors hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/50 md:px-6 [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <PlusIcon className="size-4 shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-45" />
+                  </summary>
+                  <p className="px-5 pb-5 text-pretty text-sm leading-relaxed text-zinc-400 md:px-6">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          {/* 8 · Oferta piloto + cierre */}
+          <section aria-label="Oferta piloto" className="pb-24 pt-4 md:pb-28">
+            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900/50 px-6 py-14 text-center sm:px-10 md:py-16">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.06),transparent)]"
+              />
+              <div className="relative flex justify-center">
+                <UrgencyBadge />
+              </div>
+              <p className="relative mx-auto mt-6 max-w-xl text-balance text-lg font-medium leading-snug tracking-[-0.01em] text-white md:text-xl">
+                {data.pilotOffer}
+              </p>
+              <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <TrackedLink
+                  href={CAL_DIAGNOSTIC_URL}
+                  event="cal_click"
+                  niche={data.slug}
+                  location="final"
+                  className={primaryCta}
+                >
+                  Reservar lugar piloto ahora
+                  <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </TrackedLink>
+                <TrackedLink
+                  href={whatsappUrl}
+                  event="whatsapp_click"
+                  niche={data.slug}
+                  location="final"
+                  className={secondaryCta}
+                >
+                  <ChatIcon className="size-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-200" />
+                  <SofiaLabel label="Consultar por WhatsApp" />
+                </TrackedLink>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div className="pb-24 md:pb-0">
+        <SiteFooter />
       </div>
-    </main>
+      <MobileStickyCta whatsappUrl={whatsappUrl} niche={data.slug} />
+    </>
   );
 }
