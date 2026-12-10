@@ -220,6 +220,13 @@ export default async function NicheLandingPage({
               <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-zinc-200">
                 {data.subheadline}
               </p>
+              <p className="mt-3 text-xs text-zinc-400">
+                *Cifras y tiempos estimados; consulta supuestos y alcances en{" "}
+                <Link href="/terminos" className="underline hover:text-zinc-200">
+                  términos y condiciones
+                </Link>
+                .
+              </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <CtaPair
