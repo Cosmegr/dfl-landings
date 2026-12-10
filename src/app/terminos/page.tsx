@@ -38,6 +38,45 @@ export default function TermsPage() {
         confirman por escrito en la propuesta que recibes antes de iniciar; en
         caso de diferencia, prevalece lo establecido en esa propuesta.
       </p>
+      <p>
+        La garantía piloto es de alcance técnico: si al cierre del piloto los
+        entregables técnicos acordados por escrito en el diagnóstico no operan
+        conforme a lo pactado, no pagas la primera mensualidad posterior al
+        piloto. La garantía no cubre resultados comerciales o financieros
+        (ventas, ahorros, cobranza u otros indicadores), que dependen también
+        de factores de tu operación fuera de nuestro control.
+      </p>
+
+      <h2>Vigencia y cancelación sin plazos forzosos</h2>
+      <p>
+        Después del piloto, el servicio se contrata mes a mes, sin plazo
+        forzoso ni penalización por cancelación. Puedes cancelar en cualquier
+        momento antes de la fecha del siguiente corte mensual; la cancelación
+        surte efecto al terminar el periodo ya pagado y no se generan cargos
+        posteriores.
+      </p>
+
+      <h2>Propiedad de los datos</h2>
+      <p>
+        Los datos que cargas o generas en los sistemas que operamos para ti
+        (clientes, conversaciones, pedidos, presupuestos, unidades, residentes
+        y demás registros de tu operación) son 100% de tu titularidad. Puedes
+        solicitar en cualquier momento, incluida la cancelación del servicio,
+        la exportación íntegra de tus datos en un formato electrónico de uso
+        común. No usamos tus datos para fines distintos a la prestación del
+        servicio.
+      </p>
+
+      <h2>Cifras y supuestos estimados</h2>
+      <p>
+        Los porcentajes, montos en MXN y demás cifras de ahorro, pérdida o
+        mejora que se muestran en este sitio son estimaciones ilustrativas
+        calculadas con los supuestos indicados junto a cada cifra (por ejemplo,
+        volumen de ventas, número de unidades o de casas). No constituyen una
+        promesa de resultado; el impacto real depende de las condiciones de
+        cada operación y se mide contra la línea base documentada en el
+        diagnóstico.
+      </p>
 
       <h2>Agente de IA</h2>
       <p>

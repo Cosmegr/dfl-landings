@@ -42,8 +42,8 @@ export default function HomePage() {
           </div>
 
           <h1 className="mt-7 max-w-4xl text-balance bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-[2.125rem] font-semibold leading-[1.08] tracking-[-0.035em] text-transparent sm:text-5xl md:text-[3.5rem]">
-            Sistemas operativos con IA para tu industria: implementados en 7
-            días, con garantía de resultado
+            Sistemas operativos con IA para tu industria: despliegue dedicado y
+            garantía de operación en piloto
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-zinc-200">
             Selecciona tu vertical para conocer el programa piloto disponible este mes:
