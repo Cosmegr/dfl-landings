@@ -27,8 +27,10 @@ export default function TermsPage() {
       <h2>Precios y facturación</h2>
       <p>
         Los precios publicados están en pesos mexicanos (MXN), no incluyen IVA y
-        pueden cambiar sin previo aviso para nuevas contrataciones. Los
-        servicios se facturan mediante CFDI 4.0.
+        pueden cambiar sin previo aviso para nuevas contrataciones. Cada plan
+        consiste en un setup único y una mensualidad; la opción Marca Blanca
+        para agencias y socios tiene setup y mensualidad propios, publicados en
+        cada vertical. Los servicios se facturan mediante CFDI 4.0.
       </p>
 
       <h2>Programas piloto y garantías</h2>
@@ -39,17 +41,20 @@ export default function TermsPage() {
         caso de diferencia, prevalece lo establecido en esa propuesta.
       </p>
       <p>
-        La garantía piloto es de alcance técnico: si al cierre del piloto los
-        entregables técnicos acordados por escrito en el diagnóstico no operan
-        conforme a lo pactado, no pagas la primera mensualidad posterior al
-        piloto. La garantía no cubre resultados comerciales o financieros
+        La garantía de puesta en marcha es de alcance técnico: para reservar tu
+        lugar en la cohorte se paga un depósito de compromiso de $3,500 MXN
+        (más IVA). Si al día 15 los entregables técnicos acordados por escrito
+        en el diagnóstico no operan conforme a lo pactado, te devolvemos el
+        100% de ese depósito. Las condiciones de aplicación del depósito
+        cuando el sistema sí opera conforme a lo pactado se establecen en la
+        propuesta. La garantía no cubre resultados comerciales o financieros
         (ventas, ahorros, cobranza u otros indicadores), que dependen también
         de factores de tu operación fuera de nuestro control.
       </p>
 
       <h2>Vigencia y cancelación sin plazos forzosos</h2>
       <p>
-        Después del piloto, el servicio se contrata mes a mes, sin plazo
+        Una vez en operación, el servicio se contrata mes a mes, sin plazo
         forzoso ni penalización por cancelación. Puedes cancelar en cualquier
         momento antes de la fecha del siguiente corte mensual; la cancelación
         surte efecto al terminar el periodo ya pagado y no se generan cargos

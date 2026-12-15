@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   CAL_DIAGNOSTIC_URL,
+  DEPOSIT_AMOUNT,
+  GUARANTEE_DAYS,
   IMPLEMENTATION_STEPS,
   NICHES,
-  PILOT_SETUP_FEE,
   WHATSAPP_NUMBER,
   formatMxn,
   type NicheConfig,
@@ -26,6 +27,7 @@ import {
   ChevronLeftIcon,
   PlusIcon,
   ShieldIcon,
+  SparkIcon,
   XIcon,
 } from "@/components/icons";
 
@@ -155,7 +157,9 @@ export default async function NicheLandingPage({
     data.whatsappPrefill
   )}`;
 
-  const postPilot = `${formatMxn(data.postPilotPrice)} MXN/mes + IVA`;
+  const planSummary = `${formatMxn(data.setupPrice)} setup + ${formatMxn(
+    data.monthlyPrice
+  )}/mes + IVA`;
 
   return (
     <>
@@ -379,6 +383,26 @@ export default async function NicheLandingPage({
                 </article>
               ))}
             </div>
+
+            <h3 className="mt-12 flex items-center gap-2 text-sm font-semibold text-white">
+              <SparkIcon className="size-4 text-zinc-300" />
+              Módulos de IA
+            </h3>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {data.aiModules.map((mod) => (
+                <li
+                  key={mod.name}
+                  className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-xl border border-white/[0.07] bg-zinc-900/40 px-4 py-3 transition-colors duration-200 hover:border-white/15"
+                >
+                  <span className="text-sm text-zinc-200">{mod.name}</span>
+                  {mod.tech ? (
+                    <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-400">
+                      {mod.tech}
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* 5 · Implementación en 3 pasos */}
@@ -456,29 +480,37 @@ export default async function NicheLandingPage({
               Precio transparente, desde el primer día
             </h2>
             <div className="mt-10 grid gap-3 md:grid-cols-2">
+              {/* Plan: setup + mensualidad */}
               <div className="flex flex-col rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
-                <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06]">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                  Plan {data.slug === "distribuidores-gps" ? "marca blanca" : "completo"}
+                </p>
+                <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06]">
                   <div className="bg-zinc-900 p-4">
-                    <dt className="text-xs text-zinc-500">Durante el piloto</dt>
-                    <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
-                      Setup {formatMxn(PILOT_SETUP_FEE)}
+                    <dt className="text-xs text-zinc-500">Setup único</dt>
+                    <dd className="mt-1 text-xl font-semibold tabular-nums text-white">
+                      {formatMxn(data.setupPrice)}
                     </dd>
                   </div>
                   <div className="bg-zinc-900 p-4">
-                    <dt className="text-xs text-zinc-500">Después del piloto</dt>
-                    <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
-                      {formatMxn(data.postPilotPrice)}
+                    <dt className="text-xs text-zinc-500">Mensualidad</dt>
+                    <dd className="mt-1 text-xl font-semibold tabular-nums text-white">
+                      {formatMxn(data.monthlyPrice)}
                       <span className="text-sm font-normal text-zinc-500">
                         {" "}
-                        MXN/mes
+                        /mes
                       </span>
                     </dd>
                   </div>
                 </dl>
-                <p className="mt-5 text-sm leading-relaxed text-zinc-400">
-                  {data.postPilotDetail}
+                <p className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-200">
+                  <CheckIcon className="size-3.5" />
+                  {data.perUnitNote}
                 </p>
-                <p className="mt-2 text-xs text-zinc-600">
+                <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+                  {data.planDetail}
+                </p>
+                <p className="mt-2 text-xs text-zinc-500">
                   Precios en MXN + IVA · Factura CFDI 4.0
                 </p>
                 <div className="mt-auto pt-6">
@@ -513,21 +545,74 @@ export default async function NicheLandingPage({
                 </div>
               </div>
 
+              {/* Depósito reembolsable + garantía */}
               <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
                 <span
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
                 />
-                <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-100">
-                  <ShieldIcon className="size-4" />
-                </span>
-                <h3 className="mt-6 text-lg font-semibold tracking-[-0.015em] text-white">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-100">
+                    <ShieldIcon className="size-4" />
+                  </span>
+                  <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-xs tabular-nums text-zinc-300">
+                    {GUARANTEE_DAYS} días
+                  </span>
+                </div>
+                <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                  Depósito de compromiso
+                </p>
+                <p className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-white">
+                  {formatMxn(DEPOSIT_AMOUNT)}{" "}
+                  <span className="text-sm font-normal tracking-normal text-zinc-500">
+                    MXN · 100% reembolsable
+                  </span>
+                </p>
+                <h3 className="mt-6 text-base font-semibold tracking-[-0.01em] text-white">
                   {data.guaranteeName}
                 </h3>
-                <p className="mt-3 text-pretty text-[15px] leading-relaxed text-zinc-300">
+                <p className="mt-2 text-pretty text-[15px] leading-relaxed text-zinc-300">
                   {data.guaranteeText}
                 </p>
               </div>
+
+              {/* Marca Blanca para agencias y socios */}
+              {data.whiteLabel ? (
+                <div className="rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:col-span-2 md:p-7">
+                  <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                    <div className="max-w-md">
+                      <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                        Para agencias y socios
+                      </p>
+                      <h3 className="mt-2 text-base font-semibold tracking-[-0.01em] text-white">
+                        Opción Marca Blanca
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                        Opera la plataforma con tu propia marca para tus
+                        clientes. {data.perUnitNote}.
+                      </p>
+                    </div>
+                    <dl className="grid shrink-0 grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06] md:w-96">
+                      <div className="bg-zinc-900 p-4">
+                        <dt className="text-xs text-zinc-500">Setup único</dt>
+                        <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
+                          {formatMxn(data.whiteLabel.setup)}
+                        </dd>
+                      </div>
+                      <div className="bg-zinc-900 p-4">
+                        <dt className="text-xs text-zinc-500">Mensualidad</dt>
+                        <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
+                          {formatMxn(data.whiteLabel.monthly)}
+                          <span className="text-sm font-normal text-zinc-500">
+                            {" "}
+                            /mes
+                          </span>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              ) : null}
             </div>
           </section>
 
@@ -573,22 +658,25 @@ export default async function NicheLandingPage({
                 {data.pilotOffer}
               </p>
 
-              <dl className="relative mx-auto mt-6 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] text-left">
+              <dl className="relative mx-auto mt-6 grid max-w-lg grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] text-left sm:grid-cols-2">
                 <div className="bg-zinc-900 px-4 py-3">
-                  <dt className="text-[11px] text-zinc-500">Piloto</dt>
+                  <dt className="text-[11px] text-zinc-500">
+                    Depósito de compromiso · 100% reembolsable
+                  </dt>
                   <dd className="mt-0.5 text-base font-semibold tabular-nums text-white">
-                    Setup {formatMxn(PILOT_SETUP_FEE)}
+                    {formatMxn(DEPOSIT_AMOUNT)} MXN
                   </dd>
                 </div>
                 <div className="bg-zinc-900 px-4 py-3">
-                  <dt className="text-[11px] text-zinc-500">Después del piloto</dt>
+                  <dt className="text-[11px] text-zinc-500">Plan · {data.perUnitNote}</dt>
                   <dd className="mt-0.5 text-base font-semibold tabular-nums text-white">
-                    {postPilot}
+                    {planSummary}
                   </dd>
                 </div>
               </dl>
               <p className="relative mx-auto mt-3 max-w-md text-xs leading-relaxed text-zinc-500">
-                {data.postPilotDetail}
+                Garantía de puesta en marcha en {GUARANTEE_DAYS} días: si no opera
+                conforme a lo acordado, te devolvemos el depósito.
               </p>
 
               <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">

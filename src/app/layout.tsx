@@ -49,26 +49,36 @@ const jsonLd = {
   currenciesAccepted: "MXN",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Programas piloto por vertical",
+    name: "Planes por vertical",
     itemListElement: Object.values(NICHES).map((niche) => ({
       "@type": "Offer",
       url: `${SITE_URL}/${niche.slug}`,
       name: niche.shortName,
-      description: niche.postPilotDetail,
-      price: niche.postPilotPrice,
+      description: niche.planDetail,
+      price: niche.monthlyPrice,
       priceCurrency: "MXN",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: niche.postPilotPrice,
-        priceCurrency: "MXN",
-        unitCode: "MON",
-        referenceQuantity: {
-          "@type": "QuantitativeValue",
-          value: 1,
+      priceSpecification: [
+        {
+          "@type": "UnitPriceSpecification",
+          name: "Mensualidad",
+          price: niche.monthlyPrice,
+          priceCurrency: "MXN",
           unitCode: "MON",
+          referenceQuantity: {
+            "@type": "QuantitativeValue",
+            value: 1,
+            unitCode: "MON",
+          },
+          valueAddedTaxIncluded: false,
         },
-        valueAddedTaxIncluded: false,
-      },
+        {
+          "@type": "PriceSpecification",
+          name: "Setup único",
+          price: niche.setupPrice,
+          priceCurrency: "MXN",
+          valueAddedTaxIncluded: false,
+        },
+      ],
       itemOffered: {
         "@type": "Service",
         name: niche.shortName,

@@ -13,9 +13,18 @@ export interface NicheConfig {
   deliverables: { title: string; detail: string }[];
   pilotOffer: string;
   whatsappPrefill: string;
-  /** Mensualidad post-piloto en MXN (número, sin IVA). */
-  postPilotPrice: number;
-  postPilotDetail: string;
+  /** Setup único en MXN (número, sin IVA). */
+  setupPrice: number;
+  /** Mensualidad en MXN (número, sin IVA). */
+  monthlyPrice: number;
+  /** Qué incluye el plan (sin cobros por asiento/unidad). */
+  planDetail: string;
+  /** Etiqueta "$0 por ..." que aclara qué no se cobra. */
+  perUnitNote: string;
+  /** Opción Marca Blanca para agencias y socios (MXN, sin IVA). */
+  whiteLabel?: { setup: number; monthly: number };
+  /** Módulos de IA incluidos; `tech` es la tecnología subyacente. */
+  aiModules: { name: string; tech?: string }[];
   guaranteeName: string;
   guaranteeText: string;
   transferredProof: string;
@@ -47,7 +56,7 @@ export const IMPLEMENTATION_STEPS = [
   {
     when: "Día 7",
     title: "Operación en vivo con acompañamiento de ingeniería",
-    detail: "Tu equipo opera con datos reales mientras medimos contra la línea base y ajustamos.",
+    detail: "Tu equipo opera con datos reales mientras medimos contra la línea base. La garantía de puesta en marcha se verifica al día 15.",
   },
 ] as const;
 
@@ -55,8 +64,11 @@ export const WHATSAPP_NUMBER = "5212215827082";
 export const CAL_DIAGNOSTIC_URL =
   "https://cal.com/cosme-gonzalo-garcia-rios-pwfmvr/diagnostico";
 
-/** Setup durante el piloto (MXN). */
-export const PILOT_SETUP_FEE = 0;
+/** Depósito de compromiso reembolsable (MXN, sin IVA). */
+export const DEPOSIT_AMOUNT = 3500;
+/** Plazo de la garantía de puesta en marcha. */
+export const GUARANTEE_DAYS = 15;
+export const GUARANTEE_NAME = `Garantía de Puesta en Marcha en ${GUARANTEE_DAYS} días`;
 
 export function formatMxn(value: number): string {
   return new Intl.NumberFormat("es-MX", {
@@ -72,12 +84,32 @@ const CFDI_FAQ: NicheFaq = {
     "Sí. Cada mensualidad se factura con CFDI 4.0 a tu RFC, con el régimen fiscal y el uso de CFDI que nos indiques. Los precios publicados están en pesos mexicanos y no incluyen IVA.",
 };
 
-function priceFaq(price: number): NicheFaq {
+function guaranteeText(subject: string): string {
+  return `Si al día ${GUARANTEE_DAYS} ${subject} no opera conforme a lo acordado en el diagnóstico, te devolvemos el 100% de tu depósito de compromiso de ${formatMxn(
+    DEPOSIT_AMOUNT
+  )} MXN.`;
+}
+
+function priceFaq(
+  setup: number,
+  monthly: number,
+  perUnit: string,
+  whiteLabel?: { setup: number; monthly: number }
+): NicheFaq {
+  const wl = whiteLabel
+    ? ` Si eres agencia o socio y quieres operarlo con tu propia marca, la opción Marca Blanca cuesta ${formatMxn(
+        whiteLabel.setup
+      )} de setup + ${formatMxn(whiteLabel.monthly)} al mes.`
+    : "";
   return {
-    question: "¿Cuánto cuesta cuando termina el piloto?",
-    answer: `Setup $0 durante el piloto. Al terminar, la mensualidad es de ${formatMxn(
-      price
-    )} MXN + IVA, sin cobros por usuario. Antes de cobrar la primera mensualidad revisamos juntos los resultados del piloto y decides si continúas.`,
+    question: "¿Cuánto cuesta y cómo es el depósito?",
+    answer: `El plan es de ${formatMxn(setup)} MXN de setup único + ${formatMxn(
+      monthly
+    )} MXN al mes, más IVA. ${perUnit[0].toUpperCase()}${perUnit.slice(
+      1
+    )}. Para reservar tu lugar en la cohorte se paga un depósito de compromiso de ${formatMxn(
+      DEPOSIT_AMOUNT
+    )} MXN, 100% reembolsable si al día ${GUARANTEE_DAYS} el sistema no opera conforme a lo acordado.${wl}`,
   };
 }
 
@@ -113,16 +145,25 @@ export const NICHES: Record<string, NicheConfig> = {
       "Programa Caso de Estudio: 3 lugares este mes con implementación llave en mano.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de CRM con IA y quiero información sobre el piloto.",
-    postPilotPrice: 3500,
-    postPilotDetail:
+    setupPrice: 9500,
+    monthlyPrice: 3900,
+    planDetail:
       "Usuarios ilimitados en el inbox, agentes de IA, follow-up automático y soporte de configuración. Sin cobro por asiento ni por contacto.",
-    guaranteeName: "Garantía de Primera Respuesta",
-    guaranteeText:
-      "Si al cierre del piloto tus prospectos no están recibiendo respuesta automática en WhatsApp dentro de horario y fuera de él, no pagas la primera mensualidad.",
+    perUnitNote: "$0 por usuario",
+    whiteLabel: { setup: 24500, monthly: 6500 },
+    aiModules: [
+      { name: "Transcripción de audios", tech: "Whisper" },
+      { name: "Lectura de comprobantes SPEI y documentos por foto", tech: "Qwen2.5-VL" },
+      { name: "Base de conocimiento con RAG y reranking", tech: "BGE Reranker" },
+      { name: "Investigación automática de leads", tech: "browser-use" },
+      { name: "Llamadas de voz con IA", tech: "LiveKit" },
+    ],
+    guaranteeName: GUARANTEE_NAME,
+    guaranteeText: guaranteeText("la atención automática de tus conversaciones de WhatsApp"),
     transferredProof:
       "Aplicamos a tu embudo de WhatsApp la misma disciplina de mapeo de flujo de valor y control de procesos que se usa en operaciones industriales: medimos tiempo de primera respuesta y tasa de agenda antes y después del piloto, con la línea base documentada desde el día uno.",
     faqs: [
-      priceFaq(3500),
+      priceFaq(9500, 3900, "$0 por usuario", { setup: 24500, monthly: 6500 }),
       CFDI_FAQ,
       {
         question: "¿Necesito la API oficial de WhatsApp o puedo usar mi número actual?",
@@ -185,16 +226,26 @@ export const NICHES: Record<string, NicheConfig> = {
       "Programa Caso de Estudio: 3 restaurantes piloto este mes con configuración completa.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página para Restaurantes y me interesa conocer el piloto.",
-    postPilotPrice: 2900,
-    postPilotDetail:
-      "Por sucursal: menú QR, POS, comandas a cocina y barra, y programa de lealtad. Sin comisión por pedido.",
-    guaranteeName: "Garantía de Servicio Funcionando",
-    guaranteeText:
-      "Si al cierre del piloto tus mesas no están pidiendo por QR y las comandas no llegan impresas a cocina, no pagas la primera mensualidad.",
+    setupPrice: 12000,
+    monthlyPrice: 4500,
+    planDetail:
+      "Menú QR, POS, comandas a cocina y barra y programa de lealtad. 0% de comisión por pedido.",
+    perUnitNote: "0% de comisión por pedido",
+    whiteLabel: { setup: 29000, monthly: 7500 },
+    aiModules: [
+      { name: "Menú QR, POS y comandas" },
+      { name: "Digitalización de carta y facturas por foto", tech: "Qwen2.5-VL" },
+      { name: "Atención por voz", tech: "Parler-TTS / F5-TTS" },
+      { name: "Pronóstico de demanda", tech: "Statsforecast / Prophet" },
+      { name: "Rutas de reparto", tech: "VROOM" },
+      { name: "Autofacturación CFDI 4.0 por QR" },
+    ],
+    guaranteeName: GUARANTEE_NAME,
+    guaranteeText: guaranteeText("el pedido por QR y las comandas a cocina"),
     transferredProof:
       "Tratamos tu salón y tu cocina como una línea de producción: medimos tiempo de comanda a mesa y errores de captura antes del piloto, eliminamos pasos que no agregan valor y dejamos el estándar documentado para cada turno.",
     faqs: [
-      priceFaq(2900),
+      priceFaq(12000, 4500, "0% de comisión por pedido", { setup: 29000, monthly: 7500 }),
       CFDI_FAQ,
       {
         question: "¿Funciona con mis impresoras térmicas actuales?",
@@ -257,16 +308,24 @@ export const NICHES: Record<string, NicheConfig> = {
       "Piloto Constructoras: Diagnóstico de flujo de presupuestos e implementación inicial.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de Construcción y Costos y quiero agendar un diagnóstico.",
-    postPilotPrice: 4500,
-    postPilotDetail:
-      "Por empresa: takeoff asistido, catálogo de conceptos con precios unitarios y control 4D/5D. Sin licencia por ingeniero.",
-    guaranteeName: "Garantía de Primer Presupuesto",
-    guaranteeText:
-      "Si al cierre del piloto no generaste en la plataforma un presupuesto real a partir de tus propios planos, no pagas la primera mensualidad.",
+    setupPrice: 18500,
+    monthlyPrice: 6900,
+    planDetail:
+      "Takeoff asistido, catálogo de conceptos con precios unitarios y control 4D/5D. Sin cobro por usuario.",
+    perUnitNote: "$0 por usuario",
+    whiteLabel: { setup: 39000, monthly: 9500 },
+    aiModules: [
+      { name: "Extracción de planos y documentos", tech: "Surya · Docling · PaddleOCR · YOLOv11" },
+      { name: "Cruce semántico de conceptos", tech: "BGE-M3 + Qdrant" },
+      { name: "Auditoría de modelos BIM", tech: "IfcOpenShell / ThatOpen" },
+      { name: "Agentes de licitación en entorno local y privado", tech: "CrewAI" },
+    ],
+    guaranteeName: GUARANTEE_NAME,
+    guaranteeText: guaranteeText("la generación de presupuestos a partir de tus planos"),
     transferredProof:
       "Llevamos a la ingeniería de costos las herramientas de control estadístico y análisis de causa raíz de la manufactura: medimos horas de cuantificación por proyecto antes del piloto y auditamos el catálogo para detectar duplicados y precios en cero.",
     faqs: [
-      priceFaq(4500),
+      priceFaq(18500, 6900, "$0 por usuario", { setup: 39000, monthly: 9500 }),
       CFDI_FAQ,
       {
         question: "¿Qué formatos de planos acepta?",
@@ -326,19 +385,27 @@ export const NICHES: Record<string, NicheConfig> = {
       },
     ],
     pilotOffer:
-      "Piloto Flotillas: Unidades de prueba configuradas con Setup $0 durante el piloto.",
+      "Piloto Flotillas: Unidades de prueba operando en 15 días, con depósito 100% reembolsable.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de Rastreo de Flotillas y quiero información sobre el piloto.",
-    postPilotPrice: 3800,
-    postPilotDetail:
-      "Plataforma de monitoreo, geocercas, telemetría, alertas por WhatsApp y reportes para tu flotilla.",
-    guaranteeName: "Garantía de Visibilidad Total",
-    guaranteeText:
-      "Si al cierre del piloto tus unidades de prueba no están reportando posición y alertas por WhatsApp, no pagas la primera mensualidad.",
+    setupPrice: 14500,
+    monthlyPrice: 4900,
+    planDetail:
+      "Plataforma de monitoreo, geocercas, telemetría, alertas por WhatsApp y reportes para tu flotilla. Sin regalía por unidad.",
+    perUnitNote: "$0 de regalía por unidad",
+    whiteLabel: { setup: 32000, monthly: 8000 },
+    aiModules: [
+      { name: "Detección de anomalías de combustible", tech: "Chronos / Granite-TTM" },
+      { name: "Copilot por WhatsApp", tech: "MCP" },
+      { name: "Rutas, ETA y zonas de riesgo", tech: "OSRM / Valhalla" },
+      { name: "Mapas de calor", tech: "H3" },
+    ],
+    guaranteeName: GUARANTEE_NAME,
+    guaranteeText: guaranteeText("el reporte de posición y las alertas por WhatsApp de tus unidades"),
     transferredProof:
       "Aplicamos a tu flotilla el mismo enfoque de reducción de variación de los procesos industriales: establecemos la línea base de kilómetros, horas de motor y eventos fuera de ruta, y medimos el cambio durante el piloto.",
     faqs: [
-      priceFaq(3800),
+      priceFaq(14500, 4900, "$0 de regalía por unidad", { setup: 32000, monthly: 8000 }),
       CFDI_FAQ,
       {
         question: "¿Funciona con los GPS que ya tengo instalados?",
@@ -398,19 +465,27 @@ export const NICHES: Record<string, NicheConfig> = {
       },
     ],
     pilotOffer:
-      "Piloto Flotas: Migración de unidades de prueba sin costo de configuración inicial.",
+      "Piloto Flotas: Migración de unidades de prueba operando en 15 días, con depósito 100% reembolsable.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página para Distribuidores GPS y quiero información sobre la plataforma marca blanca.",
-    postPilotPrice: 4900,
-    postPilotDetail:
-      "Plataforma marca blanca con tu dominio, portal, app móvil y subcuentas de clientes. Sin regalía por vehículo.",
-    guaranteeName: "Garantía de Migración",
-    guaranteeText:
-      "Si al cierre del piloto tus unidades de prueba no están reportando en tu plataforma con tu marca, no pagas la primera mensualidad.",
+    setupPrice: 32000,
+    monthlyPrice: 8000,
+    planDetail:
+      "Plataforma marca blanca multi-cuenta con tu dominio, portal, app móvil y subcuentas de clientes. Sin regalía por vehículo.",
+    perUnitNote: "$0 de regalía por vehículo",
+    aiModules: [
+      { name: "Marca blanca multi-cuenta" },
+      { name: "Compatibilidad con +2,000 modelos GPS" },
+      { name: "Análisis de combustible" },
+      { name: "Rutas y alertas" },
+      { name: "Copilot por WhatsApp", tech: "MCP" },
+    ],
+    guaranteeName: GUARANTEE_NAME,
+    guaranteeText: guaranteeText("la plataforma con tu marca reportando tus unidades de prueba"),
     transferredProof:
       "Diseñamos la migración como un proyecto de mejora con control de riesgos: inventario de equipos por modelo, plan de corte por lotes y verificación de reporte de cada unidad antes de mover a tus clientes.",
     faqs: [
-      priceFaq(4900),
+      priceFaq(32000, 8000, "$0 de regalía por vehículo"),
       CFDI_FAQ,
       {
         question: "¿Mis clientes verán su marca o la de ustedes?",
@@ -473,16 +548,24 @@ export const NICHES: Record<string, NicheConfig> = {
       "Piloto Residencial: Implementación inicial para 1 fraccionamiento o clúster.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de Fraccionamientos y me interesa una demo.",
-    postPilotPrice: 3200,
-    postPilotDetail:
-      "Por fraccionamiento o clúster: app de residentes, app de caseta, cobranza y tickets de mantenimiento.",
-    guaranteeName: "Garantía de Caseta Operando",
-    guaranteeText:
-      "Si al cierre del piloto la caseta no está validando visitas con pases QR desde la app, no pagas la primera mensualidad.",
+    setupPrice: 16000,
+    monthlyPrice: 5500,
+    planDetail:
+      "App de residentes, app de caseta, cobranza y tickets de mantenimiento. Sin cobro por vivienda.",
+    perUnitNote: "$0 por vivienda",
+    whiteLabel: { setup: 34000, monthly: 8500 },
+    aiModules: [
+      { name: "Lectura de placas", tech: "YOLO11 + PaddleOCR" },
+      { name: "Rondines y videovigilancia", tech: "Frigate" },
+      { name: "Lectura de medidores por foto", tech: "Qwen2.5-VL" },
+      { name: "Pases y cobranza por WhatsApp" },
+    ],
+    guaranteeName: GUARANTEE_NAME,
+    guaranteeText: guaranteeText("la validación de visitas con pase QR en tu caseta"),
     transferredProof:
       "Mapeamos el flujo de acceso y cobranza como un proceso con tiempos de ciclo y puntos de falla: medimos tiempo de espera en caseta y porcentaje de cuotas pagadas a tiempo antes y después del piloto.",
     faqs: [
-      priceFaq(3200),
+      priceFaq(16000, 5500, "$0 por vivienda", { setup: 34000, monthly: 8500 }),
       CFDI_FAQ,
       {
         question: "¿Los residentes mayores podrán usar la app?",

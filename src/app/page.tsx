@@ -1,6 +1,13 @@
 import Link from "next/link";
-import { CAL_DIAGNOSTIC_URL, NICHES, WHATSAPP_NUMBER } from "@/config/niches";
-import { ArrowRightIcon, ChatIcon } from "@/components/icons";
+import {
+  CAL_DIAGNOSTIC_URL,
+  DEPOSIT_AMOUNT,
+  GUARANTEE_DAYS,
+  NICHES,
+  WHATSAPP_NUMBER,
+  formatMxn,
+} from "@/config/niches";
+import { ArrowRightIcon, ChatIcon, ShieldIcon } from "@/components/icons";
 import { TrackedLink } from "@/components/TrackedLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
@@ -77,7 +84,16 @@ export default function HomePage() {
 
           <TrustChips className="mt-6" />
 
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-2">
+          <p className="mt-14 flex items-start gap-2 text-sm text-zinc-300">
+            <ShieldIcon className="mt-0.5 size-4 shrink-0 text-zinc-400" />
+            <span>
+              Depósito de compromiso de {formatMxn(DEPOSIT_AMOUNT)} MXN, 100%
+              reembolsable si al día {GUARANTEE_DAYS} el sistema no opera
+              conforme a lo acordado.
+            </span>
+          </p>
+
+          <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-2">
             {items.map((item, i) => (
               <li
                 key={item.slug}
@@ -113,6 +129,14 @@ export default function HomePage() {
                       {item.cardHook}.
                     </strong>{" "}
                     {item.subheadline}
+                  </p>
+                  <p className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-5 text-sm">
+                    <span className="font-semibold tabular-nums text-white">
+                      {formatMxn(item.setupPrice)} setup + {formatMxn(item.monthlyPrice)}/mes
+                    </span>
+                    <span className="text-xs text-zinc-500">
+                      + IVA · {item.perUnitNote}
+                    </span>
                   </p>
                 </Link>
               </li>
