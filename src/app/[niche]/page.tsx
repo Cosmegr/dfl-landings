@@ -167,7 +167,9 @@ function DepositCard({
         </span>
       </div>
       <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
-        {credited ? "Apartado de implementación" : "Depósito de compromiso"}
+        {data.depositNoun === "apartado"
+          ? "Apartado de implementación"
+          : "Depósito de compromiso"}
       </p>
       <p className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-white">
         {formatMxn(data.depositAmount)}{" "}
@@ -185,7 +187,13 @@ function DepositCard({
   );
 }
 
-function PackagesBlock({ data }: { data: NicheConfig }) {
+function PackagesBlock({
+  data,
+  whatsappUrl,
+}: {
+  data: NicheConfig;
+  whatsappUrl: string;
+}) {
   const packages = data.packages ?? [];
   const bonuses = data.bonuses ?? [];
   const bonusTotal = bonuses.reduce((sum, b) => sum + b.value, 0);
@@ -315,6 +323,37 @@ function PackagesBlock({ data }: { data: NicheConfig }) {
       ) : null}
 
       <DepositCard data={data} className="mt-3" />
+
+      <div className="mt-6 flex justify-center">
+        {data.primaryCta === "whatsapp" ? (
+          <TrackedLink
+            href={whatsappUrl}
+            event="whatsapp_click"
+            niche={data.slug}
+            location="pricing"
+            className={primaryCta}
+          >
+            <ChatIcon className="size-4 shrink-0" />
+            <span className="flex flex-col items-start text-left leading-tight">
+              <span>Hablar con Sofía por WhatsApp</span>
+              <span className="mt-0.5 text-[11px] font-medium text-zinc-900/75">
+                Agente IA en vivo · responde en &lt; 60 seg
+              </span>
+            </span>
+          </TrackedLink>
+        ) : (
+          <TrackedLink
+            href={CAL_DIAGNOSTIC_URL}
+            event="cal_click"
+            niche={data.slug}
+            location="pricing"
+            className={primaryCta}
+          >
+            Agendar diagnóstico de 15 min
+            <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </TrackedLink>
+        )}
+      </div>
     </>
   );
 }
@@ -659,7 +698,7 @@ export default async function NicheLandingPage({
                 : "Precio transparente, desde el primer día"}
             </h2>
             {data.packages ? (
-              <PackagesBlock data={data} />
+              <PackagesBlock data={data} whatsappUrl={whatsappUrl} />
             ) : (
             <div className="mt-10 grid gap-3 md:grid-cols-2">
               {/* Plan: setup + mensualidad */}
@@ -815,9 +854,10 @@ export default async function NicheLandingPage({
               <dl className="relative mx-auto mt-6 grid max-w-lg grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] text-left sm:grid-cols-2">
                 <div className="bg-zinc-900 px-4 py-3">
                   <dt className="text-[11px] text-zinc-500">
-                    {data.depositCreditedToSetup
-                      ? "Apartado reembolsable · abonable al setup"
+                    {data.depositNoun === "apartado"
+                      ? "Apartado reembolsable"
                       : "Depósito de compromiso · 100% reembolsable"}
+                    {data.depositCreditedToSetup ? " · abonable al setup" : ""}
                   </dt>
                   <dd className="mt-0.5 text-base font-semibold tabular-nums text-white">
                     {formatMxn(data.depositAmount)} MXN
@@ -835,7 +875,7 @@ export default async function NicheLandingPage({
               <p className="relative mx-auto mt-3 max-w-md text-xs leading-relaxed text-zinc-500">
                 Garantía de puesta en marcha en {GUARANTEE_DAYS} días: si no opera
                 conforme a lo acordado, te devolvemos el{" "}
-                {data.depositCreditedToSetup ? "apartado" : "depósito"}.
+                {data.depositNoun ?? "depósito"}.
               </p>
 
               <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">

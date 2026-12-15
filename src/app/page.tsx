@@ -137,7 +137,7 @@ export default function HomePage() {
                     </span>
                     <span className="text-xs text-zinc-500">
                       + IVA · {item.perUnitNote} · {item.packages ? `${item.packages.length} paquetes · ` : ""}
-                      {item.depositCreditedToSetup ? "apartado" : "depósito"} {formatMxn(item.depositAmount)} reembolsable
+                      {item.depositNoun ?? "depósito"} {formatMxn(item.depositAmount)} reembolsable
                     </span>
                   </p>
                 </Link>

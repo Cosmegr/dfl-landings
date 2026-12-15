@@ -45,6 +45,8 @@ export interface NicheConfig {
   primaryCta: "whatsapp" | "cal";
   /** Depósito/apartado de compromiso reembolsable (MXN, sin IVA). */
   depositAmount: number;
+  /** Cómo se llama el pago de reserva en la UI (por defecto "depósito"). */
+  depositNoun?: "depósito" | "apartado";
   /** Si el depósito se abona al setup. */
   depositCreditedToSetup: boolean;
   /** Paquetes de inversión (si existen, reemplazan la tarjeta de plan único). */
@@ -112,7 +114,9 @@ function guaranteeText(subject: string): string {
 
 function packagesFaq(
   packages: PricePackage[],
-  deposit: number
+  deposit: number,
+  noun: string,
+  condition: string
 ): NicheFaq {
   const list = packages
     .map(
@@ -121,10 +125,10 @@ function packagesFaq(
     )
     .join("; ");
   return {
-    question: "¿Cuánto cuesta y cómo funciona el apartado?",
-    answer: `Hay tres paquetes, todos en MXN + IVA. ${list}. Para reservar tu lugar en la cohorte se paga un apartado de implementación de ${formatMxn(
+    question: `¿Cuánto cuesta y cómo funciona el ${noun}?`,
+    answer: `Hay tres paquetes, todos en MXN + IVA. ${list}. Para reservar tu lugar en la cohorte se paga un ${noun} de ${formatMxn(
       deposit
-    )} MXN que se abona a tu setup y es 100% reembolsable si en los primeros ${GUARANTEE_DAYS} días de operación el sistema no queda desplegado, conectado y respondiendo según el flujo acordado en el diagnóstico. El plazo se pausa si faltan insumos o accesos de tu parte.`,
+    )} MXN que se abona a tu setup y es 100% reembolsable si en los primeros ${GUARANTEE_DAYS} días de operación ${condition}. El plazo se pausa si faltan accesos, información o insumos a cargo de tu operación.`,
   };
 }
 
@@ -194,6 +198,54 @@ const PACKAGES_CRM: PricePackage[] = [
       "Instancia multi-tenant con marca propia",
       "Aislamiento RLS por organización",
       "Control de costos por organización",
+    ],
+  },
+];
+
+const PACKAGES_RESTAURANTES: PricePackage[] = [
+  {
+    id: "core",
+    name: "Operación Directa y Salón",
+    tagline: "Sucursal Llave en Mano",
+    setup: 12000,
+    monthly: 4500,
+    idealFor:
+      "Restaurantes, cafeterías y dark kitchens que quieren frenar comisiones y ordenar mesa y cocina.",
+    features: [
+      "Pedido QR colaborativo en mesa",
+      "POS y comandas térmicas a cocina y barra",
+      "Lealtad y puntos",
+      "Captura asistida de carta e insumos (Qwen2.5-VL)",
+      "$0 de comisión por pedido",
+    ],
+  },
+  {
+    id: "delivery_ai",
+    name: "Reparto Propio, Voz y Predicción IA",
+    tagline: "Operación Completa",
+    setup: 21500,
+    monthly: 6900,
+    idealFor:
+      "Operaciones con reparto propio que quieren anticipar demanda y automatizar la atención.",
+    features: [
+      "Todo lo del paquete base",
+      "Rutas para repartidores propios (VROOM)",
+      "Pronóstico de demanda (Statsforecast / Prophet)",
+      "Transcripción de audios y apoyo de voz (Whisper)",
+      "Flujo de facturación CFDI 4.0 por QR",
+    ],
+  },
+  {
+    id: "white_label",
+    name: "Marca Blanca / Cadena Multi-Sucursal",
+    tagline: "Escala y Franquicias",
+    setup: 29000,
+    monthly: 7500,
+    idealFor: "Cadenas, franquicias y revendedores con múltiples sedes.",
+    features: [
+      "Entorno multi-sucursal / multi-tenant con marca propia",
+      "Control independiente por unidad",
+      "Esquema para múltiples sedes o revendedores",
     ],
   },
 ];
@@ -268,7 +320,12 @@ export const NICHES: Record<string, NicheConfig> = {
     transferredProof:
       "Aplicamos a tu embudo de WhatsApp la misma disciplina de mapeo de flujo de valor y control de procesos que se usa en operaciones industriales: medimos tiempo de primera respuesta y tasa de agenda antes y después del piloto, con la línea base documentada desde el día uno.",
     faqs: [
-      packagesFaq(PACKAGES_CRM, 4500),
+      packagesFaq(
+        PACKAGES_CRM,
+        4500,
+        "apartado de implementación",
+        "el sistema no queda desplegado, conectado y respondiendo según el flujo acordado en el diagnóstico"
+      ),
       CFDI_FAQ,
       {
         question: "¿Usan la API oficial de WhatsApp o puedo conservar mi número actual?",
@@ -282,6 +339,7 @@ export const NICHES: Record<string, NicheConfig> = {
       },
     ],
     depositAmount: 4500,
+    depositNoun: "apartado",
     depositCreditedToSetup: true,
     primaryCta: "cal",
     painCost: {
@@ -307,9 +365,9 @@ export const NICHES: Record<string, NicheConfig> = {
     shortName: "Pedidos QR, POS y Cocina para Restaurantes",
     badge: "Para restaurantes y cafeterías · Operación Gastronómica Omnicanal",
     headline:
-      "Recupera el 25–35% de tu venta que hoy se va en comisiones de apps: pedidos QR en mesa, POS y domicilio sin intermediarios",
+      "Recupera el 30% de comisión de las apps, automatiza pedidos con IA y entrega facturas CFDI 4.0 con un escaneo QR",
     subheadline:
-      "Unifica pedidos en mesa (QR), mostrador (POS), para llevar y domicilio en un solo tablero con impresión térmica automática y programa de lealtad.",
+      "Resultado: un canal propio que frena las comisiones y ordena tu salón y tu cocina. Implementación Done-For-You en 7 días: pedidos QR colaborativos en mesa, POS, comandas térmicas y canal propio sin comisión por pedido, con visión (Qwen2.5-VL) para tu carta y tus facturas de insumos, pronóstico de demanda (Statsforecast / Prophet), rutas de reparto (VROOM) y voz (Whisper + Kokoro-82M / F5-TTS / Parler-TTS). La instancia es tuya.",
     painPoints: [
       "Meseros saturados en horas pico que retrasan comandas y el cierre de cuenta.",
       "Errores de captura entre salón y cocina que generan mermas y quejas.",
@@ -317,16 +375,16 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Pedido Colaborativo por QR en Mesa",
-        detail: "Varios comensales agregan platillos al mismo carrito desde su celular sin esperar mesero.",
+        title: "Canal propio: QR colaborativo, POS y comandas térmicas",
+        detail: "Pedidos en mesa, mostrador y domicilio con lealtad y puntos, y $0 de comisión por pedido.",
       },
       {
-        title: "POS e Impresión Térmica en Cocina",
-        detail: "Comandas automáticas a cocina o barra con variantes (tamaño, extras, temperatura).",
+        title: "Carta y facturas por foto, con autofacturación CFDI 4.0 por QR",
+        detail: "Qwen2.5-VL digitaliza tu carta y tus facturas de insumos; el comensal factura escaneando un QR.",
       },
       {
-        title: "Cupones, Puntos y Multi-Sucursal",
-        detail: "Programa de lealtad propio y control independiente de precios e inventarios por sucursal.",
+        title: "Pronóstico, rutas y voz con IA",
+        detail: "Statsforecast / Prophet para demanda, VROOM para reparto propio y Whisper + Kokoro-82M / F5-TTS / Parler-TTS para atención por audio.",
       },
     ],
     pilotOffer:
@@ -336,53 +394,77 @@ export const NICHES: Record<string, NicheConfig> = {
     setupPrice: 12000,
     monthlyPrice: 4500,
     planDetail:
-      "Menú QR, POS, comandas a cocina y barra y programa de lealtad. 0% de comisión por pedido.",
+      "Desde el paquete Operación Directa y Salón: QR colaborativo, POS, comandas térmicas, lealtad y captura asistida de carta e insumos. 0% de comisión por pedido.",
     perUnitNote: "0% de comisión por pedido",
-    whiteLabel: { setup: 29000, monthly: 7500 },
     aiModules: [
-      { name: "Menú QR, POS y comandas" },
-      { name: "Digitalización de carta y facturas por foto", tech: "Qwen2.5-VL" },
-      { name: "Atención por voz", tech: "Parler-TTS / F5-TTS" },
-      { name: "Pronóstico de demanda", tech: "Statsforecast / Prophet" },
-      { name: "Rutas de reparto", tech: "VROOM" },
+      { name: "Pedidos QR colaborativos, POS y comandas térmicas" },
+      { name: "Digitalización de carta y facturas de insumos por foto", tech: "Qwen2.5-VL" },
       { name: "Autofacturación CFDI 4.0 por QR" },
+      { name: "Pronóstico de demanda", tech: "Statsforecast / Prophet" },
+      { name: "Optimización de rutas de reparto propio", tech: "VROOM" },
+      { name: "Comprensión y atención por audio y voz", tech: "Whisper + Kokoro-82M / F5-TTS / Parler-TTS" },
+    ],
+    packages: PACKAGES_RESTAURANTES,
+    bonuses: [
+      {
+        name: "Carga y estructuración asistida de menú y variantes",
+        value: 4000,
+        detail: "Dejamos tu carta lista con tamaños, extras y modificadores para operar desde el primer día.",
+      },
+      {
+        name: "Configuración de rutas y pronóstico operativo",
+        value: 3500,
+        detail: "Parametrizamos zonas de reparto y la primera lectura de demanda de tu operación.",
+      },
+      {
+        name: "Capacitación a staff + revisión al Día 7 y Día 14",
+        value: 3000,
+        detail: "Entrenamos a tu equipo y ajustamos el flujo con servicio real.",
+      },
     ],
     guaranteeName: GUARANTEE_NAME,
-    guaranteeText: guaranteeText("el pedido por QR y las comandas a cocina"),
+    guaranteeText:
+      "Si en los primeros 15 días de operación el sistema no queda activo con tu menú, pedidos QR/mostrador y comandas funcionando conforme al alcance acordado, te devolvemos el 100% de tu depósito de compromiso de $3,500 MXN. El plazo se pausa si faltan accesos, fotos/menú o insumos a cargo del cliente.",
+
     transferredProof:
       "Tratamos tu salón y tu cocina como una línea de producción: medimos tiempo de comanda a mesa y errores de captura antes del piloto, eliminamos pasos que no agregan valor y dejamos el estándar documentado para cada turno.",
     faqs: [
-      priceFaq(12000, 4500, "0% de comisión por pedido", { setup: 29000, monthly: 7500 }),
+      packagesFaq(
+        PACKAGES_RESTAURANTES,
+        DEPOSIT_AMOUNT,
+        "depósito de compromiso",
+        "el sistema no queda activo con tu menú, pedidos QR/mostrador y comandas funcionando conforme al alcance acordado"
+      ),
       CFDI_FAQ,
+      {
+        question: "¿Cómo funciona la autofacturación CFDI 4.0 por QR?",
+        answer:
+          "Tu comensal escanea un QR en su ticket, captura sus datos fiscales y recibe su factura CFDI 4.0. Requiere que tu restaurante cuente con su certificado de sello digital (CSD) y un proveedor de timbrado; lo definimos en el diagnóstico.",
+      },
       {
         question: "¿Funciona con mis impresoras térmicas actuales?",
         answer:
-          "En la mayoría de los casos sí. En el diagnóstico revisamos modelo y conexión de tus impresoras de cocina y barra; si alguna no es compatible te lo decimos antes de iniciar el piloto.",
-      },
-      {
-        question: "¿Mis comensales tienen que descargar una app?",
-        answer:
-          "No. Escanean el QR de la mesa y piden desde el navegador de su celular. Varios comensales pueden agregar platillos al mismo pedido.",
+          "En la mayoría de los casos sí. En el diagnóstico revisamos modelo y conexión de tus impresoras de cocina y barra; si alguna no es compatible te lo decimos antes de iniciar.",
       },
     ],
     depositAmount: DEPOSIT_AMOUNT,
-    depositCreditedToSetup: false,
+    depositCreditedToSetup: true,
     primaryCta: "whatsapp",
     painCost: {
-      amount: "≈ $50,000 MXN/mes perdidos en comisiones",
-      basis: "si vendes $200,000 al mes por apps de delivery con 25% de comisión",
+      amount: "≈ $60,000 MXN/mes perdidos en comisiones",
+      basis: "si vendes $200,000 al mes por apps de delivery con 30% de comisión",
     },
-    cardHook: "25–35% de tu venta recuperada de comisiones de apps",
+    cardHook: "30% de comisión de las apps recuperada: $0 por pedido en tu canal propio",
     beforeAfter: {
       before: [
-        "Los pedidos a domicilio dependen de apps que cobran comisión.",
-        "El mesero toma la orden y la lleva a cocina a mano.",
-        "No hay registro de clientes frecuentes ni programa de lealtad.",
+        "Las apps de delivery cobran hasta 30% de comisión por pedido.",
+        "La carta y las facturas de insumos se capturan a mano.",
+        "La demanda y las rutas de reparto se deciden a ojo.",
       ],
       after: [
-        "Pedidos QR, mostrador y domicilio en tu propio canal.",
-        "La comanda se imprime en cocina o barra al confirmar el pedido.",
-        "Puntos, monedero y cupones propios por sucursal.",
+        "Canal propio con $0 de comisión por pedido, en mesa, mostrador y domicilio.",
+        "Carta y facturas por foto (Qwen2.5-VL) y autofacturación CFDI 4.0 por QR.",
+        "Pronóstico de demanda y rutas optimizadas para tu reparto propio.",
       ],
     },
   },
