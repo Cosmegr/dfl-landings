@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   CAL_DIAGNOSTIC_URL,
-  DEPOSIT_AMOUNT,
   GUARANTEE_DAYS,
   IMPLEMENTATION_STEPS,
   NICHES,
@@ -143,6 +142,183 @@ function CtaPair({
   return <>{whatsappPrimary ? [whatsapp, cal] : [cal, whatsapp]}</>;
 }
 
+function DepositCard({
+  data,
+  className = "",
+}: {
+  data: NicheConfig;
+  className?: string;
+}) {
+  const credited = data.depositCreditedToSetup;
+  return (
+    <div
+      className={`relative overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7 ${className}`}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+      />
+      <div className="flex items-center justify-between">
+        <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-100">
+          <ShieldIcon className="size-4" />
+        </span>
+        <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-xs tabular-nums text-zinc-300">
+          {GUARANTEE_DAYS} días
+        </span>
+      </div>
+      <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+        {credited ? "Apartado de implementación" : "Depósito de compromiso"}
+      </p>
+      <p className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-white">
+        {formatMxn(data.depositAmount)}{" "}
+        <span className="text-sm font-normal tracking-normal text-zinc-500">
+          MXN · 100% reembolsable{credited ? " · abonable al setup" : ""}
+        </span>
+      </p>
+      <h3 className="mt-6 text-base font-semibold tracking-[-0.01em] text-white">
+        {data.guaranteeName}
+      </h3>
+      <p className="mt-2 text-pretty text-[15px] leading-relaxed text-zinc-300">
+        {data.guaranteeText}
+      </p>
+    </div>
+  );
+}
+
+function PackagesBlock({ data }: { data: NicheConfig }) {
+  const packages = data.packages ?? [];
+  const bonuses = data.bonuses ?? [];
+  const bonusTotal = bonuses.reduce((sum, b) => sum + b.value, 0);
+
+  return (
+    <>
+      <div className="mt-10 grid gap-3 lg:grid-cols-3">
+        {packages.map((pkg, i) => {
+          const featured = i === 1;
+          return (
+            <article
+              key={pkg.id}
+              className={`relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-200 md:p-7 ${
+                featured
+                  ? "border-white/20 bg-zinc-900/80 hover:border-white/30"
+                  : "border-white/[0.07] bg-zinc-900/40 hover:border-white/15"
+              }`}
+            >
+              {featured ? (
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                />
+              ) : null}
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                Paquete 0{i + 1}
+              </p>
+              <h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-white">
+                {pkg.name}
+              </h3>
+              <p className="mt-0.5 text-sm text-zinc-400">{pkg.tagline}</p>
+
+              <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06]">
+                <div className="bg-zinc-900 p-3.5">
+                  <dt className="text-xs text-zinc-500">Setup único</dt>
+                  <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
+                    {formatMxn(pkg.setup)}
+                  </dd>
+                </div>
+                <div className="bg-zinc-900 p-3.5">
+                  <dt className="text-xs text-zinc-500">Mensualidad</dt>
+                  <dd className="mt-1 text-lg font-semibold tabular-nums text-white">
+                    {formatMxn(pkg.monthly)}
+                    <span className="text-xs font-normal text-zinc-500">
+                      {" "}
+                      /mes
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-2 text-xs text-zinc-500">
+                MXN + IVA · Factura CFDI 4.0
+              </p>
+
+              {pkg.seatsNote ? (
+                <p className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-200">
+                  <CheckIcon className="size-3.5 shrink-0" />
+                  {pkg.seatsNote}
+                </p>
+              ) : null}
+
+              <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+                <span className="text-zinc-300">Ideal para: </span>
+                {pkg.idealFor}
+              </p>
+
+              <ul className="mt-5 space-y-2.5">
+                {pkg.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex gap-2.5 text-sm leading-relaxed text-zinc-300"
+                  >
+                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-zinc-400" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto pt-6">
+                <TrackedLink
+                  href={CAL_DIAGNOSTIC_URL}
+                  event="cal_click"
+                  niche={data.slug}
+                  location={`pkg_${pkg.id}`}
+                  className={`${secondaryCta} w-full`}
+                >
+                  Agendar diagnóstico de 15 min
+                  <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </TrackedLink>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {bonuses.length > 0 ? (
+        <div className="mt-3 rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-base font-semibold tracking-[-0.01em] text-white">
+              Bonos incluidos sin bajar el precio
+            </h3>
+            <p className="text-sm tabular-nums text-zinc-400">
+              Valor total {formatMxn(bonusTotal)} MXN
+            </p>
+          </div>
+          <ul className="mt-5 grid gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06] md:grid-cols-3">
+            {bonuses.map((bonus, i) => (
+              <li key={bonus.name} className="bg-zinc-950 p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-xs tabular-nums text-zinc-600">
+                    Bono 0{i + 1}
+                  </span>
+                  <span className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] font-medium tabular-nums text-zinc-300">
+                    Valor {formatMxn(bonus.value)}
+                  </span>
+                </div>
+                <p className="mt-3 text-sm font-semibold text-white">
+                  {bonus.name}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                  {bonus.detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <DepositCard data={data} className="mt-3" />
+    </>
+  );
+}
+
 export default async function NicheLandingPage({
   params,
 }: PageProps<"/[niche]">) {
@@ -157,9 +333,10 @@ export default async function NicheLandingPage({
     data.whatsappPrefill
   )}`;
 
-  const planSummary = `${formatMxn(data.setupPrice)} setup + ${formatMxn(
-    data.monthlyPrice
-  )}/mes + IVA`;
+  const entry = data.packages?.[0];
+  const planSummary = `${data.packages ? "Desde " : ""}${formatMxn(
+    entry?.setup ?? data.setupPrice
+  )} setup + ${formatMxn(entry?.monthly ?? data.monthlyPrice)}/mes + IVA`;
 
   return (
     <>
@@ -477,8 +654,13 @@ export default async function NicheLandingPage({
           <section aria-labelledby="pricing" className={sectionClass}>
             <Eyebrow index="06">Inversión</Eyebrow>
             <h2 id="pricing" className={h2Class}>
-              Precio transparente, desde el primer día
+              {data.packages
+                ? "Elige tu paquete: precio transparente, sin rentas por usuario"
+                : "Precio transparente, desde el primer día"}
             </h2>
+            {data.packages ? (
+              <PackagesBlock data={data} />
+            ) : (
             <div className="mt-10 grid gap-3 md:grid-cols-2">
               {/* Plan: setup + mensualidad */}
               <div className="flex flex-col rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
@@ -545,36 +727,7 @@ export default async function NicheLandingPage({
                 </div>
               </div>
 
-              {/* Depósito reembolsable + garantía */}
-              <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900/40 p-6 md:p-7">
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                />
-                <div className="flex items-center justify-between">
-                  <span className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-100">
-                    <ShieldIcon className="size-4" />
-                  </span>
-                  <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-xs tabular-nums text-zinc-300">
-                    {GUARANTEE_DAYS} días
-                  </span>
-                </div>
-                <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
-                  Depósito de compromiso
-                </p>
-                <p className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-white">
-                  {formatMxn(DEPOSIT_AMOUNT)}{" "}
-                  <span className="text-sm font-normal tracking-normal text-zinc-500">
-                    MXN · 100% reembolsable
-                  </span>
-                </p>
-                <h3 className="mt-6 text-base font-semibold tracking-[-0.01em] text-white">
-                  {data.guaranteeName}
-                </h3>
-                <p className="mt-2 text-pretty text-[15px] leading-relaxed text-zinc-300">
-                  {data.guaranteeText}
-                </p>
-              </div>
+              <DepositCard data={data} />
 
               {/* Marca Blanca para agencias y socios */}
               {data.whiteLabel ? (
@@ -614,6 +767,7 @@ export default async function NicheLandingPage({
                 </div>
               ) : null}
             </div>
+            )}
           </section>
 
           {/* 7 · FAQ */}
@@ -661,14 +815,18 @@ export default async function NicheLandingPage({
               <dl className="relative mx-auto mt-6 grid max-w-lg grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] text-left sm:grid-cols-2">
                 <div className="bg-zinc-900 px-4 py-3">
                   <dt className="text-[11px] text-zinc-500">
-                    Depósito de compromiso · 100% reembolsable
+                    {data.depositCreditedToSetup
+                      ? "Apartado reembolsable · abonable al setup"
+                      : "Depósito de compromiso · 100% reembolsable"}
                   </dt>
                   <dd className="mt-0.5 text-base font-semibold tabular-nums text-white">
-                    {formatMxn(DEPOSIT_AMOUNT)} MXN
+                    {formatMxn(data.depositAmount)} MXN
                   </dd>
                 </div>
                 <div className="bg-zinc-900 px-4 py-3">
-                  <dt className="text-[11px] text-zinc-500">Plan · {data.perUnitNote}</dt>
+                  <dt className="text-[11px] text-zinc-500">
+                    {data.packages ? "3 paquetes" : "Plan"} · {data.perUnitNote}
+                  </dt>
                   <dd className="mt-0.5 text-base font-semibold tabular-nums text-white">
                     {planSummary}
                   </dd>
@@ -676,7 +834,8 @@ export default async function NicheLandingPage({
               </dl>
               <p className="relative mx-auto mt-3 max-w-md text-xs leading-relaxed text-zinc-500">
                 Garantía de puesta en marcha en {GUARANTEE_DAYS} días: si no opera
-                conforme a lo acordado, te devolvemos el depósito.
+                conforme a lo acordado, te devolvemos el{" "}
+                {data.depositCreditedToSetup ? "apartado" : "depósito"}.
               </p>
 
               <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">

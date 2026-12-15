@@ -3,6 +3,18 @@ export interface NicheFaq {
   answer: string;
 }
 
+export interface PricePackage {
+  id: string;
+  name: string;
+  tagline: string;
+  setup: number;
+  monthly: number;
+  /** Nota de asientos/usuarios, p. ej. "Hasta 10 asientos incluidos". */
+  seatsNote?: string;
+  idealFor: string;
+  features: string[];
+}
+
 export interface NicheConfig {
   slug: string;
   shortName: string;
@@ -31,6 +43,14 @@ export interface NicheConfig {
   faqs: NicheFaq[];
   /** CTA primario (esmeralda) de la vertical. */
   primaryCta: "whatsapp" | "cal";
+  /** Depósito/apartado de compromiso reembolsable (MXN, sin IVA). */
+  depositAmount: number;
+  /** Si el depósito se abona al setup. */
+  depositCreditedToSetup: boolean;
+  /** Paquetes de inversión (si existen, reemplazan la tarjeta de plan único). */
+  packages?: PricePackage[];
+  /** Bonos incluidos sin bajar el precio. */
+  bonuses?: { name: string; value: number; detail: string }[];
   /** Magnitud económica estimada del cuello de botella, con su supuesto. */
   painCost: { amount: string; basis: string };
   /** Gancho numérico corto para la tarjeta del home. */
@@ -90,6 +110,24 @@ function guaranteeText(subject: string): string {
   )} MXN.`;
 }
 
+function packagesFaq(
+  packages: PricePackage[],
+  deposit: number
+): NicheFaq {
+  const list = packages
+    .map(
+      (p) =>
+        `${p.name}: ${formatMxn(p.setup)} de setup + ${formatMxn(p.monthly)} al mes`
+    )
+    .join("; ");
+  return {
+    question: "¿Cuánto cuesta y cómo funciona el apartado?",
+    answer: `Hay tres paquetes, todos en MXN + IVA. ${list}. Para reservar tu lugar en la cohorte se paga un apartado de implementación de ${formatMxn(
+      deposit
+    )} MXN que se abona a tu setup y es 100% reembolsable si en los primeros ${GUARANTEE_DAYS} días de operación el sistema no queda desplegado, conectado y respondiendo según el flujo acordado en el diagnóstico. El plazo se pausa si faltan insumos o accesos de tu parte.`,
+  };
+}
+
 function priceFaq(
   setup: number,
   monthly: number,
@@ -113,15 +151,62 @@ function priceFaq(
   };
 }
 
+const PACKAGES_CRM: PricePackage[] = [
+  {
+    id: "core",
+    name: "Implementación Core B2B",
+    tagline: "Sistema Operativo Llave en Mano",
+    setup: 14500,
+    monthly: 4900,
+    seatsNote: "Hasta 10 asientos incluidos · $0 por usuario extra",
+    idealFor: "Clínicas, despachos, inmobiliarias y negocios con alto flujo en WhatsApp.",
+    features: [
+      "Inbox unificado en 3 paneles",
+      "Agentes de IA 24/7 con tu base de conocimiento (RAG)",
+      "Notas de voz (Whisper) y comprobantes por foto (Qwen2.5-VL)",
+      "Follow-up adaptativo y radar de riesgo",
+      "Implementación Done-For-You en 7 días",
+    ],
+  },
+  {
+    id: "scale",
+    name: "Escala Multimodal & Voz IA",
+    tagline: "Operación Comercial Completa",
+    setup: 24000,
+    monthly: 7500,
+    idealFor: "Equipos comerciales que quieren automatizar investigación y confirmaciones.",
+    features: [
+      "Todo lo del paquete Core",
+      "Agente investigador de prospectos (browser-use)",
+      "Confirmación y seguimiento por voz (LiveKit)",
+      "Conectores MCP",
+      "Tablero de métricas y riesgo afinado en operación real",
+    ],
+  },
+  {
+    id: "white_label",
+    name: "Licencia Marca Blanca / Agencia",
+    tagline: "Conector Multi-Cliente",
+    setup: 39000,
+    monthly: 9900,
+    idealFor: "Agencias y revendedores que operan el CRM para varios clientes.",
+    features: [
+      "Instancia multi-tenant con marca propia",
+      "Aislamiento RLS por organización",
+      "Control de costos por organización",
+    ],
+  },
+];
+
 export const NICHES: Record<string, NicheConfig> = {
   "crm-ia": {
     slug: "crm-ia",
     shortName: "CRM Conversacional + IA (DeskcommCRM)",
     badge: "Para empresas B2B y agencias · Ventas por WhatsApp y API Oficial",
     headline:
-      "Responde, califica y agenda cada lead de WhatsApp en menos de 60 segundos, 24/7 — sin pagar cuotas por usuario",
+      "El único CRM en WhatsApp que escucha notas de voz, valida comprobantes SPEI por foto, investiga al prospecto y agenda citas 24/7 — con $0 de renta por usuario",
     subheadline:
-      "Sistema operacional de ventas con agentes de IA que atienden, califican, etiquetan, mueven tu embudo y dan seguimiento automático antes de que se enfríe el lead.",
+      "Resultado: ningún lead se enfría y tu equipo solo atiende prospectos listos para cerrar. Implementación Done-For-You en 7 días, cero fricción operativa para tu equipo y propiedad total de tus datos, sobre Supabase (RLS + pgvector), servidor MCP interno, WAHA Plus / Meta Cloud API y Vercel AI SDK.",
     painPoints: [
       "Prospectos que escriben fuera de horario y se pierden por tardar en responder.",
       "Vendedores saturados contestando preguntas repetitivas sin visibilidad de embudo.",
@@ -129,69 +214,91 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Agentes de IA Operativos 24/7",
-        detail: "Atienden con base de conocimiento propia, califican y agendan directo en tu calendario.",
+        title: "Escucha notas de voz y lee comprobantes por foto",
+        detail: "Transcribe audios largos de prospectos (Whisper) y lee comprobantes SPEI, documentos y fotos por chat (Qwen2.5-VL).",
       },
       {
-        title: "Follow-up Adaptativo y Radar de Riesgo",
-        detail: "Retoma conversaciones enfriadas y alerta oportunidades abiertas antes de perderlas.",
+        title: "Responde con tu información real (RAG con re-ranking)",
+        detail: "BGE-M3 + bge-reranker-v2-m3 para contestar con base en tus precios y políticas reales, y escalar a un humano cuando no las tiene.",
       },
       {
-        title: "Inbox Unificado en 3 Paneles",
-        detail: "Chat de WhatsApp, intervención de IA y contexto 360 del cliente en una sola pantalla.",
+        title: "Investiga, da seguimiento y agenda 24/7",
+        detail: "Agente investigador de prospectos (browser-use), confirmación por voz (LiveKit), follow-up adaptativo y radar de riesgo.",
       },
     ],
     pilotOffer:
       "Programa Caso de Estudio: 3 lugares este mes con implementación llave en mano.",
     whatsappPrefill:
       "Hola Sofía, vengo de la página de CRM con IA y quiero información sobre el piloto.",
-    setupPrice: 9500,
-    monthlyPrice: 3900,
+    setupPrice: 14500,
+    monthlyPrice: 4900,
     planDetail:
-      "Usuarios ilimitados en el inbox, agentes de IA, follow-up automático y soporte de configuración. Sin cobro por asiento ni por contacto.",
-    perUnitNote: "$0 por usuario",
-    whiteLabel: { setup: 24500, monthly: 6500 },
+      "Desde el paquete Core B2B: sistema operativo llave en mano con hasta 10 asientos incluidos y $0 por usuario extra.",
+    perUnitNote: "$0 por usuario extra",
     aiModules: [
-      { name: "Transcripción de audios", tech: "Whisper" },
+      { name: "Transcripción de notas de voz", tech: "Whisper" },
       { name: "Lectura de comprobantes SPEI y documentos por foto", tech: "Qwen2.5-VL" },
-      { name: "Base de conocimiento con RAG y reranking", tech: "BGE Reranker" },
-      { name: "Investigación automática de leads", tech: "browser-use" },
-      { name: "Llamadas de voz con IA", tech: "LiveKit" },
+      { name: "RAG con re-ranking", tech: "BGE-M3 + bge-reranker-v2-m3" },
+      { name: "Agente investigador de prospectos", tech: "browser-use" },
+      { name: "Confirmación y seguimiento por voz", tech: "LiveKit" },
+      { name: "Follow-up adaptativo y radar de riesgo" },
+      { name: "Conectores y servidor MCP interno", tech: "MCP" },
+    ],
+    packages: PACKAGES_CRM,
+    bonuses: [
+      {
+        name: "Auditoría y limpieza de tu base de conocimiento",
+        value: 4500,
+        detail: "Depuramos precios, políticas y respuestas para que la IA hable con información correcta.",
+      },
+      {
+        name: "Playbook de follow-up y rescate de leads enfriados",
+        value: 3500,
+        detail: "Secuencias listas para retomar conversaciones y oportunidades detenidas.",
+      },
+      {
+        name: "Sesiones de calibración en vivo al Día 7 y Día 14",
+        value: 3000,
+        detail: "Ajustamos juntos el flujo con conversaciones reales de tu operación.",
+      },
     ],
     guaranteeName: GUARANTEE_NAME,
-    guaranteeText: guaranteeText("la atención automática de tus conversaciones de WhatsApp"),
+    guaranteeText:
+      "Si en los primeros 15 días de operación el sistema no queda desplegado, conectado y respondiendo/calificando según el flujo acordado en el diagnóstico, te devolvemos el 100% de tu apartado de implementación de $4,500 MXN. El plazo se pausa si faltan insumos o accesos de tu parte.",
     transferredProof:
       "Aplicamos a tu embudo de WhatsApp la misma disciplina de mapeo de flujo de valor y control de procesos que se usa en operaciones industriales: medimos tiempo de primera respuesta y tasa de agenda antes y después del piloto, con la línea base documentada desde el día uno.",
     faqs: [
-      priceFaq(9500, 3900, "$0 por usuario", { setup: 24500, monthly: 6500 }),
+      packagesFaq(PACKAGES_CRM, 4500),
       CFDI_FAQ,
       {
-        question: "¿Necesito la API oficial de WhatsApp o puedo usar mi número actual?",
+        question: "¿Usan la API oficial de WhatsApp o puedo conservar mi número actual?",
         answer:
-          "Trabajamos con la API oficial de WhatsApp Business. Durante el piloto te acompañamos en la verificación y la migración de tu número para que no pierdas el historial operativo.",
+          "Podemos conectarte por Meta Cloud API (la vía oficial, recomendada para operación a escala) o por WAHA Plus. En el diagnóstico definimos cuál conviene según tu volumen y te acompañamos en la conexión de tu número para no perder el historial operativo.",
       },
       {
         question: "¿La IA puede responder algo incorrecto a un cliente?",
         answer:
-          "La IA responde solo con tu base de conocimiento y escala a un humano cuando la pregunta sale de ese alcance. Desde el inbox ves cada intervención y puedes tomar la conversación en cualquier momento.",
+          "La IA responde con tu base de conocimiento y escala a una persona cuando la pregunta sale de ese alcance. Desde el inbox ves cada intervención y puedes tomar la conversación en cualquier momento. Además, incluimos una auditoría de tu base de conocimiento antes de operar.",
       },
     ],
+    depositAmount: 4500,
+    depositCreditedToSetup: true,
     primaryCta: "cal",
     painCost: {
       amount: "≈ $60,000 MXN/mes en ventas perdidas",
       basis: "si se enfrían 10 leads al mes con ticket promedio de $6,000",
     },
-    cardHook: "< 60 seg de respuesta, 24/7",
+    cardHook: "$0 de renta por usuario: notas de voz y comprobantes SPEI atendidos 24/7",
     beforeAfter: {
       before: [
-        "Los leads que escriben fuera de horario esperan hasta el día siguiente.",
-        "Los vendedores responden a mano las mismas preguntas todos los días.",
+        "Los audios largos de prospectos se quedan sin escuchar y el lead se enfría.",
+        "Los comprobantes SPEI se revisan a mano, foto por foto.",
         "El seguimiento depende de la memoria de cada vendedor.",
       ],
       after: [
-        "Respuesta automática 24/7 con tu propia base de conocimiento.",
-        "La IA califica y agenda; tu equipo atiende solo leads listos para cerrar.",
-        "Follow-up automático y radar de oportunidades en riesgo.",
+        "Las notas de voz se transcriben y se responden al momento.",
+        "El comprobante SPEI se lee por foto y queda registrado en el chat.",
+        "Follow-up adaptativo y radar de riesgo sobre cada oportunidad.",
       ],
     },
   },
@@ -258,6 +365,8 @@ export const NICHES: Record<string, NicheConfig> = {
           "No. Escanean el QR de la mesa y piden desde el navegador de su celular. Varios comensales pueden agregar platillos al mismo pedido.",
       },
     ],
+    depositAmount: DEPOSIT_AMOUNT,
+    depositCreditedToSetup: false,
     primaryCta: "whatsapp",
     painCost: {
       amount: "≈ $50,000 MXN/mes perdidos en comisiones",
@@ -338,6 +447,8 @@ export const NICHES: Record<string, NicheConfig> = {
           "Sí. Durante el piloto importamos tu catálogo de conceptos e insumos existente para que no empieces desde cero.",
       },
     ],
+    depositAmount: DEPOSIT_AMOUNT,
+    depositCreditedToSetup: false,
     primaryCta: "cal",
     painCost: {
       amount: "≈ $36,000 MXN por presupuesto en horas de cuantificación",
@@ -418,6 +529,8 @@ export const NICHES: Record<string, NicheConfig> = {
           "Las personas que definas: operaciones, supervisión o dueños. Cada alerta llega por WhatsApp con la unidad, el evento y la ubicación.",
       },
     ],
+    depositAmount: DEPOSIT_AMOUNT,
+    depositCreditedToSetup: false,
     primaryCta: "whatsapp",
     painCost: {
       amount: "≈ $30,000 MXN/mes en diésel no contabilizado",
@@ -498,6 +611,8 @@ export const NICHES: Record<string, NicheConfig> = {
           "Sí. La migración se hace por lotes empezando con unidades de prueba, y cada lote se valida antes de mover el siguiente.",
       },
     ],
+    depositAmount: DEPOSIT_AMOUNT,
+    depositCreditedToSetup: false,
     primaryCta: "cal",
     painCost: {
       amount: "≈ $24,000 MXN/mes en regalías de plataforma",
@@ -578,6 +693,8 @@ export const NICHES: Record<string, NicheConfig> = {
           "Los residentes pagan en línea desde la app y la administración ve el estado de cuenta de cada casa actualizado, con recargos calculados según el reglamento que configures.",
       },
     ],
+    depositAmount: DEPOSIT_AMOUNT,
+    depositCreditedToSetup: false,
     primaryCta: "whatsapp",
     painCost: {
       amount: "≈ $180,000 MXN/año en cartera vencida",

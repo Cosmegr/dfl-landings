@@ -43,8 +43,8 @@ const SCREENS: Record<string, MockScreen> = {
         ],
         rows: [
           { primary: "Mariana L.", secondary: "“¿Tienen espacio el sábado a las 11?”", status: "Cita agendada", tone: "ai" },
-          { primary: "+52 55 •••• 0192", secondary: "Preguntó por planes y formas de pago", status: "Calificado", tone: "info" },
-          { primary: "Carlos R. · 23:47", secondary: "Mensaje fuera de horario", status: "IA respondió", tone: "ai" },
+          { primary: "+52 55 •••• 0192", secondary: "Nota de voz · 1:42 · transcrita y respondida", status: "Voz → texto", tone: "info" },
+          { primary: "Carlos R. · 23:47", secondary: "Comprobante SPEI por foto · leído en el chat", status: "Comprobante", tone: "ai" },
           { primary: "Daniela P.", secondary: "Solicita hablar con un asesor", status: "Escalado", tone: "neutral" },
         ],
       },

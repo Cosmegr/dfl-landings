@@ -50,41 +50,56 @@ const jsonLd = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Planes por vertical",
-    itemListElement: Object.values(NICHES).map((niche) => ({
-      "@type": "Offer",
-      url: `${SITE_URL}/${niche.slug}`,
-      name: niche.shortName,
-      description: niche.planDetail,
-      price: niche.monthlyPrice,
-      priceCurrency: "MXN",
-      priceSpecification: [
-        {
-          "@type": "UnitPriceSpecification",
-          name: "Mensualidad",
-          price: niche.monthlyPrice,
-          priceCurrency: "MXN",
-          unitCode: "MON",
-          referenceQuantity: {
-            "@type": "QuantitativeValue",
-            value: 1,
+    itemListElement: Object.values(NICHES).flatMap((niche) =>
+      (niche.packages
+        ? niche.packages.map((pkg) => ({
+            name: `${niche.shortName} — ${pkg.name}`,
+            setup: pkg.setup,
+            monthly: pkg.monthly,
+          }))
+        : [
+            {
+              name: niche.shortName,
+              setup: niche.setupPrice,
+              monthly: niche.monthlyPrice,
+            },
+          ]
+      ).map((offer) => ({
+        "@type": "Offer",
+        url: `${SITE_URL}/${niche.slug}`,
+        name: offer.name,
+        description: niche.planDetail,
+        price: offer.monthly,
+        priceCurrency: "MXN",
+        priceSpecification: [
+          {
+            "@type": "UnitPriceSpecification",
+            name: "Mensualidad",
+            price: offer.monthly,
+            priceCurrency: "MXN",
             unitCode: "MON",
+            referenceQuantity: {
+              "@type": "QuantitativeValue",
+              value: 1,
+              unitCode: "MON",
+            },
+            valueAddedTaxIncluded: false,
           },
-          valueAddedTaxIncluded: false,
+          {
+            "@type": "PriceSpecification",
+            name: "Setup único",
+            price: offer.setup,
+            priceCurrency: "MXN",
+            valueAddedTaxIncluded: false,
+          },
+        ],
+        itemOffered: {
+          "@type": "Service",
+          name: offer.name,
+          provider: { "@id": `${SITE_URL}/#organization` },
         },
-        {
-          "@type": "PriceSpecification",
-          name: "Setup único",
-          price: niche.setupPrice,
-          priceCurrency: "MXN",
-          valueAddedTaxIncluded: false,
-        },
-      ],
-      itemOffered: {
-        "@type": "Service",
-        name: niche.shortName,
-        provider: { "@id": `${SITE_URL}/#organization` },
-      },
-    })),
+      }))
+    ),
   },
 };
 

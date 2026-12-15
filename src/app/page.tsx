@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   CAL_DIAGNOSTIC_URL,
-  DEPOSIT_AMOUNT,
   GUARANTEE_DAYS,
   NICHES,
   WHATSAPP_NUMBER,
@@ -87,8 +86,9 @@ export default function HomePage() {
           <p className="mt-14 flex items-start gap-2 text-sm text-zinc-300">
             <ShieldIcon className="mt-0.5 size-4 shrink-0 text-zinc-400" />
             <span>
-              Depósito de compromiso de {formatMxn(DEPOSIT_AMOUNT)} MXN, 100%
-              reembolsable si al día {GUARANTEE_DAYS} el sistema no opera
+              Depósito o apartado 100% reembolsable (desde{" "}
+              {formatMxn(Math.min(...items.map((i) => i.depositAmount)))} MXN
+              según la vertical) si al día {GUARANTEE_DAYS} el sistema no opera
               conforme a lo acordado.
             </span>
           </p>
@@ -132,10 +132,12 @@ export default function HomePage() {
                   </p>
                   <p className="mt-auto flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-5 text-sm">
                     <span className="font-semibold tabular-nums text-white">
+                      {item.packages ? "Desde " : ""}
                       {formatMxn(item.setupPrice)} setup + {formatMxn(item.monthlyPrice)}/mes
                     </span>
                     <span className="text-xs text-zinc-500">
-                      + IVA · {item.perUnitNote}
+                      + IVA · {item.perUnitNote} · {item.packages ? `${item.packages.length} paquetes · ` : ""}
+                      {item.depositCreditedToSetup ? "apartado" : "depósito"} {formatMxn(item.depositAmount)} reembolsable
                     </span>
                   </p>
                 </Link>

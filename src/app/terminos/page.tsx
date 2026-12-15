@@ -42,10 +42,13 @@ export default function TermsPage() {
       </p>
       <p>
         La garantía de puesta en marcha es de alcance técnico: para reservar tu
-        lugar en la cohorte se paga un depósito de compromiso de $3,500 MXN
-        (más IVA). Si al día 15 los entregables técnicos acordados por escrito
+        lugar en la cohorte se paga un depósito o apartado de compromiso, cuyo
+        monto se indica en cada vertical (más IVA). Si al día 15 los entregables técnicos acordados por escrito
         en el diagnóstico no operan conforme a lo pactado, te devolvemos el
-        100% de ese depósito. Las condiciones de aplicación del depósito
+        100% de ese depósito. Cuando la vertical indica que el apartado es
+        abonable al setup, se descuenta de este; el plazo de la garantía se
+        pausa si faltan insumos o accesos a cargo del cliente. Las
+        condiciones de aplicación del depósito
         cuando el sistema sí opera conforme a lo pactado se establecen en la
         propuesta. La garantía no cubre resultados comerciales o financieros
         (ventas, ahorros, cobranza u otros indicadores), que dependen también
