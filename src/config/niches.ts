@@ -250,6 +250,53 @@ const PACKAGES_RESTAURANTES: PricePackage[] = [
   },
 ];
 
+const PACKAGES_RESIDENCIALES: PricePackage[] = [
+  {
+    id: "core",
+    name: "Operación Residencial Core",
+    tagline: "Fraccionamiento Llave en Mano",
+    setup: 16000,
+    monthly: 5500,
+    idealFor:
+      "Fraccionamientos y condominios que buscan ordenar cuotas, accesos QR, mantenimiento y WhatsApp.",
+    features: [
+      "Gestión de lotes, residentes y cuotas",
+      "Cobranza con recordatorios y estados de cuenta",
+      "Pases QR de visita y app de caseta",
+      "Rondines y tickets de mantenimiento",
+      "$0 por vivienda",
+    ],
+  },
+  {
+    id: "vision",
+    name: "Visión IA, Placas y Rondines",
+    tagline: "Seguridad y Lectura Automatizada",
+    setup: 25000,
+    monthly: 7800,
+    idealFor:
+      "Conjuntos que quieren automatizar la lectura de placas y auditar rondines y cámaras.",
+    features: [
+      "Todo lo del paquete Core",
+      "Lectura de placas (YOLO11 + PaddleOCR)",
+      "Auditoría de cámaras y rondines (Frigate)",
+      "Lectura de medidores y evidencias por foto (Qwen2.5-VL), según alcance",
+    ],
+  },
+  {
+    id: "white_label",
+    name: "Marca Blanca / Administradoras",
+    tagline: "Multi-Condominio y Escala",
+    setup: 34000,
+    monthly: 8500,
+    idealFor: "Administradoras y desarrolladoras que operan varios conjuntos.",
+    features: [
+      "Entorno multi-tenant con marca propia",
+      "Administración centralizada de múltiples conjuntos",
+      "Esquema escalable sin regalía por lote o departamento",
+    ],
+  },
+];
+
 export const NICHES: Record<string, NicheConfig> = {
   "crm-ia": {
     slug: "crm-ia",
@@ -719,9 +766,9 @@ export const NICHES: Record<string, NicheConfig> = {
     shortName: "Gestión Integral de Fraccionamientos y Condominios",
     badge: "Para fraccionamientos y condominios · Control de Acceso, Cobranza y App Residentes",
     headline:
-      "Reduce hasta 50% la morosidad de tu fraccionamiento: cobro automático, pases QR y rondines con evidencia en una sola app",
+      "Reduce la morosidad y automatiza caseta, rondines y cobranza por WhatsApp — sin cobrar por vivienda",
     subheadline:
-      "Conecta a administradores, guardias de caseta y residentes: pases QR para visitas, lectura de placas, estados de cuenta transparentes y órdenes de mantenimiento.",
+      "Resultado: menos morosidad, caseta ágil y rondines con evidencia, sin que el costo crezca con cada vivienda. Implementación Done-For-You en 7 días de un sistema de operación residencial y de condominios (Spring Boot / Spring Cloud + 4 terminales): cuotas y cobranza, pases QR y lectura automática de placas (YOLO11 + PaddleOCR), auditoría de rondines y cámaras (Frigate), lectura de medidores y evidencias por foto (Qwen2.5-VL) y pases, recordatorios y avisos por WhatsApp (Evolution API / WPPConnect). Sin cobrar por casa, lote o departamento en la licencia base.",
     painPoints: [
       "Filas de visitantes en caseta por llamadas manuales del guardia a cada casa.",
       "Alta morosidad en cuotas por falta de recordatorios automáticos y pagos en línea.",
@@ -729,16 +776,16 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "App de Residentes y Pases QR",
-        detail: "Generación de invitaciones QR, consulta de estado de cuenta y pago desde el celular.",
+        title: "Padrón, cuotas, pases QR y mantenimiento en una sola operación",
+        detail: "Gestión de lotes y residentes, cobranza, pases QR, rondines y tickets de mantenimiento, con $0 por vivienda.",
       },
       {
-        title: "App Operativa para Caseta y Vigilancia",
-        detail: "Validación rápida de visitas, control de placas/vehículos y rondines con foto.",
+        title: "Placas, cámaras y medidores con visión IA",
+        detail: "YOLO11 + PaddleOCR para placas, Frigate para videovigilancia y rondines, y Qwen2.5-VL para medidores y evidencias por foto.",
       },
       {
-        title: "Cobranza Automática y Mantenimiento",
-        detail: "Cálculo de cuotas ordinarias/extraordinarias, recargos y tickets con tiempo límite.",
+        title: "Pases, recordatorios y avisos por WhatsApp, multi-tenant",
+        detail: "Evolution API / WPPConnect para pases de visita, recordatorios y avisos operativos; escalable a varios conjuntos.",
       },
     ],
     pilotOffer:
@@ -748,51 +795,76 @@ export const NICHES: Record<string, NicheConfig> = {
     setupPrice: 16000,
     monthlyPrice: 5500,
     planDetail:
-      "App de residentes, app de caseta, cobranza y tickets de mantenimiento. Sin cobro por vivienda.",
+      "Desde el paquete Operación Residencial Core: padrón, cuotas y cobranza, pases QR, rondines y tickets, con avisos por WhatsApp. $0 por vivienda.",
     perUnitNote: "$0 por vivienda",
-    whiteLabel: { setup: 34000, monthly: 8500 },
     aiModules: [
-      { name: "Lectura de placas", tech: "YOLO11 + PaddleOCR" },
-      { name: "Rondines y videovigilancia", tech: "Frigate" },
-      { name: "Lectura de medidores por foto", tech: "Qwen2.5-VL" },
-      { name: "Pases y cobranza por WhatsApp" },
+      { name: "Gestión de lotes, residentes, cuotas y cobranza" },
+      { name: "Pases QR, rondines y tickets de mantenimiento" },
+      { name: "Lectura automática de placas", tech: "YOLO11 + PaddleOCR" },
+      { name: "Videovigilancia y auditoría de rondines", tech: "Frigate" },
+      { name: "Lectura de medidores y evidencias por foto", tech: "Qwen2.5-VL" },
+      { name: "Pases, recordatorios y avisos por WhatsApp", tech: "Evolution API / WPPConnect" },
+    ],
+    packages: PACKAGES_RESIDENCIALES,
+    bonuses: [
+      {
+        name: "Carga inicial de padrón y reglas de cobranza y acceso",
+        value: 4500,
+        detail: "Dejamos tu padrón de residentes y tus reglas de cuotas, recargos y acceso listos para operar.",
+      },
+      {
+        name: "Configuración de avisos por WhatsApp y módulos acordados",
+        value: 4000,
+        detail: "Plantillas de pases, recordatorios y avisos, más la activación de los módulos del alcance.",
+      },
+      {
+        name: "Capacitación a administración y caseta + revisión Día 7 y Día 14",
+        value: 3500,
+        detail: "Entrenamos a tu equipo y ajustamos el flujo con la operación real del conjunto.",
+      },
     ],
     guaranteeName: GUARANTEE_NAME,
-    guaranteeText: guaranteeText("la validación de visitas con pase QR en tu caseta"),
+    guaranteeText:
+      "Si en los primeros 15 días de operación el sistema no queda activo con tu padrón, cuotas/avisos y flujo de caseta/operación conforme al alcance acordado, te devolvemos el 100% de tu depósito de compromiso de $3,500 MXN. El plazo se pausa si faltan padrones, reglas aprobadas, accesos o condiciones de red/cámaras a cargo del cliente.",
     transferredProof:
       "Mapeamos el flujo de acceso y cobranza como un proceso con tiempos de ciclo y puntos de falla: medimos tiempo de espera en caseta y porcentaje de cuotas pagadas a tiempo antes y después del piloto.",
     faqs: [
-      priceFaq(16000, 5500, "$0 por vivienda", { setup: 34000, monthly: 8500 }),
+      packagesFaq(
+        PACKAGES_RESIDENCIALES,
+        DEPOSIT_AMOUNT,
+        "depósito de compromiso",
+        "el sistema no queda activo con tu padrón, cuotas/avisos y flujo de caseta/operación conforme al alcance acordado"
+      ),
       CFDI_FAQ,
       {
-        question: "¿Los residentes mayores podrán usar la app?",
+        question: "¿Cómo se envían los avisos y pases por WhatsApp?",
         answer:
-          "Sí. Generar un pase QR toma pocos pasos y el guardia puede seguir registrando visitas manualmente para quien lo necesite.",
+          "Mediante Evolution API / WPPConnect conectados a un número de la administración. Recomendamos un número dedicado y enviar solo a residentes registrados en el padrón; en el diagnóstico definimos el flujo y los límites de envío.",
       },
       {
-        question: "¿Cómo se registran los pagos de cuotas?",
+        question: "¿Qué necesito para la lectura de placas y los rondines con cámaras?",
         answer:
-          "Los residentes pagan en línea desde la app y la administración ve el estado de cuenta de cada casa actualizado, con recargos calculados según el reglamento que configures.",
+          "Cámaras con acceso por red y condiciones de conectividad adecuadas en caseta. Revisamos tu infraestructura en el diagnóstico y definimos el alcance; sin esos requisitos, el paquete Core opera sin visión IA.",
       },
     ],
     depositAmount: DEPOSIT_AMOUNT,
-    depositCreditedToSetup: false,
+    depositCreditedToSetup: true,
     primaryCta: "whatsapp",
     painCost: {
       amount: "≈ $180,000 MXN/año en cartera vencida",
       basis: "en 100 casas con cuota de $1,000 al mes y 15% de morosidad",
     },
-    cardHook: "Hasta 50% menos morosidad en cuotas de mantenimiento",
+    cardHook: "$0 por vivienda: menos morosidad, caseta ágil y rondines con evidencia",
     beforeAfter: {
       before: [
-        "El guardia llama a cada casa para autorizar cada visita.",
+        "Filas en caseta: el guardia llama a cada casa para autorizar visitas.",
         "La cobranza depende de recordatorios manuales y pagos en efectivo.",
-        "Las fallas y los rondines no dejan evidencia ni seguimiento.",
+        "Placas, rondines y medidores se registran a mano, sin evidencia.",
       ],
       after: [
-        "El residente genera un pase QR y la caseta lo valida desde la app.",
-        "Cuotas, recargos y recordatorios automáticos con pago en línea.",
-        "Tickets con tiempo límite y rondines con foto.",
+        "Pases QR y lectura automática de placas para entrar sin llamadas.",
+        "Cuotas, recargos y recordatorios automáticos por WhatsApp.",
+        "Rondines, cámaras y medidores auditados con evidencia por foto.",
       ],
     },
   },
