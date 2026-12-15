@@ -279,7 +279,7 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
     tagline: "Llave en Mano por Organización",
     setup: 18500,
     monthly: 6900,
-    seatsNote: "$0 de licencia por asiento · según cuotas del plan",
+    seatsNote: "$0 por ingeniero · según cuotas del plan",
     idealFor:
       "Constructoras y despachos que quieren acelerar presupuestos y auditar partidas.",
     features: [
@@ -323,7 +323,7 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
 ];
 
 const GPS_AI_MODULES: NicheConfig["aiModules"] = [
-  { name: "Compatibilidad con +200 protocolos y +2,000 modelos GPS" },
+  { name: "Compatibilidad con más de 2,000 modelos de GPS" },
   { name: "Detección de caídas anómalas de combustible" },
   { name: "Rutas y tiempos de llegada" },
   { name: "Zonas de ralentí y paradas en mapa" },
@@ -385,7 +385,7 @@ const PKG_GPS_WL: PricePackage = {
 
 const GPS_BONUSES: NonNullable<NicheConfig["bonuses"]> = [
   {
-    name: "Validación de protocolos, geocercas y corredores",
+    name: "Validación de equipos, geocercas y corredores",
     value: 4500,
     detail: "Verificamos que tus equipos reporten bien y dejamos definidos geocercas y corredores operativos.",
   },
@@ -637,14 +637,14 @@ export const NICHES: Record<string, NicheConfig> = {
     subheadline:
       "Resultado: presupuestos más rápidos y auditados, sin que el costo crezca con cada ingeniero. Implementación llave en mano en 7 días de un sistema de costos, cantidades y licitaciones multi-proyecto: saca cantidades desde planos PDF, CAD y BIM, empareja tus conceptos con tu catálogo, apoya tus licitaciones, controla avance y costos de obra (4D/5D), aísla la información de cada organización y te deja mantener tus precios unitarios en entorno local o híbrido. Sin licencias por asiento.",
     painPoints: [
-      "Semanas invertidas cuantificando volúmenes y áreas a mano desde planos PDF o DWG.",
+      "Semanas invertidas cuantificando volúmenes y áreas a mano desde planos PDF o de CAD.",
       "Presupuestos con partidas duplicadas, precios en cero o sobrecostos detectados tarde.",
       "Licencias anuales costosas por cada ingeniero de costos o residente de obra.",
     ],
     deliverables: [
       {
         title: "De planos, tablas y documentos a cantidades, con revisión de modelos BIM",
-        detail: "Extrae cantidades desde PDF y CAD, y revisa modelos BIM/IFC para detectar inconsistencias.",
+        detail: "Extrae cantidades desde PDF y CAD, y revisa modelos BIM para detectar inconsistencias.",
       },
       {
         title: "Conceptos emparejados y presupuestos auditados",
@@ -662,11 +662,11 @@ export const NICHES: Record<string, NicheConfig> = {
     setupPrice: 18500,
     monthlyPrice: 6900,
     planDetail:
-      "Desde el paquete Core Obra & Costos: cantidades desde PDF/CAD/BIM, conceptos emparejados, auditoría de presupuestos y control 4D/5D. $0 de licencia por asiento según cuotas del plan.",
-    perUnitNote: "$0 de licencia por asiento",
+      "Desde el paquete Core Obra & Costos: cantidades desde PDF/CAD/BIM, conceptos emparejados, auditoría de presupuestos y control 4D/5D. $0 por ingeniero según cuotas del plan.",
+    perUnitNote: "$0 por ingeniero",
     aiModules: [
       { name: "Cantidades extraídas de planos, tablas y documentos" },
-      { name: "Revisión de modelos BIM / IFC" },
+      { name: "Revisión de modelos BIM" },
       { name: "Conceptos emparejados con tu catálogo" },
       { name: "Auditoría de presupuestos: faltantes, duplicados y precios en cero" },
       { name: "Agentes de apoyo para licitaciones" },
@@ -707,7 +707,7 @@ export const NICHES: Record<string, NicheConfig> = {
       {
         question: "¿Qué formatos de planos y modelos acepta?",
         answer:
-          "Modelos BIM (IFC), dibujos CAD y planos PDF con escala. Si trabajas en Revit, lo revisamos en el diagnóstico para definir el flujo de exportación. Revisamos una muestra de tus planos para confirmar cómo se extraen las cantidades.",
+          "Modelos BIM, dibujos CAD y planos PDF con escala. Si trabajas con Revit, lo revisamos en el diagnóstico para definir el flujo de trabajo. Revisamos una muestra de tus planos para confirmar cómo se extraen las cantidades.",
       },
       {
         question: "¿Mis precios unitarios salen de mi entorno?",
@@ -722,15 +722,15 @@ export const NICHES: Record<string, NicheConfig> = {
       amount: "≈ $36,000 MXN por presupuesto en horas de cuantificación",
       basis: "con 80 horas de ingeniero de costos a $450/hora",
     },
-    cardHook: "$0 de licencia por asiento: de planos y licitaciones a presupuesto auditado",
+    cardHook: "$0 por ingeniero: de planos y licitaciones a presupuesto auditado",
     beforeAfter: {
       before: [
-        "Cuantificación manual desde PDF o DWG durante semanas.",
+        "Cuantificación manual desde planos PDF o de CAD durante semanas.",
         "Presupuestos con partidas duplicadas, faltantes y precios en cero detectados tarde.",
         "Licitaciones armadas a mano y precios unitarios dispersos en archivos sueltos.",
       ],
       after: [
-        "Cantidades extraídas desde PDF, CAD y BIM/IFC.",
+        "Cantidades extraídas desde planos PDF, CAD y modelos BIM.",
         "Conceptos emparejados y presupuesto auditado: faltantes, duplicados y precios en cero.",
         "Apoyo de IA en licitaciones y precios unitarios en entorno local o híbrido.",
       ],
@@ -744,7 +744,7 @@ export const NICHES: Record<string, NicheConfig> = {
     headline:
       "Detecta anomalías de combustible, controla rutas y consulta tu flota por WhatsApp — sin regalías mensuales por vehículo",
     subheadline:
-      "Resultado: menos combustible perdido, rutas bajo control y tu flota a una pregunta de distancia en WhatsApp. Implementación llave en mano en 7 días de un sistema de control de combustible, seguridad en ruta y telemetría con IA, compatible con +200 protocolos y +2,000 modelos GPS: detecta caídas anómalas de combustible, vigila rutas y tiempos de llegada, ubica zonas de ralentí y paradas, escucha audios y te deja consultar tu flota por WhatsApp. $0 de regalía mensual por vehículo y control total de tu instancia.",
+      "Resultado: menos combustible perdido, rutas bajo control y tu flota a una pregunta de distancia en WhatsApp. Implementación llave en mano en 7 días de un sistema de control de combustible, seguridad en ruta y telemetría con IA, compatible con más de 2,000 modelos de GPS: detecta caídas anómalas de combustible, vigila rutas y tiempos de llegada, ubica zonas de ralentí y paradas, escucha audios y te deja consultar tu flota por WhatsApp. $0 de regalía mensual por vehículo y control total de tu instancia.",
     painPoints: [
       "Desvíos de ruta y uso no autorizado de unidades que detectas días después.",
       "Consumo de combustible que no cuadra y sin datos para saber dónde se pierde.",
@@ -791,7 +791,7 @@ export const NICHES: Record<string, NicheConfig> = {
       {
         question: "¿Funciona con los GPS que ya tengo instalados?",
         answer:
-          "La plataforma es compatible con más de 200 protocolos y más de 2,000 modelos, incluyendo Teltonika, Queclink, Coban, Concox y Suntech. En el diagnóstico confirmamos el modelo de tus equipos y que cuenten con SIM y datos activos.",
+          "La plataforma es compatible con más de 2,000 modelos de GPS, incluyendo Teltonika, Queclink, Coban, Concox y Suntech. En el diagnóstico confirmamos el modelo de tus equipos y que cuenten con SIM y datos activos.",
       },
       {
         question: "¿Quién recibe las alertas y qué es el Copilot?",
@@ -828,7 +828,7 @@ export const NICHES: Record<string, NicheConfig> = {
     headline:
       "Opera tu propia plataforma de rastreo GPS marca blanca con IA y alertas por WhatsApp — sin pagar regalías por vehículo",
     subheadline:
-      "Resultado: una plataforma con tu marca, con IA y alertas por WhatsApp, y un margen que no se erosiona con regalías por vehículo. Implementación llave en mano en 7 días, compatible con +200 protocolos y +2,000 modelos GPS: dominio e identidad propios, subcuentas para tus clientes, detección de caídas anómalas de combustible, rutas y tiempos de llegada, zonas de ralentí y paradas, audios transcritos y consultas por WhatsApp. $0 de regalía mensual por vehículo y control total de tu instancia.",
+      "Resultado: una plataforma con tu marca, con IA y alertas por WhatsApp, y un margen que no se erosiona con regalías por vehículo. Implementación llave en mano en 7 días, compatible con más de 2,000 modelos de GPS: dominio e identidad propios, subcuentas para tus clientes, detección de caídas anómalas de combustible, rutas y tiempos de llegada, zonas de ralentí y paradas, audios transcritos y consultas por WhatsApp. $0 de regalía mensual por vehículo y control total de tu instancia.",
     painPoints: [
       "Cuotas mensuales por unidad que reducen tu margen cada vez que sumas un cliente flotillero.",
       "Dependencia de un solo fabricante de hardware o plataformas lentas y obsoletas.",
@@ -899,7 +899,7 @@ export const NICHES: Record<string, NicheConfig> = {
       ],
       after: [
         "$0 de regalía mensual por vehículo en tu propia instancia.",
-        "+200 protocolos y +2,000 modelos de GPS en una misma plataforma.",
+        "Más de 2,000 modelos de GPS en una misma plataforma.",
         "Dominio, identidad y subcuentas de clientes, con alertas y consultas por WhatsApp.",
       ],
     },

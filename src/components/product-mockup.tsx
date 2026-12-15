@@ -62,7 +62,7 @@ const SCREENS: Record<string, MockScreen> = {
       },
       {
         stats: [
-          { label: "Canal", value: "WhatsApp API" },
+          { label: "Canal", value: "WhatsApp" },
           { label: "Etapa", value: "Demo" },
           { label: "Asignado", value: "IA + Ana" },
         ],
@@ -125,11 +125,11 @@ const SCREENS: Record<string, MockScreen> = {
         stats: [
           { label: "Planos procesados", value: "14" },
           { label: "Elementos detectados", value: "2,318" },
-          { label: "Formato", value: "RVT · DWG · PDF" },
+          { label: "Formato", value: "Planos · Modelos · PDF" },
         ],
         rows: [
           { primary: "Muros de block 15 cm", secondary: "Nivel 1–4 · extraído de A-201.pdf", status: "842.6 m²", tone: "ai" },
-          { primary: "Losa de concreto f’c 250", secondary: "Desde modelo IFC", status: "118.4 m³", tone: "ai" },
+          { primary: "Losa de concreto f’c 250", secondary: "Desde el modelo BIM", status: "118.4 m³", tone: "ai" },
           { primary: "Tubería PVC sanitaria 4”", secondary: "IS-102.dwg · escala 1:100", status: "236.0 ml", tone: "info" },
           { primary: "Plano E-301.pdf", secondary: "Escala pendiente de confirmar", status: "Revisión", tone: "neutral" },
         ],
@@ -180,7 +180,7 @@ const SCREENS: Record<string, MockScreen> = {
       {
         stats: [
           { label: "Combustible promedio", value: "61%" },
-          { label: "Sensores OBD-II", value: "44" },
+          { label: "Sensores de motor", value: "44" },
           { label: "Corte remoto", value: "Disponible" },
         ],
         rows: [
@@ -223,7 +223,7 @@ const SCREENS: Record<string, MockScreen> = {
       {
         stats: [
           { label: "Geocercas", value: "28" },
-          { label: "Sensores OBD-II", value: "146" },
+          { label: "Sensores de motor", value: "146" },
           { label: "Eventos hoy", value: "57" },
         ],
         rows: [
