@@ -13,6 +13,8 @@ export interface PricePackage {
   seatsNote?: string;
   idealFor: string;
   features: string[];
+  /** Destaca este paquete (por defecto se destaca el segundo). */
+  featured?: boolean;
 }
 
 export interface NicheConfig {
@@ -106,12 +108,6 @@ const CFDI_FAQ: NicheFaq = {
     "Sí. Cada mensualidad se factura con CFDI 4.0 a tu RFC, con el régimen fiscal y el uso de CFDI que nos indiques. Los precios publicados están en pesos mexicanos y no incluyen IVA.",
 };
 
-function guaranteeText(subject: string): string {
-  return `Si al día ${GUARANTEE_DAYS} ${subject} no opera conforme a lo acordado en el diagnóstico, te devolvemos el 100% de tu depósito de compromiso de ${formatMxn(
-    DEPOSIT_AMOUNT
-  )} MXN.`;
-}
-
 function packagesFaq(
   packages: PricePackage[],
   deposit: number,
@@ -129,29 +125,6 @@ function packagesFaq(
     answer: `Hay tres paquetes, todos en MXN + IVA. ${list}. Para reservar tu lugar en la cohorte se paga un ${noun} de ${formatMxn(
       deposit
     )} MXN que se abona a tu setup y es 100% reembolsable si en los primeros ${GUARANTEE_DAYS} días de operación ${condition}. El plazo se pausa si faltan accesos, información o insumos a cargo de tu operación.`,
-  };
-}
-
-function priceFaq(
-  setup: number,
-  monthly: number,
-  perUnit: string,
-  whiteLabel?: { setup: number; monthly: number }
-): NicheFaq {
-  const wl = whiteLabel
-    ? ` Si eres agencia o socio y quieres operarlo con tu propia marca, la opción Marca Blanca cuesta ${formatMxn(
-        whiteLabel.setup
-      )} de setup + ${formatMxn(whiteLabel.monthly)} al mes.`
-    : "";
-  return {
-    question: "¿Cuánto cuesta y cómo es el depósito?",
-    answer: `El plan es de ${formatMxn(setup)} MXN de setup único + ${formatMxn(
-      monthly
-    )} MXN al mes, más IVA. ${perUnit[0].toUpperCase()}${perUnit.slice(
-      1
-    )}. Para reservar tu lugar en la cohorte se paga un depósito de compromiso de ${formatMxn(
-      DEPOSIT_AMOUNT
-    )} MXN, 100% reembolsable si al día ${GUARANTEE_DAYS} el sistema no opera conforme a lo acordado.${wl}`,
   };
 }
 
@@ -346,6 +319,91 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
     ],
   },
 ];
+
+const GPS_AI_MODULES: NicheConfig["aiModules"] = [
+  { name: "Compatibilidad con +200 protocolos y +2,000 modelos GPS" },
+  { name: "Detección de anomalías de combustible", tech: "Chronos / Granite-TTM" },
+  { name: "Rutas, ETA y elevación", tech: "OSRM / Valhalla" },
+  { name: "Mapas hexagonales de ralentí y paradas", tech: "Uber H3" },
+  { name: "Transcripción de audios", tech: "Whisper" },
+  { name: "Copilot por WhatsApp", tech: "MCP" },
+  { name: "Alertas por WhatsApp", tech: "Evolution API / WPPConnect" },
+];
+
+const PKG_GPS_DIRECT: PricePackage = {
+  id: "direct",
+  name: "Flota Directa",
+  tagline: "Control & Alertas",
+  setup: 14500,
+  monthly: 4900,
+  seatsNote: "$0 de regalía por vehículo",
+  idealFor:
+    "Dueños de flotillas de carga y transporte que quieren control, alertas y rutas.",
+  features: [
+    "Despliegue Done-For-You en 7 días",
+    "Conexión de equipos compatibles",
+    "Geocercas y alertas por WhatsApp (Evolution API / WPPConnect)",
+    "Mapas de calor H3",
+    "Rutas y ETA (OSRM / Valhalla)",
+  ],
+};
+
+const PKG_GPS_AI: PricePackage = {
+  id: "telemetry_ai",
+  name: "Telemetría IA Combustible + Copilot",
+  tagline: "Anomalías, Copilot y voz",
+  setup: 23500,
+  monthly: 7200,
+  idealFor:
+    "Flotillas que quieren detectar anomalías de combustible y consultar su operación por WhatsApp.",
+  features: [
+    "Todo lo de Flota Directa",
+    "Series de tiempo de combustible (Chronos / Granite-TTM)",
+    "Copilot de tráfico en WhatsApp vía MCP",
+    "Transcripción de audios (Whisper)",
+  ],
+};
+
+const PKG_GPS_WL: PricePackage = {
+  id: "white_label",
+  name: "Marca Blanca / Distribuidores GPS",
+  tagline: "Instancia con tu marca",
+  setup: 32000,
+  monthly: 8000,
+  idealFor:
+    "Distribuidores de hardware GPS que operan flotillas de varios clientes.",
+  features: [
+    "Instancia marca blanca con dominio e identidad",
+    "Subcuentas de clientes",
+    "Migración controlada por lotes",
+    "Alertas y Copilot por WhatsApp",
+    "$0 de regalía mensual por vehículo",
+  ],
+};
+
+const GPS_BONUSES: NonNullable<NicheConfig["bonuses"]> = [
+  {
+    name: "Validación de protocolos, geocercas y corredores",
+    value: 4500,
+    detail: "Verificamos que tus equipos reporten bien y dejamos definidos geocercas y corredores operativos.",
+  },
+  {
+    name: "Configuración de alertas WhatsApp y módulos IA/MCP",
+    value: 4000,
+    detail: "Activamos alertas, Copilot y los módulos de IA del alcance acordado.",
+  },
+  {
+    name: "Capacitación a monitoreo y tráfico + revisión Día 7 y Día 14",
+    value: 3500,
+    detail: "Entrenamos a tu equipo de monitoreo y ajustamos el flujo con operación real.",
+  },
+];
+
+const GPS_GUARANTEE_TEXT =
+  "Si en los primeros 15 días de operación el sistema no queda activo con las unidades acordadas reportando en vivo, geocercas y alertas operativas conforme al alcance del diagnóstico, te devolvemos el 100% de tu depósito de compromiso de $3,500 MXN. El plazo se pausa si faltan equipos activos/SIMs, datos de acceso, definiciones de geocercas/cuentas o condiciones de red a cargo del cliente.";
+
+const GPS_PRICE_CONDITION =
+  "el sistema no queda activo con las unidades acordadas reportando en vivo, geocercas y alertas operativas conforme al alcance del diagnóstico";
 
 export const NICHES: Record<string, NicheConfig> = {
   "crm-ia": {
@@ -678,9 +736,9 @@ export const NICHES: Record<string, NicheConfig> = {
     shortName: "Rastreo GPS y Telemetría para Flotillas",
     badge: "Para flotillas de 15+ unidades · Control de Flotilla Propia",
     headline:
-      "Detecta ordeña de combustible y desvíos de ruta al minuto — sin pagar regalías mensuales por vehículo",
+      "Detecta anomalías de combustible, controla rutas y consulta tu flota por WhatsApp — sin regalías mensuales por vehículo",
     subheadline:
-      "Monitoreo en tiempo real de tus unidades, geocercas inteligentes, telemetría OBD-II, reproducción de rutas y reportes automáticos para tu equipo de operaciones.",
+      "Resultado: menos combustible perdido, rutas bajo control y tu flota a una pregunta de distancia en WhatsApp. Implementación Done-For-You en 7 días de un Sistema de Control de Combustible, Seguridad en Ruta y Telemetría con IA sobre +200 protocolos y +2,000 modelos GPS: detección de anomalías de combustible (Chronos / Granite-TTM), rutas, ETA y elevación (OSRM / Valhalla), mapas hexagonales de ralentí y paradas (Uber H3), transcripción de audios (Whisper) y Copilot por WhatsApp vía MCP. $0 de regalía mensual por vehículo y control total de tu instancia.",
     painPoints: [
       "Desvíos de ruta y uso no autorizado de unidades que detectas días después.",
       "Consumo de combustible que no cuadra y sin datos para saber dónde se pierde.",
@@ -688,16 +746,16 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Monitoreo en Vivo y Reproducción de Rutas",
-        detail: "Posición de cada unidad en tiempo real, historial de recorridos y paradas por día.",
+        title: "Anomalías de combustible y telemetría con IA",
+        detail: "Chronos / Granite-TTM sobre series de tiempo de combustible, con mapas de ralentí y paradas en H3.",
       },
       {
-        title: "Telemetría de Combustible y Corte Remoto",
-        detail: "Sensores OBD-II, nivel de combustible, comportamiento de manejo y paro de motor.",
+        title: "Rutas, ETA y seguridad en ruta",
+        detail: "OSRM / Valhalla para rutas, ETA y elevación; geocercas y alertas operativas por WhatsApp.",
       },
       {
-        title: "Alertas por WhatsApp y Reportes Automáticos",
-        detail: "Desvíos, SOS, excesos de velocidad y desconexión notificados al instante.",
+        title: "Copilot por WhatsApp (MCP) y notas de voz",
+        detail: "Consulta tu flota por WhatsApp conectado vía MCP y transcribe audios con Whisper.",
       },
     ],
     pilotOffer:
@@ -707,51 +765,52 @@ export const NICHES: Record<string, NicheConfig> = {
     setupPrice: 14500,
     monthlyPrice: 4900,
     planDetail:
-      "Plataforma de monitoreo, geocercas, telemetría, alertas por WhatsApp y reportes para tu flotilla. Sin regalía por unidad.",
-    perUnitNote: "$0 de regalía por unidad",
-    whiteLabel: { setup: 32000, monthly: 8000 },
-    aiModules: [
-      { name: "Detección de anomalías de combustible", tech: "Chronos / Granite-TTM" },
-      { name: "Copilot por WhatsApp", tech: "MCP" },
-      { name: "Rutas, ETA y zonas de riesgo", tech: "OSRM / Valhalla" },
-      { name: "Mapas de calor", tech: "H3" },
-    ],
+      "Desde Flota Directa: conexión de equipos compatibles, geocercas, alertas por WhatsApp, mapas H3 y rutas/ETA. $0 de regalía por vehículo.",
+    perUnitNote: "$0 de regalía por vehículo",
+    aiModules: GPS_AI_MODULES,
+    packages: [PKG_GPS_DIRECT, PKG_GPS_AI, PKG_GPS_WL],
+    bonuses: GPS_BONUSES,
     guaranteeName: GUARANTEE_NAME,
-    guaranteeText: guaranteeText("el reporte de posición y las alertas por WhatsApp de tus unidades"),
+    guaranteeText: GPS_GUARANTEE_TEXT,
     transferredProof:
       "Aplicamos a tu flotilla el mismo enfoque de reducción de variación de los procesos industriales: establecemos la línea base de kilómetros, horas de motor y eventos fuera de ruta, y medimos el cambio durante el piloto.",
     faqs: [
-      priceFaq(14500, 4900, "$0 de regalía por unidad", { setup: 32000, monthly: 8000 }),
+      packagesFaq(
+        [PKG_GPS_DIRECT, PKG_GPS_AI, PKG_GPS_WL],
+        DEPOSIT_AMOUNT,
+        "depósito de compromiso",
+        GPS_PRICE_CONDITION
+      ),
       CFDI_FAQ,
       {
         question: "¿Funciona con los GPS que ya tengo instalados?",
         answer:
-          "La plataforma es compatible con más de 2,000 modelos, incluyendo Teltonika, Queclink, Coban, Concox y Suntech. En el diagnóstico confirmamos el modelo de tus equipos.",
+          "La plataforma es compatible con más de 200 protocolos y más de 2,000 modelos, incluyendo Teltonika, Queclink, Coban, Concox y Suntech. En el diagnóstico confirmamos el modelo de tus equipos y que cuenten con SIM y datos activos.",
       },
       {
-        question: "¿Quién recibe las alertas?",
+        question: "¿Quién recibe las alertas y qué es el Copilot?",
         answer:
-          "Las personas que definas: operaciones, supervisión o dueños. Cada alerta llega por WhatsApp con la unidad, el evento y la ubicación.",
+          "Las personas que definas: operaciones, supervisión o dueños. Las alertas salen por WhatsApp mediante Evolution API / WPPConnect (recomendamos un número dedicado) y el Copilot te permite consultar tu flota por WhatsApp, por texto o audio.",
       },
     ],
     depositAmount: DEPOSIT_AMOUNT,
-    depositCreditedToSetup: false,
+    depositCreditedToSetup: true,
     primaryCta: "whatsapp",
     painCost: {
       amount: "≈ $30,000 MXN/mes en diésel no contabilizado",
       basis: "en una flotilla de 20 unidades",
     },
-    cardHook: "1 minuto: alerta de ordeña de combustible o desvío de ruta",
+    cardHook: "$0 de regalía por vehículo: anomalías de combustible y rutas bajo control",
     beforeAfter: {
       before: [
         "Los desvíos y paradas no autorizadas se descubren días después.",
-        "El consumo de combustible no tiene dato por unidad.",
-        "Los reportes de operación se arman a mano.",
+        "El combustible se pierde sin una alerta que lo señale.",
+        "Para saber dónde va una unidad hay que llamar al operador.",
       ],
       after: [
-        "Alerta por WhatsApp al salir de una geocerca o detenerse fuera de ruta.",
-        "Telemetría OBD-II y nivel de combustible por unidad.",
-        "Reportes automáticos de kilómetros, paradas y horas de motor.",
+        "Geocercas y alertas operativas por WhatsApp al momento.",
+        "Detección de anomalías de combustible con series de tiempo.",
+        "Copilot por WhatsApp: consultas tu flota por texto o audio.",
       ],
     },
   },
@@ -760,9 +819,9 @@ export const NICHES: Record<string, NicheConfig> = {
     shortName: "Plataforma de Rastreo GPS Marca Blanca para Distribuidores",
     badge: "Para distribuidores GPS · Monitoreo Satelital y Flotas",
     headline:
-      "Opera tu propia plataforma de rastreo GPS marca blanca sin pagar regalías mensuales por vehículo",
+      "Opera tu propia plataforma de rastreo GPS marca blanca con IA y alertas por WhatsApp — sin pagar regalías por vehículo",
     subheadline:
-      "Monitoreo en tiempo real compatible con más de 2,000 modelos GPS, corte de motor remoto, geocercas inteligentes, reproducción de rutas y alertas por WhatsApp.",
+      "Resultado: una plataforma con tu marca, con IA y alertas por WhatsApp, y un margen que no se erosiona con regalías por vehículo. Implementación Done-For-You en 7 días de un Sistema de Control de Combustible, Seguridad en Ruta y Telemetría con IA sobre +200 protocolos y +2,000 modelos GPS: detección de anomalías de combustible (Chronos / Granite-TTM), rutas, ETA y elevación (OSRM / Valhalla), mapas hexagonales de ralentí y paradas (Uber H3), transcripción de audios (Whisper) y Copilot por WhatsApp vía MCP. $0 de regalía mensual por vehículo y control total de tu instancia.",
     painPoints: [
       "Cuotas mensuales por unidad que reducen tu margen cada vez que sumas un cliente flotillero.",
       "Dependencia de un solo fabricante de hardware o plataformas lentas y obsoletas.",
@@ -770,16 +829,16 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Compatible con +2,000 Equipos GPS",
-        detail: "Conecta Teltonika, Queclink, Coban, Concox, Suntech y más en un mismo servidor.",
+        title: "Instancia marca blanca con subcuentas de clientes",
+        detail: "Tu dominio e identidad, subcuentas de clientes y migración controlada por lotes, sobre +200 protocolos y +2,000 modelos GPS.",
       },
       {
-        title: "Geocercas, Telemetría y Corte Remoto",
-        detail: "Control de combustible, sensores OBD-II, paro de motor y reproducción histórica.",
+        title: "Combustible, rutas y mapas con IA",
+        detail: "Chronos / Granite-TTM para combustible, OSRM / Valhalla para rutas y ETA, y Uber H3 para ralentí y paradas.",
       },
       {
-        title: "Portal y App Móvil Marca Blanca",
-        detail: "Tu propio logotipo, dominio, subcuentas de clientes y alertas automáticas.",
+        title: "Alertas y Copilot por WhatsApp (MCP)",
+        detail: "Evolution API / WPPConnect para alertas, Copilot vía MCP y transcripción de audios con Whisper.",
       },
     ],
     pilotOffer:
@@ -789,41 +848,42 @@ export const NICHES: Record<string, NicheConfig> = {
     setupPrice: 32000,
     monthlyPrice: 8000,
     planDetail:
-      "Plataforma marca blanca multi-cuenta con tu dominio, portal, app móvil y subcuentas de clientes. Sin regalía por vehículo.",
+      "Plataforma marca blanca con tu dominio e identidad, subcuentas de clientes y migración por lotes. $0 de regalía mensual por vehículo.",
     perUnitNote: "$0 de regalía por vehículo",
-    aiModules: [
-      { name: "Marca blanca multi-cuenta" },
-      { name: "Compatibilidad con +2,000 modelos GPS" },
-      { name: "Análisis de combustible" },
-      { name: "Rutas y alertas" },
-      { name: "Copilot por WhatsApp", tech: "MCP" },
-    ],
+    aiModules: GPS_AI_MODULES,
+    packages: [{ ...PKG_GPS_WL, featured: true }, PKG_GPS_DIRECT, PKG_GPS_AI],
+    bonuses: GPS_BONUSES,
     guaranteeName: GUARANTEE_NAME,
-    guaranteeText: guaranteeText("la plataforma con tu marca reportando tus unidades de prueba"),
+    guaranteeText: GPS_GUARANTEE_TEXT,
     transferredProof:
       "Diseñamos la migración como un proyecto de mejora con control de riesgos: inventario de equipos por modelo, plan de corte por lotes y verificación de reporte de cada unidad antes de mover a tus clientes.",
     faqs: [
-      priceFaq(32000, 8000, "$0 de regalía por vehículo"),
+      packagesFaq(
+        [{ ...PKG_GPS_WL, featured: true }, PKG_GPS_DIRECT, PKG_GPS_AI],
+        DEPOSIT_AMOUNT,
+        "depósito de compromiso",
+        GPS_PRICE_CONDITION
+      ),
       CFDI_FAQ,
       {
         question: "¿Mis clientes verán su marca o la de ustedes?",
         answer:
-          "Solo la tuya: logotipo, colores, dominio y app móvil a tu nombre. Tus clientes no ven la marca Digital Force Lab.",
+          "Solo la tuya: logotipo, colores, dominio e identidad. Tus clientes no ven la marca Digital Force Lab.",
       },
       {
         question: "¿Puedo migrar unidades sin dejar a mis clientes sin servicio?",
         answer:
-          "Sí. La migración se hace por lotes empezando con unidades de prueba, y cada lote se valida antes de mover el siguiente.",
+          "Sí. La migración se hace por lotes empezando con unidades de prueba, y cada lote se valida antes de mover el siguiente. También puedes ofrecer a flotillas directas los paquetes Flota Directa y Telemetría IA.",
       },
     ],
     depositAmount: DEPOSIT_AMOUNT,
-    depositCreditedToSetup: false,
+    depositCreditedToSetup: true,
     primaryCta: "cal",
     painCost: {
       amount: "≈ $24,000 MXN/mes en regalías de plataforma",
       basis: "con 300 unidades a $80 por unidad al mes",
     },
-    cardHook: "+2,000 modelos GPS compatibles, $0 de regalía por vehículo",
+    cardHook: "+2,000 modelos GPS y $0 de regalía por vehículo: marca blanca con IA",
     beforeAfter: {
       before: [
         "Pagas regalía mensual por cada vehículo que das de alta.",
@@ -831,9 +891,9 @@ export const NICHES: Record<string, NicheConfig> = {
         "Tus clientes ven la marca de otro proveedor.",
       ],
       after: [
-        "$0 de regalía por vehículo en tu propia plataforma.",
-        "Más de 2,000 modelos de GPS en un mismo servidor.",
-        "Portal y app con tu logotipo, dominio y subcuentas de clientes.",
+        "$0 de regalía mensual por vehículo en tu propia instancia.",
+        "+200 protocolos y +2,000 modelos de GPS en un mismo servidor.",
+        "Dominio, identidad y subcuentas de clientes, con alertas y Copilot por WhatsApp.",
       ],
     },
   },

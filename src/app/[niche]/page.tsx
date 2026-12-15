@@ -202,7 +202,9 @@ function PackagesBlock({
     <>
       <div className="mt-10 grid gap-3 lg:grid-cols-3">
         {packages.map((pkg, i) => {
-          const featured = i === 1;
+          const featured = packages.some((p) => p.featured)
+            ? Boolean(pkg.featured)
+            : i === 1;
           return (
             <article
               key={pkg.id}
@@ -694,7 +696,7 @@ export default async function NicheLandingPage({
             <Eyebrow index="06">Inversión</Eyebrow>
             <h2 id="pricing" className={h2Class}>
               {data.packages
-                ? "Elige tu paquete: precio transparente, sin rentas por usuario"
+                ? `Elige tu paquete: precio transparente, ${data.perUnitNote}`
                 : "Precio transparente, desde el primer día"}
             </h2>
             {data.packages ? (
