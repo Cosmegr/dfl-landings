@@ -20,6 +20,8 @@ export interface PricePackage {
 export interface NicheConfig {
   slug: string;
   shortName: string;
+  /** Qué es el producto, en una línea de resultado de negocio. */
+  descriptor: string;
   badge: string;
   headline: string;
   subheadline: string;
@@ -138,11 +140,11 @@ const PACKAGES_CRM: PricePackage[] = [
     seatsNote: "Hasta 10 asientos incluidos · $0 por usuario extra",
     idealFor: "Clínicas, despachos, inmobiliarias y negocios con alto flujo en WhatsApp.",
     features: [
-      "Inbox unificado en 3 paneles",
-      "Agentes de IA 24/7 con tu base de conocimiento (RAG)",
-      "Notas de voz (Whisper) y comprobantes por foto (Qwen2.5-VL)",
-      "Follow-up adaptativo y radar de riesgo",
-      "Implementación Done-For-You en 7 días",
+      "Bandeja unificada de WhatsApp en 3 paneles",
+      "Agentes de IA 24/7 con tu información real",
+      "Notas de voz y comprobantes por foto",
+      "Seguimiento adaptativo y radar de riesgo",
+      "Implementación llave en mano en 7 días",
     ],
   },
   {
@@ -154,9 +156,9 @@ const PACKAGES_CRM: PricePackage[] = [
     idealFor: "Equipos comerciales que quieren automatizar investigación y confirmaciones.",
     features: [
       "Todo lo del paquete Core",
-      "Agente investigador de prospectos (browser-use)",
-      "Confirmación y seguimiento por voz (LiveKit)",
-      "Conectores MCP",
+      "Investigación automática de prospectos",
+      "Confirmación y seguimiento por voz",
+      "Conexión con tus herramientas internas",
       "Tablero de métricas y riesgo afinado en operación real",
     ],
   },
@@ -168,8 +170,8 @@ const PACKAGES_CRM: PricePackage[] = [
     monthly: 9900,
     idealFor: "Agencias y revendedores que operan el CRM para varios clientes.",
     features: [
-      "Instancia multi-tenant con marca propia",
-      "Aislamiento RLS por organización",
+      "Una instancia para varios clientes, con marca propia",
+      "Datos aislados por organización",
       "Control de costos por organización",
     ],
   },
@@ -188,7 +190,7 @@ const PACKAGES_RESTAURANTES: PricePackage[] = [
       "Pedido QR colaborativo en mesa",
       "POS y comandas térmicas a cocina y barra",
       "Lealtad y puntos",
-      "Captura asistida de carta e insumos (Qwen2.5-VL)",
+      "Captura asistida de carta e insumos por foto",
       "$0 de comisión por pedido",
     ],
   },
@@ -202,9 +204,9 @@ const PACKAGES_RESTAURANTES: PricePackage[] = [
       "Operaciones con reparto propio que quieren anticipar demanda y automatizar la atención.",
     features: [
       "Todo lo del paquete base",
-      "Rutas para repartidores propios (VROOM)",
-      "Pronóstico de demanda (Statsforecast / Prophet)",
-      "Transcripción de audios y apoyo de voz (Whisper)",
+      "Rutas para repartidores propios",
+      "Pronóstico de demanda",
+      "Transcripción de audios y apoyo de voz",
       "Flujo de facturación CFDI 4.0 por QR",
     ],
   },
@@ -216,7 +218,7 @@ const PACKAGES_RESTAURANTES: PricePackage[] = [
     monthly: 7500,
     idealFor: "Cadenas, franquicias y revendedores con múltiples sedes.",
     features: [
-      "Entorno multi-sucursal / multi-tenant con marca propia",
+      "Entorno para varias sucursales con marca propia",
       "Control independiente por unidad",
       "Esquema para múltiples sedes o revendedores",
     ],
@@ -250,9 +252,9 @@ const PACKAGES_RESIDENCIALES: PricePackage[] = [
       "Conjuntos que quieren automatizar la lectura de placas y auditar rondines y cámaras.",
     features: [
       "Todo lo del paquete Core",
-      "Lectura de placas (YOLO11 + PaddleOCR)",
-      "Auditoría de cámaras y rondines (Frigate)",
-      "Lectura de medidores y evidencias por foto (Qwen2.5-VL), según alcance",
+      "Lectura automática de placas",
+      "Auditoría de cámaras y rondines",
+      "Lectura de medidores y evidencias por foto, según alcance",
     ],
   },
   {
@@ -263,7 +265,7 @@ const PACKAGES_RESIDENCIALES: PricePackage[] = [
     monthly: 8500,
     idealFor: "Administradoras y desarrolladoras que operan varios conjuntos.",
     features: [
-      "Entorno multi-tenant con marca propia",
+      "Entorno para varios conjuntos con marca propia",
       "Administración centralizada de múltiples conjuntos",
       "Esquema escalable sin regalía por lote o departamento",
     ],
@@ -281,11 +283,11 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
     idealFor:
       "Constructoras y despachos que quieren acelerar presupuestos y auditar partidas.",
     features: [
-      "Despliegue Done-For-You en 7 días",
-      "Takeoff desde PDF, CAD y BIM",
-      "Cruce semántico de conceptos (BGE-M3)",
+      "Implementación llave en mano en 7 días",
+      "Cantidades desde planos PDF, CAD y BIM",
+      "Conceptos emparejados con tu catálogo",
       "Auditoría de presupuestos",
-      "Control 4D / 5D",
+      "Control de avance y costos 4D / 5D",
     ],
   },
   {
@@ -298,8 +300,8 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
       "Equipos que licitan con frecuencia y necesitan resguardar sus precios unitarios.",
     features: [
       "Todo lo del paquete Core",
-      "Agentes colaborativos para licitaciones y bases (CrewAI)",
-      "Extracción avanzada (Surya / Docling)",
+      "Agentes de apoyo para licitaciones y bases",
+      "Extracción avanzada de planos y documentos",
       "Esquema híbrido con resguardo local de precios unitarios",
     ],
   },
@@ -312,7 +314,7 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
     idealFor:
       "Desarrolladoras, grupos y consultoras con varias obras o clientes.",
     features: [
-      "Aislamiento multi-tenant por organización o proyecto",
+      "Información aislada por organización o proyecto",
       "Cuotas de cómputo configurables",
       "Control de costos",
       "Marca blanca para múltiples obras o clientes",
@@ -322,12 +324,12 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
 
 const GPS_AI_MODULES: NicheConfig["aiModules"] = [
   { name: "Compatibilidad con +200 protocolos y +2,000 modelos GPS" },
-  { name: "Detección de anomalías de combustible", tech: "Chronos / Granite-TTM" },
-  { name: "Rutas, ETA y elevación", tech: "OSRM / Valhalla" },
-  { name: "Mapas hexagonales de ralentí y paradas", tech: "Uber H3" },
-  { name: "Transcripción de audios", tech: "Whisper" },
-  { name: "Copilot por WhatsApp", tech: "MCP" },
-  { name: "Alertas por WhatsApp", tech: "Evolution API / WPPConnect" },
+  { name: "Detección de caídas anómalas de combustible" },
+  { name: "Rutas y tiempos de llegada" },
+  { name: "Zonas de ralentí y paradas en mapa" },
+  { name: "Audios transcritos automáticamente" },
+  { name: "Consultas de la flota por WhatsApp" },
+  { name: "Alertas operativas por WhatsApp" },
 ];
 
 const PKG_GPS_DIRECT: PricePackage = {
@@ -340,11 +342,11 @@ const PKG_GPS_DIRECT: PricePackage = {
   idealFor:
     "Dueños de flotillas de carga y transporte que quieren control, alertas y rutas.",
   features: [
-    "Despliegue Done-For-You en 7 días",
+    "Implementación llave en mano en 7 días",
     "Conexión de equipos compatibles",
-    "Geocercas y alertas por WhatsApp (Evolution API / WPPConnect)",
-    "Mapas de calor H3",
-    "Rutas y ETA (OSRM / Valhalla)",
+    "Geocercas y alertas por WhatsApp",
+    "Mapas de calor de ralentí y paradas",
+    "Rutas y tiempos de llegada",
   ],
 };
 
@@ -358,9 +360,9 @@ const PKG_GPS_AI: PricePackage = {
     "Flotillas que quieren detectar anomalías de combustible y consultar su operación por WhatsApp.",
   features: [
     "Todo lo de Flota Directa",
-    "Series de tiempo de combustible (Chronos / Granite-TTM)",
-    "Copilot de tráfico en WhatsApp vía MCP",
-    "Transcripción de audios (Whisper)",
+    "Detección de caídas anómalas de combustible",
+    "Copilot de tráfico: consulta tu flota por WhatsApp",
+    "Transcripción de audios",
   ],
 };
 
@@ -388,7 +390,7 @@ const GPS_BONUSES: NonNullable<NicheConfig["bonuses"]> = [
     detail: "Verificamos que tus equipos reporten bien y dejamos definidos geocercas y corredores operativos.",
   },
   {
-    name: "Configuración de alertas WhatsApp y módulos IA/MCP",
+    name: "Configuración de alertas WhatsApp y módulos de IA",
     value: 4000,
     detail: "Activamos alertas, Copilot y los módulos de IA del alcance acordado.",
   },
@@ -408,12 +410,13 @@ const GPS_PRICE_CONDITION =
 export const NICHES: Record<string, NicheConfig> = {
   "crm-ia": {
     slug: "crm-ia",
-    shortName: "CRM Conversacional + IA (DeskcommCRM)",
-    badge: "Para empresas B2B y agencias · Ventas por WhatsApp y API Oficial",
+    shortName: "Cierre24 IA",
+    descriptor: "CRM de ventas por WhatsApp con IA",
+    badge: "Para empresas B2B y agencias · Ventas por WhatsApp",
     headline:
       "El único CRM en WhatsApp que escucha notas de voz, valida comprobantes SPEI por foto, investiga al prospecto y agenda citas 24/7 — con $0 de renta por usuario",
     subheadline:
-      "Resultado: ningún lead se enfría y tu equipo solo atiende prospectos listos para cerrar. Implementación Done-For-You en 7 días, cero fricción operativa para tu equipo y propiedad total de tus datos, sobre Supabase (RLS + pgvector), servidor MCP interno, WAHA Plus / Meta Cloud API y Vercel AI SDK.",
+      "Resultado: ningún lead se enfría y tu equipo solo atiende prospectos listos para cerrar. Implementación llave en mano en 7 días, cero fricción operativa para tu equipo y propiedad total de tus datos, que viven en tu propia instancia conectada a tu WhatsApp.",
     painPoints: [
       "Prospectos que escriben fuera de horario y se pierden por tardar en responder.",
       "Vendedores saturados contestando preguntas repetitivas sin visibilidad de embudo.",
@@ -421,35 +424,35 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Escucha notas de voz y lee comprobantes por foto",
-        detail: "Transcribe audios largos de prospectos (Whisper) y lee comprobantes SPEI, documentos y fotos por chat (Qwen2.5-VL).",
+        title: "Entiende notas de voz y lee comprobantes por foto",
+        detail: "Transcribe los audios largos de tus prospectos y lee comprobantes SPEI, documentos y fotos directamente en el chat.",
       },
       {
-        title: "Responde con tu información real (RAG con re-ranking)",
-        detail: "BGE-M3 + bge-reranker-v2-m3 para contestar con base en tus precios y políticas reales, y escalar a un humano cuando no las tiene.",
+        title: "Responde con tu información real, sin inventar",
+        detail: "Contesta con tus precios y políticas reales y pasa la conversación a una persona cuando no tiene la respuesta.",
       },
       {
-        title: "Investiga, da seguimiento y agenda 24/7",
-        detail: "Agente investigador de prospectos (browser-use), confirmación por voz (LiveKit), follow-up adaptativo y radar de riesgo.",
+        title: "Investiga prospectos, da seguimiento y agenda 24/7",
+        detail: "Investiga al prospecto antes de llamarle, confirma por voz, retoma conversaciones enfriadas y alerta oportunidades en riesgo.",
       },
     ],
     pilotOffer:
       "Programa Caso de Estudio: 3 lugares este mes con implementación llave en mano.",
     whatsappPrefill:
-      "Hola Sofía, vengo de la página de CRM con IA y quiero información sobre el piloto.",
+      "Hola Sofía, vengo de la página de Cierre24 IA y quiero información sobre la implementación.",
     setupPrice: 14500,
     monthlyPrice: 4900,
     planDetail:
-      "Desde el paquete Core B2B: sistema operativo llave en mano con hasta 10 asientos incluidos y $0 por usuario extra.",
+      "Desde el paquete Core B2B: sistema llave en mano con hasta 10 asientos incluidos y $0 por usuario extra.",
     perUnitNote: "$0 por usuario extra",
     aiModules: [
-      { name: "Transcripción de notas de voz", tech: "Whisper" },
-      { name: "Lectura de comprobantes SPEI y documentos por foto", tech: "Qwen2.5-VL" },
-      { name: "RAG con re-ranking", tech: "BGE-M3 + bge-reranker-v2-m3" },
-      { name: "Agente investigador de prospectos", tech: "browser-use" },
-      { name: "Confirmación y seguimiento por voz", tech: "LiveKit" },
-      { name: "Follow-up adaptativo y radar de riesgo" },
-      { name: "Conectores y servidor MCP interno", tech: "MCP" },
+      { name: "Notas de voz transcritas al instante" },
+      { name: "Comprobantes SPEI y documentos leídos por foto" },
+      { name: "Respuestas con tu información real" },
+      { name: "Investigación automática de prospectos" },
+      { name: "Confirmación y seguimiento por voz" },
+      { name: "Seguimiento adaptativo y radar de riesgo" },
+      { name: "Conexión con tus herramientas internas" },
     ],
     packages: PACKAGES_CRM,
     bonuses: [
@@ -483,14 +486,14 @@ export const NICHES: Record<string, NicheConfig> = {
       ),
       CFDI_FAQ,
       {
-        question: "¿Usan la API oficial de WhatsApp o puedo conservar mi número actual?",
+        question: "¿Puedo conservar mi número de WhatsApp actual?",
         answer:
-          "Podemos conectarte por Meta Cloud API (la vía oficial, recomendada para operación a escala) o por WAHA Plus. En el diagnóstico definimos cuál conviene según tu volumen y te acompañamos en la conexión de tu número para no perder el historial operativo.",
+          "Sí. En el diagnóstico definimos la forma de conectar tu número según tu volumen; para operación a escala recomendamos la conexión oficial de WhatsApp Business. Te acompañamos para no perder el historial operativo.",
       },
       {
         question: "¿La IA puede responder algo incorrecto a un cliente?",
         answer:
-          "La IA responde con tu base de conocimiento y escala a una persona cuando la pregunta sale de ese alcance. Desde el inbox ves cada intervención y puedes tomar la conversación en cualquier momento. Además, incluimos una auditoría de tu base de conocimiento antes de operar.",
+          "La IA responde con tu información real y pasa la conversación a una persona cuando la pregunta sale de ese alcance. Desde la bandeja ves cada intervención y puedes tomar la conversación en cualquier momento. Además, incluimos una auditoría de tu base de conocimiento antes de operar.",
       },
     ],
     depositAmount: 4500,
@@ -517,12 +520,13 @@ export const NICHES: Record<string, NicheConfig> = {
   },
   restaurantes: {
     slug: "restaurantes",
-    shortName: "Pedidos QR, POS y Cocina para Restaurantes",
+    shortName: "MesaDirecta POS",
+    descriptor: "Pedidos QR, POS y cocina sin comisiones",
     badge: "Para restaurantes y cafeterías · Operación Gastronómica Omnicanal",
     headline:
       "Recupera el 30% de comisión de las apps, automatiza pedidos con IA y entrega facturas CFDI 4.0 con un escaneo QR",
     subheadline:
-      "Resultado: un canal propio que frena las comisiones y ordena tu salón y tu cocina. Implementación Done-For-You en 7 días: pedidos QR colaborativos en mesa, POS, comandas térmicas y canal propio sin comisión por pedido, con visión (Qwen2.5-VL) para tu carta y tus facturas de insumos, pronóstico de demanda (Statsforecast / Prophet), rutas de reparto (VROOM) y voz (Whisper + Kokoro-82M / F5-TTS / Parler-TTS). La instancia es tuya.",
+      "Resultado: un canal propio que frena las comisiones y ordena tu salón y tu cocina. Implementación llave en mano en 7 días: pedidos QR colaborativos en mesa, POS, comandas térmicas y canal propio sin comisión por pedido, con lectura de tu carta y tus facturas de insumos por foto, pronóstico de demanda, rutas de reparto propio y atención por voz y audio. La instancia es tuya.",
     painPoints: [
       "Meseros saturados en horas pico que retrasan comandas y el cierre de cuenta.",
       "Errores de captura entre salón y cocina que generan mermas y quejas.",
@@ -535,17 +539,17 @@ export const NICHES: Record<string, NicheConfig> = {
       },
       {
         title: "Carta y facturas por foto, con autofacturación CFDI 4.0 por QR",
-        detail: "Qwen2.5-VL digitaliza tu carta y tus facturas de insumos; el comensal factura escaneando un QR.",
+        detail: "Lee tu carta y tus facturas de insumos desde una foto; el comensal factura escaneando un QR.",
       },
       {
-        title: "Pronóstico, rutas y voz con IA",
-        detail: "Statsforecast / Prophet para demanda, VROOM para reparto propio y Whisper + Kokoro-82M / F5-TTS / Parler-TTS para atención por audio.",
+        title: "Pronóstico de demanda, rutas de reparto y atención por voz",
+        detail: "Anticipa cuánto vas a vender, optimiza las rutas de tu reparto propio y atiende por audio y voz.",
       },
     ],
     pilotOffer:
       "Programa Caso de Estudio: 3 restaurantes piloto este mes con configuración completa.",
     whatsappPrefill:
-      "Hola Sofía, vengo de la página para Restaurantes y me interesa conocer el piloto.",
+      "Hola Sofía, vengo de la página de MesaDirecta POS y me interesa conocer la implementación.",
     setupPrice: 12000,
     monthlyPrice: 4500,
     planDetail:
@@ -553,11 +557,11 @@ export const NICHES: Record<string, NicheConfig> = {
     perUnitNote: "0% de comisión por pedido",
     aiModules: [
       { name: "Pedidos QR colaborativos, POS y comandas térmicas" },
-      { name: "Digitalización de carta y facturas de insumos por foto", tech: "Qwen2.5-VL" },
+      { name: "Carta y facturas de insumos leídas por foto" },
       { name: "Autofacturación CFDI 4.0 por QR" },
-      { name: "Pronóstico de demanda", tech: "Statsforecast / Prophet" },
-      { name: "Optimización de rutas de reparto propio", tech: "VROOM" },
-      { name: "Comprensión y atención por audio y voz", tech: "Whisper + Kokoro-82M / F5-TTS / Parler-TTS" },
+      { name: "Pronóstico de demanda" },
+      { name: "Rutas optimizadas para reparto propio" },
+      { name: "Atención por audio y voz" },
     ],
     packages: PACKAGES_RESTAURANTES,
     bonuses: [
@@ -618,19 +622,20 @@ export const NICHES: Record<string, NicheConfig> = {
       ],
       after: [
         "Canal propio con $0 de comisión por pedido, en mesa, mostrador y domicilio.",
-        "Carta y facturas por foto (Qwen2.5-VL) y autofacturación CFDI 4.0 por QR.",
+        "Carta y facturas por foto y autofacturación CFDI 4.0 por QR.",
         "Pronóstico de demanda y rutas optimizadas para tu reparto propio.",
       ],
     },
   },
   construccion: {
     slug: "construccion",
-    shortName: "Presupuestos de Obra, BIM y Costos con IA",
+    shortName: "ObraCálculo 5D",
+    descriptor: "Presupuestos y control de obra con IA",
     badge: "Para constructoras y despachos · Ingeniería de Costos 4D / 5D",
     headline:
       "De planos PDF/BIM y bases de licitación a presupuesto y explosión de insumos con control local — sin licencias por usuario",
     subheadline:
-      "Resultado: presupuestos más rápidos y auditados, sin que el costo crezca con cada ingeniero. Implementación Done-For-You en 7 días de un Sistema de Ingeniería de Costos, Takeoff y Licitaciones Multi-Proyecto: extracción asistida desde PDF/CAD/BIM (Surya, Docling, PaddleOCR, YOLOv11, IfcOpenShell / ThatOpen), cruce semántico de conceptos (BGE-M3 + Qdrant/LanceDB), agentes de apoyo para licitaciones (CrewAI), control 4D/5D, aislamiento multi-tenant por organización y opción híbrida para mantener precios unitarios en entorno local o privado. Sin licencias por asiento.",
+      "Resultado: presupuestos más rápidos y auditados, sin que el costo crezca con cada ingeniero. Implementación llave en mano en 7 días de un sistema de costos, cantidades y licitaciones multi-proyecto: saca cantidades desde planos PDF, CAD y BIM, empareja tus conceptos con tu catálogo, apoya tus licitaciones, controla avance y costos de obra (4D/5D), aísla la información de cada organización y te deja mantener tus precios unitarios en entorno local o híbrido. Sin licencias por asiento.",
     painPoints: [
       "Semanas invertidas cuantificando volúmenes y áreas a mano desde planos PDF o DWG.",
       "Presupuestos con partidas duplicadas, precios en cero o sobrecostos detectados tarde.",
@@ -638,35 +643,35 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "De planos, tablas y documentos a cantidades, con auditoría BIM",
-        detail: "Surya, Docling, PaddleOCR y YOLOv11 sobre PDF y CAD; IfcOpenShell / ThatOpen para auditar BIM/IFC.",
+        title: "De planos, tablas y documentos a cantidades, con revisión de modelos BIM",
+        detail: "Extrae cantidades desde PDF y CAD, y revisa modelos BIM/IFC para detectar inconsistencias.",
       },
       {
-        title: "Cruce semántico y auditoría de presupuestos",
-        detail: "BGE-M3 + Qdrant/LanceDB para emparejar conceptos y detectar faltantes, duplicados y precios en cero.",
+        title: "Conceptos emparejados y presupuestos auditados",
+        detail: "Empareja tus conceptos con tu catálogo y detecta faltantes, duplicados y precios en cero.",
       },
       {
-        title: "Licitaciones con agentes, control 4D/5D y resguardo local",
-        detail: "CrewAI para apoyo en licitaciones, control 4D/5D, aislamiento multi-tenant y precios unitarios en entorno local o híbrido.",
+        title: "Licitaciones apoyadas por IA, control de obra y precios protegidos",
+        detail: "Agentes que apoyan tus licitaciones, control de avance y costos 4D/5D, y precios unitarios resguardados en entorno local o híbrido.",
       },
     ],
     pilotOffer:
       "Piloto Constructoras: Diagnóstico de flujo de presupuestos e implementación inicial.",
     whatsappPrefill:
-      "Hola Sofía, vengo de la página de Construcción y Costos y quiero agendar un diagnóstico.",
+      "Hola Sofía, vengo de la página de ObraCálculo 5D y quiero agendar un diagnóstico.",
     setupPrice: 18500,
     monthlyPrice: 6900,
     planDetail:
-      "Desde el paquete Implementación Core Obra & Costos: takeoff desde PDF/CAD/BIM, cruce semántico, auditoría de presupuestos y control 4D/5D. $0 de licencia por asiento según cuotas del plan.",
+      "Desde el paquete Core Obra & Costos: cantidades desde PDF/CAD/BIM, conceptos emparejados, auditoría de presupuestos y control 4D/5D. $0 de licencia por asiento según cuotas del plan.",
     perUnitNote: "$0 de licencia por asiento",
     aiModules: [
-      { name: "Extracción de planos, tablas y documentos", tech: "Surya · Docling · PaddleOCR · YOLOv11" },
-      { name: "Auditoría BIM / IFC", tech: "IfcOpenShell / ThatOpen" },
-      { name: "Cruce semántico de conceptos", tech: "BGE-M3 + Qdrant / LanceDB" },
+      { name: "Cantidades extraídas de planos, tablas y documentos" },
+      { name: "Revisión de modelos BIM / IFC" },
+      { name: "Conceptos emparejados con tu catálogo" },
       { name: "Auditoría de presupuestos: faltantes, duplicados y precios en cero" },
-      { name: "Agentes colaborativos para licitaciones", tech: "CrewAI" },
-      { name: "Control 4D / 5D y aislamiento multi-tenant" },
-      { name: "Resguardo local / híbrido de precios unitarios" },
+      { name: "Agentes de apoyo para licitaciones" },
+      { name: "Control de avance y costos 4D / 5D" },
+      { name: "Resguardo local o híbrido de precios unitarios" },
     ],
     packages: PACKAGES_CONSTRUCCION,
     bonuses: [
@@ -676,7 +681,7 @@ export const NICHES: Record<string, NicheConfig> = {
         detail: "Importamos tu catálogo de conceptos e insumos y dejamos configuradas las reglas de auditoría.",
       },
       {
-        name: "Configuración de flujo takeoff / licitación",
+        name: "Configuración de flujo de cuantificación y licitación",
         value: 4000,
         detail: "Ajustamos el flujo de cuantificación y de licitación a la forma en que trabaja tu equipo.",
       },
@@ -725,20 +730,21 @@ export const NICHES: Record<string, NicheConfig> = {
         "Licitaciones armadas a mano y precios unitarios dispersos en archivos sueltos.",
       ],
       after: [
-        "Extracción asistida desde PDF, CAD y BIM/IFC.",
-        "Cruce semántico de conceptos y auditoría de faltantes, duplicados y precios en cero.",
-        "Agentes de apoyo para licitaciones y precios unitarios en entorno local o híbrido.",
+        "Cantidades extraídas desde PDF, CAD y BIM/IFC.",
+        "Conceptos emparejados y presupuesto auditado: faltantes, duplicados y precios en cero.",
+        "Apoyo de IA en licitaciones y precios unitarios en entorno local o híbrido.",
       ],
     },
   },
   "gps-flotas": {
     slug: "gps-flotas",
-    shortName: "Rastreo GPS y Telemetría para Flotillas",
+    shortName: "RutaSegura Flotas",
+    descriptor: "Control de combustible y rutas para flotillas",
     badge: "Para flotillas de 15+ unidades · Control de Flotilla Propia",
     headline:
       "Detecta anomalías de combustible, controla rutas y consulta tu flota por WhatsApp — sin regalías mensuales por vehículo",
     subheadline:
-      "Resultado: menos combustible perdido, rutas bajo control y tu flota a una pregunta de distancia en WhatsApp. Implementación Done-For-You en 7 días de un Sistema de Control de Combustible, Seguridad en Ruta y Telemetría con IA sobre +200 protocolos y +2,000 modelos GPS: detección de anomalías de combustible (Chronos / Granite-TTM), rutas, ETA y elevación (OSRM / Valhalla), mapas hexagonales de ralentí y paradas (Uber H3), transcripción de audios (Whisper) y Copilot por WhatsApp vía MCP. $0 de regalía mensual por vehículo y control total de tu instancia.",
+      "Resultado: menos combustible perdido, rutas bajo control y tu flota a una pregunta de distancia en WhatsApp. Implementación llave en mano en 7 días de un sistema de control de combustible, seguridad en ruta y telemetría con IA, compatible con +200 protocolos y +2,000 modelos GPS: detecta caídas anómalas de combustible, vigila rutas y tiempos de llegada, ubica zonas de ralentí y paradas, escucha audios y te deja consultar tu flota por WhatsApp. $0 de regalía mensual por vehículo y control total de tu instancia.",
     painPoints: [
       "Desvíos de ruta y uso no autorizado de unidades que detectas días después.",
       "Consumo de combustible que no cuadra y sin datos para saber dónde se pierde.",
@@ -746,26 +752,26 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Anomalías de combustible y telemetría con IA",
-        detail: "Chronos / Granite-TTM sobre series de tiempo de combustible, con mapas de ralentí y paradas en H3.",
+        title: "Caídas anómalas de combustible y telemetría con IA",
+        detail: "Detecta lecturas de combustible fuera de lo normal y marca en un mapa las zonas de ralentí y paradas.",
       },
       {
-        title: "Rutas, ETA y seguridad en ruta",
-        detail: "OSRM / Valhalla para rutas, ETA y elevación; geocercas y alertas operativas por WhatsApp.",
+        title: "Rutas, tiempos de llegada y seguridad en ruta",
+        detail: "Vigila rutas y tiempos de llegada, con geocercas y alertas operativas por WhatsApp.",
       },
       {
-        title: "Copilot por WhatsApp (MCP) y notas de voz",
-        detail: "Consulta tu flota por WhatsApp conectado vía MCP y transcribe audios con Whisper.",
+        title: "Consulta tu flota por WhatsApp, por texto o audio",
+        detail: "Pregunta dónde va cada unidad desde WhatsApp; las notas de voz se transcriben solas.",
       },
     ],
     pilotOffer:
       "Piloto Flotillas: Unidades de prueba operando en 15 días, con depósito 100% reembolsable.",
     whatsappPrefill:
-      "Hola Sofía, vengo de la página de Rastreo de Flotillas y quiero información sobre el piloto.",
+      "Hola Sofía, vengo de la página de RutaSegura Flotas y quiero información sobre la implementación.",
     setupPrice: 14500,
     monthlyPrice: 4900,
     planDetail:
-      "Desde Flota Directa: conexión de equipos compatibles, geocercas, alertas por WhatsApp, mapas H3 y rutas/ETA. $0 de regalía por vehículo.",
+      "Desde Flota Directa: conexión de equipos compatibles, geocercas, alertas por WhatsApp, mapas de ralentí y rutas con tiempos de llegada. $0 de regalía por vehículo.",
     perUnitNote: "$0 de regalía por vehículo",
     aiModules: GPS_AI_MODULES,
     packages: [PKG_GPS_DIRECT, PKG_GPS_AI, PKG_GPS_WL],
@@ -790,7 +796,7 @@ export const NICHES: Record<string, NicheConfig> = {
       {
         question: "¿Quién recibe las alertas y qué es el Copilot?",
         answer:
-          "Las personas que definas: operaciones, supervisión o dueños. Las alertas salen por WhatsApp mediante Evolution API / WPPConnect (recomendamos un número dedicado) y el Copilot te permite consultar tu flota por WhatsApp, por texto o audio.",
+          "Las personas que definas: operaciones, supervisión o dueños. Las alertas salen por WhatsApp (recomendamos un número dedicado y definimos límites de envío en el diagnóstico) y puedes consultar tu flota por WhatsApp, por texto o audio.",
       },
     ],
     depositAmount: DEPOSIT_AMOUNT,
@@ -809,19 +815,20 @@ export const NICHES: Record<string, NicheConfig> = {
       ],
       after: [
         "Geocercas y alertas operativas por WhatsApp al momento.",
-        "Detección de anomalías de combustible con series de tiempo.",
-        "Copilot por WhatsApp: consultas tu flota por texto o audio.",
+        "Detección de caídas anómalas de combustible.",
+        "Consultas de tu flota por WhatsApp, por texto o audio.",
       ],
     },
   },
   "distribuidores-gps": {
     slug: "distribuidores-gps",
-    shortName: "Plataforma de Rastreo GPS Marca Blanca para Distribuidores",
+    shortName: "FlotaMarca Pro",
+    descriptor: "Plataforma GPS con tu marca",
     badge: "Para distribuidores GPS · Monitoreo Satelital y Flotas",
     headline:
       "Opera tu propia plataforma de rastreo GPS marca blanca con IA y alertas por WhatsApp — sin pagar regalías por vehículo",
     subheadline:
-      "Resultado: una plataforma con tu marca, con IA y alertas por WhatsApp, y un margen que no se erosiona con regalías por vehículo. Implementación Done-For-You en 7 días de un Sistema de Control de Combustible, Seguridad en Ruta y Telemetría con IA sobre +200 protocolos y +2,000 modelos GPS: detección de anomalías de combustible (Chronos / Granite-TTM), rutas, ETA y elevación (OSRM / Valhalla), mapas hexagonales de ralentí y paradas (Uber H3), transcripción de audios (Whisper) y Copilot por WhatsApp vía MCP. $0 de regalía mensual por vehículo y control total de tu instancia.",
+      "Resultado: una plataforma con tu marca, con IA y alertas por WhatsApp, y un margen que no se erosiona con regalías por vehículo. Implementación llave en mano en 7 días, compatible con +200 protocolos y +2,000 modelos GPS: dominio e identidad propios, subcuentas para tus clientes, detección de caídas anómalas de combustible, rutas y tiempos de llegada, zonas de ralentí y paradas, audios transcritos y consultas por WhatsApp. $0 de regalía mensual por vehículo y control total de tu instancia.",
     painPoints: [
       "Cuotas mensuales por unidad que reducen tu margen cada vez que sumas un cliente flotillero.",
       "Dependencia de un solo fabricante de hardware o plataformas lentas y obsoletas.",
@@ -829,26 +836,26 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Instancia marca blanca con subcuentas de clientes",
-        detail: "Tu dominio e identidad, subcuentas de clientes y migración controlada por lotes, sobre +200 protocolos y +2,000 modelos GPS.",
+        title: "Plataforma con tu marca, dominio y subcuentas de clientes",
+        detail: "Tu identidad, subcuentas para cada cliente y migración controlada por lotes, compatible con +2,000 equipos GPS.",
       },
       {
         title: "Combustible, rutas y mapas con IA",
-        detail: "Chronos / Granite-TTM para combustible, OSRM / Valhalla para rutas y ETA, y Uber H3 para ralentí y paradas.",
+        detail: "Detecta caídas anómalas de combustible, vigila rutas y tiempos de llegada y ubica zonas de ralentí y paradas.",
       },
       {
-        title: "Alertas y Copilot por WhatsApp (MCP)",
-        detail: "Evolution API / WPPConnect para alertas, Copilot vía MCP y transcripción de audios con Whisper.",
+        title: "Alertas y consultas por WhatsApp",
+        detail: "Alertas operativas por WhatsApp, consultas de la flota por texto o audio y transcripción de audios.",
       },
     ],
     pilotOffer:
       "Piloto Flotas: Migración de unidades de prueba operando en 15 días, con depósito 100% reembolsable.",
     whatsappPrefill:
-      "Hola Sofía, vengo de la página para Distribuidores GPS y quiero información sobre la plataforma marca blanca.",
+      "Hola Sofía, vengo de la página de FlotaMarca Pro y quiero información sobre la plataforma con mi marca.",
     setupPrice: 32000,
     monthlyPrice: 8000,
     planDetail:
-      "Plataforma marca blanca con tu dominio e identidad, subcuentas de clientes y migración por lotes. $0 de regalía mensual por vehículo.",
+      "Plataforma con tu dominio e identidad, subcuentas de clientes y migración por lotes. $0 de regalía mensual por vehículo.",
     perUnitNote: "$0 de regalía por vehículo",
     aiModules: GPS_AI_MODULES,
     packages: [{ ...PKG_GPS_WL, featured: true }, PKG_GPS_DIRECT, PKG_GPS_AI],
@@ -892,19 +899,20 @@ export const NICHES: Record<string, NicheConfig> = {
       ],
       after: [
         "$0 de regalía mensual por vehículo en tu propia instancia.",
-        "+200 protocolos y +2,000 modelos de GPS en un mismo servidor.",
-        "Dominio, identidad y subcuentas de clientes, con alertas y Copilot por WhatsApp.",
+        "+200 protocolos y +2,000 modelos de GPS en una misma plataforma.",
+        "Dominio, identidad y subcuentas de clientes, con alertas y consultas por WhatsApp.",
       ],
     },
   },
   residenciales: {
     slug: "residenciales",
-    shortName: "Gestión Integral de Fraccionamientos y Condominios",
+    shortName: "PrivadaControl 360",
+    descriptor: "Cobranza, caseta y rondines para fraccionamientos",
     badge: "Para fraccionamientos y condominios · Control de Acceso, Cobranza y App Residentes",
     headline:
       "Reduce la morosidad y automatiza caseta, rondines y cobranza por WhatsApp — sin cobrar por vivienda",
     subheadline:
-      "Resultado: menos morosidad, caseta ágil y rondines con evidencia, sin que el costo crezca con cada vivienda. Implementación Done-For-You en 7 días de un sistema de operación residencial y de condominios (Spring Boot / Spring Cloud + 4 terminales): cuotas y cobranza, pases QR y lectura automática de placas (YOLO11 + PaddleOCR), auditoría de rondines y cámaras (Frigate), lectura de medidores y evidencias por foto (Qwen2.5-VL) y pases, recordatorios y avisos por WhatsApp (Evolution API / WPPConnect). Sin cobrar por casa, lote o departamento en la licencia base.",
+      "Resultado: menos morosidad, caseta ágil y rondines con evidencia, sin que el costo crezca con cada vivienda. Implementación llave en mano en 7 días de un sistema de operación residencial y de condominios: cuotas y cobranza, pases QR y lectura automática de placas, auditoría de rondines y cámaras, lectura de medidores y evidencias por foto, y pases, recordatorios y avisos por WhatsApp. Sin cobrar por casa, lote o departamento en la licencia base.",
     painPoints: [
       "Filas de visitantes en caseta por llamadas manuales del guardia a cada casa.",
       "Alta morosidad en cuotas por falta de recordatorios automáticos y pagos en línea.",
@@ -917,17 +925,17 @@ export const NICHES: Record<string, NicheConfig> = {
       },
       {
         title: "Placas, cámaras y medidores con visión IA",
-        detail: "YOLO11 + PaddleOCR para placas, Frigate para videovigilancia y rondines, y Qwen2.5-VL para medidores y evidencias por foto.",
+        detail: "Lee placas automáticamente, audita rondines y cámaras, y lee medidores y evidencias desde una foto.",
       },
       {
-        title: "Pases, recordatorios y avisos por WhatsApp, multi-tenant",
-        detail: "Evolution API / WPPConnect para pases de visita, recordatorios y avisos operativos; escalable a varios conjuntos.",
+        title: "Pases, recordatorios y avisos por WhatsApp, para uno o varios conjuntos",
+        detail: "Envía pases de visita, recordatorios de cuotas y avisos operativos por WhatsApp; escalable a varios conjuntos.",
       },
     ],
     pilotOffer:
       "Piloto Residencial: Implementación inicial para 1 fraccionamiento o clúster.",
     whatsappPrefill:
-      "Hola Sofía, vengo de la página de Fraccionamientos y me interesa una demo.",
+      "Hola Sofía, vengo de la página de PrivadaControl 360 y me interesa una demo.",
     setupPrice: 16000,
     monthlyPrice: 5500,
     planDetail:
@@ -936,10 +944,10 @@ export const NICHES: Record<string, NicheConfig> = {
     aiModules: [
       { name: "Gestión de lotes, residentes, cuotas y cobranza" },
       { name: "Pases QR, rondines y tickets de mantenimiento" },
-      { name: "Lectura automática de placas", tech: "YOLO11 + PaddleOCR" },
-      { name: "Videovigilancia y auditoría de rondines", tech: "Frigate" },
-      { name: "Lectura de medidores y evidencias por foto", tech: "Qwen2.5-VL" },
-      { name: "Pases, recordatorios y avisos por WhatsApp", tech: "Evolution API / WPPConnect" },
+      { name: "Lectura automática de placas" },
+      { name: "Videovigilancia y auditoría de rondines" },
+      { name: "Lectura de medidores y evidencias por foto" },
+      { name: "Pases, recordatorios y avisos por WhatsApp" },
     ],
     packages: PACKAGES_RESIDENCIALES,
     bonuses: [
@@ -975,7 +983,7 @@ export const NICHES: Record<string, NicheConfig> = {
       {
         question: "¿Cómo se envían los avisos y pases por WhatsApp?",
         answer:
-          "Mediante Evolution API / WPPConnect conectados a un número de la administración. Recomendamos un número dedicado y enviar solo a residentes registrados en el padrón; en el diagnóstico definimos el flujo y los límites de envío.",
+          "Desde un número de la administración conectado a WhatsApp. Recomendamos un número dedicado y enviar solo a residentes registrados en el padrón; en el diagnóstico definimos el flujo y los límites de envío, porque WhatsApp puede restringir números con envíos masivos.",
       },
       {
         question: "¿Qué necesito para la lectura de placas y los rondines con cámaras?",

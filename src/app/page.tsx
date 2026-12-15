@@ -121,7 +121,12 @@ export default function HomePage() {
                     </span>
                   </div>
                   <h2 className="mt-4 flex items-start justify-between gap-4 text-lg font-semibold leading-snug tracking-[-0.015em] text-white">
-                    <span>{item.shortName}</span>
+                    <span>
+                      {item.shortName}
+                      <span className="mt-0.5 block text-sm font-normal tracking-normal text-zinc-400">
+                        {item.descriptor}
+                      </span>
+                    </span>
                     <ArrowRightIcon className="mt-1 size-4 shrink-0 text-zinc-500 transition duration-200 group-hover:translate-x-1 group-hover:text-white" />
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-400">

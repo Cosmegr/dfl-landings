@@ -42,11 +42,11 @@ export async function generateMetadata({
   if (!data) return {};
 
   return {
-    title: data.shortName,
+    title: `${data.shortName}: ${data.descriptor}`,
     description: data.subheadline,
     alternates: { canonical: `/${data.slug}` },
     openGraph: {
-      title: `${data.shortName} · ${SITE_NAME}`,
+      title: `${data.shortName}: ${data.descriptor} · ${SITE_NAME}`,
       description: data.subheadline,
       url: `/${data.slug}`,
       siteName: SITE_NAME,
@@ -513,6 +513,9 @@ export default async function NicheLandingPage({
             <Eyebrow index="02">Producto</Eyebrow>
             <h2 id="demo" className={h2Class}>
               {data.shortName}
+              <span className="block text-lg font-normal tracking-normal text-zinc-400 md:text-xl">
+                {data.descriptor}
+              </span>
             </h2>
 
             {/* Contenedor reservado para video demo (se activa con demoVideoUrl) */}

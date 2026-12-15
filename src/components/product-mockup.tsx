@@ -32,7 +32,7 @@ interface MockScreen {
 
 const SCREENS: Record<string, MockScreen> = {
   "crm-ia": {
-    app: "DeskcommCRM",
+    app: "Cierre24 IA",
     path: "inbox / whatsapp",
     panels: [
       {
@@ -75,7 +75,7 @@ const SCREENS: Record<string, MockScreen> = {
     ],
   },
   restaurantes: {
-    app: "Mesa & Cocina",
+    app: "MesaDirecta POS",
     path: "salón / mesa 12",
     panels: [
       {
@@ -118,7 +118,7 @@ const SCREENS: Record<string, MockScreen> = {
     ],
   },
   construccion: {
-    app: "Costos 5D",
+    app: "ObraCálculo 5D",
     path: "proyecto / torre-b",
     panels: [
       {
@@ -161,7 +161,7 @@ const SCREENS: Record<string, MockScreen> = {
     ],
   },
   "gps-flotas": {
-    app: "Control de Flotilla",
+    app: "RutaSegura Flotas",
     path: "operaciones / en vivo",
     panels: [
       {
@@ -204,7 +204,7 @@ const SCREENS: Record<string, MockScreen> = {
     ],
   },
   "distribuidores-gps": {
-    app: "Tu Marca GPS",
+    app: "FlotaMarca Pro",
     path: "monitoreo / en vivo",
     panels: [
       {
@@ -247,7 +247,7 @@ const SCREENS: Record<string, MockScreen> = {
     ],
   },
   residenciales: {
-    app: "Residencial App",
+    app: "PrivadaControl 360",
     path: "caseta / accesos",
     panels: [
       {
