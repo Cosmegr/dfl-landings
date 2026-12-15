@@ -137,7 +137,7 @@ const PACKAGES_CRM: PricePackage[] = [
     tagline: "Sistema Operativo Llave en Mano",
     setup: 14500,
     monthly: 4900,
-    seatsNote: "Hasta 10 asientos incluidos · $0 por usuario extra",
+    seatsNote: "$0 por usuario · sin límite de asientos",
     idealFor: "Clínicas, despachos, inmobiliarias y negocios con alto flujo en WhatsApp.",
     features: [
       "Bandeja unificada de WhatsApp en 3 paneles",
@@ -170,6 +170,7 @@ const PACKAGES_CRM: PricePackage[] = [
     monthly: 9900,
     idealFor: "Agencias y revendedores que operan el CRM para varios clientes.",
     features: [
+      "Todo lo de los paquetes Core y Escala: voz, comprobantes, investigación de prospectos y seguimiento, para cada cliente",
       "Una instancia para varios clientes, con marca propia",
       "Datos aislados por organización",
       "Control de costos por organización",
@@ -218,9 +219,11 @@ const PACKAGES_RESTAURANTES: PricePackage[] = [
     monthly: 7500,
     idealFor: "Cadenas, franquicias y revendedores con múltiples sedes.",
     features: [
+      "Todo lo de los paquetes anteriores: salón, reparto propio, pronóstico y voz, en cada sucursal",
       "Entorno para varias sucursales con marca propia",
       "Control independiente por unidad",
       "Esquema para múltiples sedes o revendedores",
+      "Datos aislados y control de costos por sucursal o cliente",
     ],
   },
 ];
@@ -265,9 +268,11 @@ const PACKAGES_RESIDENCIALES: PricePackage[] = [
     monthly: 8500,
     idealFor: "Administradoras y desarrolladoras que operan varios conjuntos.",
     features: [
+      "Todo lo de los paquetes anteriores: cobranza, caseta, placas, rondines y medidores, en cada conjunto",
       "Entorno para varios conjuntos con marca propia",
       "Administración centralizada de múltiples conjuntos",
       "Esquema escalable sin regalía por lote o departamento",
+      "Datos aislados y control de costos por conjunto",
     ],
   },
 ];
@@ -314,6 +319,7 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
     idealFor:
       "Desarrolladoras, grupos y consultoras con varias obras o clientes.",
     features: [
+      "Todo lo de los paquetes anteriores: cantidades, presupuestos auditados y apoyo en licitaciones, en cada obra o cliente",
       "Información aislada por organización o proyecto",
       "Cuotas de cómputo configurables",
       "Control de costos",
@@ -352,8 +358,8 @@ const PKG_GPS_DIRECT: PricePackage = {
 
 const PKG_GPS_AI: PricePackage = {
   id: "telemetry_ai",
-  name: "Telemetría IA Combustible + Copilot",
-  tagline: "Anomalías, Copilot y voz",
+  name: "Telemetría IA Combustible + Asistente",
+  tagline: "Anomalías, asistente y voz",
   setup: 23500,
   monthly: 7200,
   idealFor:
@@ -361,7 +367,7 @@ const PKG_GPS_AI: PricePackage = {
   features: [
     "Todo lo de Flota Directa",
     "Detección de caídas anómalas de combustible",
-    "Copilot de tráfico: consulta tu flota por WhatsApp",
+    "Asistente por WhatsApp: consulta tu flota al instante",
     "Transcripción de audios",
   ],
 };
@@ -375,10 +381,12 @@ const PKG_GPS_WL: PricePackage = {
   idealFor:
     "Distribuidores de hardware GPS que operan flotillas de varios clientes.",
   features: [
+    "Todo lo de Flota Directa y Telemetría IA: combustible, rutas, alertas y asistente por WhatsApp, para cada cliente",
     "Instancia marca blanca con dominio e identidad",
     "Subcuentas de clientes",
     "Migración controlada por lotes",
-    "Alertas y Copilot por WhatsApp",
+    "Datos aislados y control de costos por cliente",
+    "Alertas y asistente por WhatsApp",
     "$0 de regalía mensual por vehículo",
   ],
 };
@@ -392,7 +400,7 @@ const GPS_BONUSES: NonNullable<NicheConfig["bonuses"]> = [
   {
     name: "Configuración de alertas WhatsApp y módulos de IA",
     value: 4000,
-    detail: "Activamos alertas, Copilot y los módulos de IA del alcance acordado.",
+    detail: "Activamos alertas, el asistente por WhatsApp y los módulos de IA del alcance acordado.",
   },
   {
     name: "Capacitación a monitoreo y tráfico + revisión Día 7 y Día 14",
@@ -443,8 +451,8 @@ export const NICHES: Record<string, NicheConfig> = {
     setupPrice: 14500,
     monthlyPrice: 4900,
     planDetail:
-      "Desde el paquete Core B2B: sistema llave en mano con hasta 10 asientos incluidos y $0 por usuario extra.",
-    perUnitNote: "$0 por usuario extra",
+      "Desde el paquete Core B2B: sistema llave en mano con $0 por usuario y sin límite de asientos.",
+    perUnitNote: "$0 por usuario",
     aiModules: [
       { name: "Notas de voz transcritas al instante" },
       { name: "Comprobantes SPEI y documentos leídos por foto" },
@@ -794,7 +802,7 @@ export const NICHES: Record<string, NicheConfig> = {
           "La plataforma es compatible con más de 2,000 modelos de GPS, incluyendo Teltonika, Queclink, Coban, Concox y Suntech. En el diagnóstico confirmamos el modelo de tus equipos y que cuenten con SIM y datos activos.",
       },
       {
-        question: "¿Quién recibe las alertas y qué es el Copilot?",
+        question: "¿Quién recibe las alertas y qué es el asistente por WhatsApp?",
         answer:
           "Las personas que definas: operaciones, supervisión o dueños. Las alertas salen por WhatsApp (recomendamos un número dedicado y definimos límites de envío en el diagnóstico) y puedes consultar tu flota por WhatsApp, por texto o audio.",
       },
