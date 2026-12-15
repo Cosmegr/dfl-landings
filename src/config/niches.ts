@@ -297,6 +297,56 @@ const PACKAGES_RESIDENCIALES: PricePackage[] = [
   },
 ];
 
+const PACKAGES_CONSTRUCCION: PricePackage[] = [
+  {
+    id: "core",
+    name: "Implementación Core Obra & Costos",
+    tagline: "Llave en Mano por Organización",
+    setup: 18500,
+    monthly: 6900,
+    seatsNote: "$0 de licencia por asiento · según cuotas del plan",
+    idealFor:
+      "Constructoras y despachos que quieren acelerar presupuestos y auditar partidas.",
+    features: [
+      "Despliegue Done-For-You en 7 días",
+      "Takeoff desde PDF, CAD y BIM",
+      "Cruce semántico de conceptos (BGE-M3)",
+      "Auditoría de presupuestos",
+      "Control 4D / 5D",
+    ],
+  },
+  {
+    id: "tender",
+    name: "Licitaciones IA + Nodo Híbrido",
+    tagline: "Operación Avanzada y Privacidad",
+    setup: 27500,
+    monthly: 9200,
+    idealFor:
+      "Equipos que licitan con frecuencia y necesitan resguardar sus precios unitarios.",
+    features: [
+      "Todo lo del paquete Core",
+      "Agentes colaborativos para licitaciones y bases (CrewAI)",
+      "Extracción avanzada (Surya / Docling)",
+      "Esquema híbrido con resguardo local de precios unitarios",
+    ],
+  },
+  {
+    id: "multi",
+    name: "Multi-Proyecto / Marca Blanca",
+    tagline: "Desarrolladoras, Grupos y Consultoras",
+    setup: 39000,
+    monthly: 9500,
+    idealFor:
+      "Desarrolladoras, grupos y consultoras con varias obras o clientes.",
+    features: [
+      "Aislamiento multi-tenant por organización o proyecto",
+      "Cuotas de cómputo configurables",
+      "Control de costos",
+      "Marca blanca para múltiples obras o clientes",
+    ],
+  },
+];
+
 export const NICHES: Record<string, NicheConfig> = {
   "crm-ia": {
     slug: "crm-ia",
@@ -520,9 +570,9 @@ export const NICHES: Record<string, NicheConfig> = {
     shortName: "Presupuestos de Obra, BIM y Costos con IA",
     badge: "Para constructoras y despachos · Ingeniería de Costos 4D / 5D",
     headline:
-      "Genera catálogos de conceptos y cuantificaciones desde planos PDF, CAD y BIM en minutos, no en semanas",
+      "De planos PDF/BIM y bases de licitación a presupuesto y explosión de insumos con control local — sin licencias por usuario",
     subheadline:
-      "Centraliza cuantificación (takeoff) desde Revit, AutoCAD y PDF, armado de presupuestos con precios unitarios, programación 4D y control financiero de obra en 5D.",
+      "Resultado: presupuestos más rápidos y auditados, sin que el costo crezca con cada ingeniero. Implementación Done-For-You en 7 días de un Sistema de Ingeniería de Costos, Takeoff y Licitaciones Multi-Proyecto: extracción asistida desde PDF/CAD/BIM (Surya, Docling, PaddleOCR, YOLOv11, IfcOpenShell / ThatOpen), cruce semántico de conceptos (BGE-M3 + Qdrant/LanceDB), agentes de apoyo para licitaciones (CrewAI), control 4D/5D, aislamiento multi-tenant por organización y opción híbrida para mantener precios unitarios en entorno local o privado. Sin licencias por asiento.",
     painPoints: [
       "Semanas invertidas cuantificando volúmenes y áreas a mano desde planos PDF o DWG.",
       "Presupuestos con partidas duplicadas, precios en cero o sobrecostos detectados tarde.",
@@ -530,16 +580,16 @@ export const NICHES: Record<string, NicheConfig> = {
     ],
     deliverables: [
       {
-        title: "Takeoff Asistido por IA (BIM, CAD y PDF)",
-        detail: "Extrae áreas, longitudes y volúmenes desde RVT, IFC, DWG y planos PDF con escala.",
+        title: "De planos, tablas y documentos a cantidades, con auditoría BIM",
+        detail: "Surya, Docling, PaddleOCR y YOLOv11 sobre PDF y CAD; IfcOpenShell / ThatOpen para auditar BIM/IFC.",
       },
       {
-        title: "Catálogo de Conceptos y Precios Unitarios",
-        detail: "Recetas de insumos, cálculo de indirectos/utilidad y auditoría normativa tipo semáforo.",
+        title: "Cruce semántico y auditoría de presupuestos",
+        detail: "BGE-M3 + Qdrant/LanceDB para emparejar conceptos y detectar faltantes, duplicados y precios en cero.",
       },
       {
-        title: "Control de Obra 4D / 5D y Licitaciones",
-        detail: "Avance físico-financiero, estimaciones, bitácora diaria y simulador de escenarios.",
+        title: "Licitaciones con agentes, control 4D/5D y resguardo local",
+        detail: "CrewAI para apoyo en licitaciones, control 4D/5D, aislamiento multi-tenant y precios unitarios en entorno local o híbrido.",
       },
     ],
     pilotOffer:
@@ -549,51 +599,77 @@ export const NICHES: Record<string, NicheConfig> = {
     setupPrice: 18500,
     monthlyPrice: 6900,
     planDetail:
-      "Takeoff asistido, catálogo de conceptos con precios unitarios y control 4D/5D. Sin cobro por usuario.",
-    perUnitNote: "$0 por usuario",
-    whiteLabel: { setup: 39000, monthly: 9500 },
+      "Desde el paquete Implementación Core Obra & Costos: takeoff desde PDF/CAD/BIM, cruce semántico, auditoría de presupuestos y control 4D/5D. $0 de licencia por asiento según cuotas del plan.",
+    perUnitNote: "$0 de licencia por asiento",
     aiModules: [
-      { name: "Extracción de planos y documentos", tech: "Surya · Docling · PaddleOCR · YOLOv11" },
-      { name: "Cruce semántico de conceptos", tech: "BGE-M3 + Qdrant" },
-      { name: "Auditoría de modelos BIM", tech: "IfcOpenShell / ThatOpen" },
-      { name: "Agentes de licitación en entorno local y privado", tech: "CrewAI" },
+      { name: "Extracción de planos, tablas y documentos", tech: "Surya · Docling · PaddleOCR · YOLOv11" },
+      { name: "Auditoría BIM / IFC", tech: "IfcOpenShell / ThatOpen" },
+      { name: "Cruce semántico de conceptos", tech: "BGE-M3 + Qdrant / LanceDB" },
+      { name: "Auditoría de presupuestos: faltantes, duplicados y precios en cero" },
+      { name: "Agentes colaborativos para licitaciones", tech: "CrewAI" },
+      { name: "Control 4D / 5D y aislamiento multi-tenant" },
+      { name: "Resguardo local / híbrido de precios unitarios" },
+    ],
+    packages: PACKAGES_CONSTRUCCION,
+    bonuses: [
+      {
+        name: "Carga inicial de catálogo y reglas de auditoría",
+        value: 5000,
+        detail: "Importamos tu catálogo de conceptos e insumos y dejamos configuradas las reglas de auditoría.",
+      },
+      {
+        name: "Configuración de flujo takeoff / licitación",
+        value: 4000,
+        detail: "Ajustamos el flujo de cuantificación y de licitación a la forma en que trabaja tu equipo.",
+      },
+      {
+        name: "Acompañamiento en primer presupuesto + revisión Día 7 y Día 14",
+        value: 3500,
+        detail: "Te acompañamos en tu primer presupuesto real y ajustamos el flujo con resultados.",
+      },
     ],
     guaranteeName: GUARANTEE_NAME,
-    guaranteeText: guaranteeText("la generación de presupuestos a partir de tus planos"),
+    guaranteeText:
+      "Si en los primeros 15 días de operación el sistema no queda activo con tu catálogo base cargado y el flujo de cuantificación/presupuesto operando conforme al alcance acordado, te devolvemos el 100% de tu depósito de compromiso de $3,500 MXN. El plazo se pausa si faltan planos, catálogos, accesos o validaciones a cargo del cliente.",
     transferredProof:
       "Llevamos a la ingeniería de costos las herramientas de control estadístico y análisis de causa raíz de la manufactura: medimos horas de cuantificación por proyecto antes del piloto y auditamos el catálogo para detectar duplicados y precios en cero.",
     faqs: [
-      priceFaq(18500, 6900, "$0 por usuario", { setup: 39000, monthly: 9500 }),
+      packagesFaq(
+        PACKAGES_CONSTRUCCION,
+        DEPOSIT_AMOUNT,
+        "depósito de compromiso",
+        "el sistema no queda activo con tu catálogo base cargado y el flujo de cuantificación/presupuesto operando conforme al alcance acordado"
+      ),
       CFDI_FAQ,
       {
-        question: "¿Qué formatos de planos acepta?",
+        question: "¿Qué formatos de planos y modelos acepta?",
         answer:
-          "Modelos RVT e IFC, dibujos DWG y planos PDF con escala. En el diagnóstico revisamos una muestra de tus planos para confirmar cómo se extraen las cantidades.",
+          "Modelos BIM (IFC), dibujos CAD y planos PDF con escala. Si trabajas en Revit, lo revisamos en el diagnóstico para definir el flujo de exportación. Revisamos una muestra de tus planos para confirmar cómo se extraen las cantidades.",
       },
       {
-        question: "¿Puedo importar mi catálogo y mis precios actuales?",
+        question: "¿Mis precios unitarios salen de mi entorno?",
         answer:
-          "Sí. Durante el piloto importamos tu catálogo de conceptos e insumos existente para que no empieces desde cero.",
+          "El paquete Licitaciones IA + Nodo Híbrido contempla el resguardo local de tus precios unitarios. El alcance de alojamiento de cada paquete se confirma por escrito en el diagnóstico.",
       },
     ],
     depositAmount: DEPOSIT_AMOUNT,
-    depositCreditedToSetup: false,
+    depositCreditedToSetup: true,
     primaryCta: "cal",
     painCost: {
       amount: "≈ $36,000 MXN por presupuesto en horas de cuantificación",
       basis: "con 80 horas de ingeniero de costos a $450/hora",
     },
-    cardHook: "80 horas de cuantificación manual convertidas en minutos",
+    cardHook: "$0 de licencia por asiento: de planos y licitaciones a presupuesto auditado",
     beforeAfter: {
       before: [
         "Cuantificación manual desde PDF o DWG durante semanas.",
-        "Catálogos en hojas de cálculo con partidas duplicadas y precios en cero.",
-        "Avance físico y financiero en reportes separados.",
+        "Presupuestos con partidas duplicadas, faltantes y precios en cero detectados tarde.",
+        "Licitaciones armadas a mano y precios unitarios dispersos en archivos sueltos.",
       ],
       after: [
-        "Takeoff asistido desde RVT, IFC, DWG y PDF con escala.",
-        "Catálogo con precios unitarios y auditoría tipo semáforo.",
-        "Control 4D/5D, estimaciones y bitácora en un solo lugar.",
+        "Extracción asistida desde PDF, CAD y BIM/IFC.",
+        "Cruce semántico de conceptos y auditoría de faltantes, duplicados y precios en cero.",
+        "Agentes de apoyo para licitaciones y precios unitarios en entorno local o híbrido.",
       ],
     },
   },
