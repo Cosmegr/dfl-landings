@@ -315,15 +315,14 @@ const PACKAGES_CONSTRUCCION: PricePackage[] = [
     name: "Multi-Proyecto / Marca Blanca",
     tagline: "Desarrolladoras, Grupos y Consultoras",
     setup: 39000,
-    monthly: 9500,
+    monthly: 11900,
     idealFor:
       "Desarrolladoras, grupos y consultoras con varias obras o clientes.",
     features: [
       "Todo lo de los paquetes anteriores: cantidades, presupuestos auditados y apoyo en licitaciones, en cada obra o cliente",
-      "Información aislada por organización o proyecto",
-      "Cuotas de cómputo configurables",
-      "Control de costos",
-      "Marca blanca para múltiples obras o clientes",
+      "Capacidad ampliada para múltiples obras o clientes simultáneos bajo marca propia",
+      "Aislamiento de información por organización",
+      "Control centralizado de costos y cuotas de cómputo",
     ],
   },
 ];
